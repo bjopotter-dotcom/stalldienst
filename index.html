@@ -1,0 +1,2180 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1b6b52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stalldienst">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>Stalldienst</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,-apple-system,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+/* Layout: eine Spalte (max. 640px), feste Tab-Leiste unten, Aktionsleiste darüber, Sheets von unten.
+   Farben: kühles Grün-Grau als Grund, Waldgrün als Akzent. Status (ok/warn/bad/info) sind getrennte Signalfarben. */
+:root {
+  --bg: #eceff0; --surface: #ffffff; --surface2: #e3e8ea; --ink: #152127; --muted: #51626b; --line: #d0d9dd;
+  --accent: #1b6a55; --accent-ink: #ffffff; --accent-soft: #d6ebe3;
+  --ok: #16703b; --ok-soft: #d5eede; --warn: #8f4b00; --warn-soft: #fbe8cb; --warn-line: #e0a04c;
+  --bad: #b3302a; --bad-soft: #f8dad6; --info: #1c5a9e; --info-soft: #dae7f6; --req: #653a99; --req-soft: #e8ddf5;
+  --on-ok: #ffffff; --on-bad: #ffffff;
+  --shadow: 0 1px 2px rgba(15, 30, 35, .07);
+  --font-display: 'Familjen Grotesk', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tab-h: 64px; --touch: 56px; --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1416; --surface: #172023; --surface2: #202c30; --ink: #e7eef0; --muted: #98a9b0; --line: #2a393e;
+    --accent: #55bb9d; --accent-ink: #06211a; --accent-soft: #1b3a32;
+    --ok: #62cc90; --ok-soft: #173223; --warn: #f2b062; --warn-soft: #3a2a12; --warn-line: #8a6226;
+    --bad: #f58e84; --bad-soft: #3d1e1b; --info: #85b4f3; --info-soft: #172b46; --req: #c4a4ee; --req-soft: #2c2142;
+    --on-ok: #06210f; --on-bad: #1b0805; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1416; --surface: #172023; --surface2: #202c30; --ink: #e7eef0; --muted: #98a9b0; --line: #2a393e;
+  --accent: #55bb9d; --accent-ink: #06211a; --accent-soft: #1b3a32;
+  --ok: #62cc90; --ok-soft: #173223; --warn: #f2b062; --warn-soft: #3a2a12; --warn-line: #8a6226;
+  --bad: #f58e84; --bad-soft: #3d1e1b; --info: #85b4f3; --info-soft: #172b46; --req: #c4a4ee; --req-soft: #2c2142;
+  --on-ok: #06210f; --on-bad: #1b0805; --shadow: none; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.4;
+  -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+}
+body.noscroll { overflow: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; text-align: inherit; }
+button:disabled { cursor: default; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-family: var(--font-display); font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; border-radius: 8px; }
+.wrap { max-width: 640px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.ic { flex: none; display: inline-block; vertical-align: middle; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Kopfleiste */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; gap: 8px; min-height: 56px; }
+.topbar .tb-title { flex: 1; min-width: 0; font-family: var(--font-display); font-weight: 700; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .tb-brand { color: var(--muted); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+.icon-btn { min-width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; color: var(--ink); font-weight: 600; }
+.icon-btn:active { background: var(--surface2); }
+.tb-back { margin-left: -10px; padding-right: 8px; color: var(--accent); }
+.tb-user { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 4px; font-weight: 600; font-size: 14px; color: var(--muted); }
+
+.page { padding-top: 16px; padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 32px); min-height: 70vh; }
+.page.has-action { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 104px); }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.stack-s { display: flex; flex-direction: column; gap: 10px; }
+.sec { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px 2px; }
+.sec.warn { color: var(--warn); } .sec.bad { color: var(--bad); }
+.muted { color: var(--muted); } .small { font-size: 14px; }
+
+/* Karten */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.pad { padding: 16px; }
+.list > * + * { border-top: 1px solid var(--line); }
+.listrow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--touch); padding: 10px 16px; }
+
+/* Tab-Leiste und Aktionsleiste */
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabbar .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.tab { height: var(--tab-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; color: var(--muted); border-radius: 12px; position: relative; }
+.tab[aria-current="page"] { color: var(--accent); }
+.tab[aria-current="page"]::after { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+.tab .dot { position: absolute; top: 9px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--bad); color: var(--on-bad); font-size: 11px; line-height: 18px; text-align: center; font-weight: 700; }
+.actionbar { position: fixed; left: 0; right: 0; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px)); z-index: 24; background: var(--surface); border-top: 1px solid var(--line); padding-block: 10px; }
+
+/* Buttons */
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: var(--touch); padding: 10px 18px; border-radius: var(--r); font-weight: 700; font-size: 17px; background: var(--surface2); color: var(--ink); text-align: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ok { background: var(--ok); color: var(--on-ok); }
+.btn.bad { background: var(--bad-soft); color: var(--bad); }
+.btn.ghost { background: transparent; border: 1.5px solid var(--line); }
+.btn:disabled { opacity: .45; }
+.btn:active:not(:disabled) { filter: brightness(.93); }
+.btn.sm { min-height: 48px; font-size: 15px; width: auto; }
+
+/* Chips und Pills */
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--surface2); color: var(--muted); white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); } .pill.info { background: var(--info-soft); color: var(--info); }
+.pill.req { background: var(--req-soft); color: var(--req); } .pill.accent { background: var(--accent-soft); color: var(--accent); }
+.avatar { width: var(--s, 32px); height: var(--s, 32px); border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(var(--s, 32px) * .45); flex: none; }
+
+/* Segment-Auswahl */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; background: var(--surface2); border-radius: 14px; }
+.seg button { min-height: 48px; border-radius: 10px; font-weight: 700; text-align: center; color: var(--muted); padding: 0 6px; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+
+/* Dienst-Karten */
+.shiftcard { display: flex; align-items: stretch; overflow: hidden; }
+.sc-open { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 10px; padding: 14px 16px; min-height: 88px; }
+.sc-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sc-type { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.sc-time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.sc-who { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 19px; font-weight: 700; flex-wrap: wrap; }
+.sc-who.empty { color: var(--bad); }
+.sc-badge { flex: none; align-self: flex-start; }
+.sc-act { width: 60px; flex: none; border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--accent); }
+.sc-act:active { background: var(--surface2); }
+
+/* Kacheln */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { display: flex; flex-direction: column; gap: 8px; min-height: 92px; padding: 14px; text-align: left; }
+.tile-label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.tile-value { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tile.hot .tile-label, .tile.hot .tile-value { color: var(--bad); }
+.tile.warm .tile-label, .tile.warm .tile-value { color: var(--warn); }
+
+/* Dienst-Detail */
+.progress { height: 10px; border-radius: 6px; background: var(--surface2); overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--ok); border-radius: 6px; transition: width .25s; }
+.crow { display: flex; align-items: stretch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.crow-check { width: 64px; flex: none; min-height: var(--touch); display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.crow-check:active:not(:disabled) { background: var(--surface2); }
+.crow.st-done .crow-check { color: var(--ok); } .crow.st-progress .crow-check { color: var(--info); }
+.crow.st-notdone .crow-check { color: var(--bad); } .crow.st-handed .crow-check { color: var(--warn); }
+.crow-body { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 10px 14px 10px 0; min-height: var(--touch); color: var(--muted); }
+.crow-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.crow-title { font-weight: 700; font-size: 17px; color: var(--ink); overflow-wrap: anywhere; }
+.crow.st-done .crow-title { text-decoration: line-through; color: var(--muted); font-weight: 600; }
+.crow-sub { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.crow-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.crow-tags:empty { display: none; }
+.handover { border: 2px solid var(--warn-line); background: var(--warn-soft); border-radius: var(--r); padding: 12px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.ho-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--warn); }
+.ho-comment { font-style: italic; font-size: 16px; overflow-wrap: anywhere; }
+.ho-meta { font-size: 13px; color: var(--muted); }
+
+/* Aufgaben */
+.trow { display: block; width: 100%; padding: 14px 16px 14px 16px; min-height: var(--touch); position: relative; }
+.trow.urgent::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--bad); }
+.trow.done .t-title { text-decoration: line-through; color: var(--muted); }
+.t-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.t-title { font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
+.t-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 14px; color: var(--muted); }
+.t-meta .late { color: var(--bad); font-weight: 700; }
+.t-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.kv { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; font-size: 15px; }
+.kv + .kv { border-top: 1px solid var(--line); } .kv b { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.comment { padding: 10px 0; } .comment + .comment { border-top: 1px solid var(--line); }
+.comment .who { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
+.empty-state .ic { color: var(--ok); margin-bottom: 8px; }
+
+/* Formulare */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label, .label { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+input[type="text"], input[type="date"], input[type="time"], input[type="number"], select, textarea {
+  width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 17px;
+}
+textarea { min-height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outline-offset: 0; border-color: transparent; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 24px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-weight: 600; }
+.switch input { width: 26px; height: 26px; accent-color: var(--accent); flex: none; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tpl-item { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.tpl-tools { display: flex; align-items: center; gap: 4px; justify-content: space-between; }
+.btn-row { display: flex; gap: 8px; }
+
+/* Choice-Buttons im Abschluss-Dialog */
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.choice { min-height: var(--touch); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px; border-radius: 12px; font-weight: 700; font-size: 13px; text-align: center; background: var(--surface2); color: var(--ink); }
+.choice[aria-pressed="true"].c-done { background: var(--ok); color: var(--on-ok); }
+.choice[aria-pressed="true"].c-notdone { background: var(--bad); color: var(--on-bad); }
+.choice[aria-pressed="true"].c-handover { background: var(--warn-line); color: #1c1200; }
+
+/* Monat */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal .dow { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 0; }
+.day { min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.day[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.day.today { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: 800; }
+.dots { display: flex; gap: 3px; height: 8px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.dots i.ok { background: var(--ok); } .dots i.bad { background: var(--bad); } .dots i.info { background: var(--info); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nav .nav-title { flex: 1; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 18px; min-height: 48px; border-radius: 12px; }
+
+/* Sheets, Toast */
+.backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(5, 12, 14, .5); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 600px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; background: var(--bg); border-radius: 22px 22px 0 0; padding: 8px max(16px, env(safe-area-inset-left, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)); outline: none; animation: up .2s ease-out; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 10px; }
+.sheet-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 4px auto 6px; }
+.sheet-body { display: flex; flex-direction: column; gap: 14px; }
+.toast { position: fixed; left: 0; right: 0; z-index: 60; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px) + 84px); pointer-events: none; }
+.toast .wrap { display: flex; justify-content: center; }
+.toast .msg { pointer-events: auto; max-width: 100%; padding: 12px 16px; border-radius: 14px; background: var(--ink); color: var(--bg); font-weight: 600; box-shadow: 0 6px 24px rgba(0, 0, 0, .3); animation: up .2s ease-out; }
+.toast .msg.bad { background: var(--bad); color: var(--on-bad); }
+@keyframes up { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (min-width: 700px) { .backdrop { align-items: center; } .sheet { border-radius: 22px; } }
+
+/* Bilder & Notizen */
+.photo-btn { position: relative; cursor: pointer; }
+.photo-btn input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+.thumb { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--line); }
+.thumb-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 16px; border: 0; background: rgba(0,0,0,.65); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.bigimg { display: block; width: 100%; max-height: 60vh; object-fit: contain; border-radius: 12px; background: var(--line); }
+.sc-note { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* Anmeldung & Status */
+.auth { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px max(16px, env(safe-area-inset-left, 0px)); }
+.auth-card { width: 100%; max-width: 420px; }
+.auth-msg { padding: 12px 14px; border-radius: 12px; background: var(--info-soft, var(--line)); overflow-wrap: anywhere; }
+.auth-msg.bad { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+.offline { display: flex; gap: 8px; align-items: center; padding: 10px 12px; margin-bottom: 12px; border-radius: 12px; background: var(--bad-soft); color: var(--bad); font-weight: 600; font-size: 15px; }
+.thumb-wait { display: grid; place-items: center; width: 100%; height: 100%; color: var(--muted); font-size: 13px; }
+
+</style>
+<div id="view"></div>
+<div id="sheetRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+<script>window.STALL_CONFIG={"url":"https://ykuztugdcbnkfhdrqjss.supabase.co","key":"sb_publishable_Lm6oOzo6XqE9W97jf33X1g_BqWe5l8q"};</script>
+<script>
+/* Stalldienst: Abgleich mit Supabase (Login, Laden, Speichern, Fotos).
+   Kein DOM-Zugriff, nur fetch und Speicher, damit alles in Node getestet werden kann.
+
+   Prinzip:
+   - Die App ändert wie bisher den lokalen Zustand (Engine).
+   - Danach wird verglichen, welche Datensätze sich gegenüber dem letzten bekannten Serverstand
+     geändert haben, und alles in EINEM Schritt (apply_changes) an den Server geschickt.
+   - Hat jemand anderes denselben Datensatz zwischenzeitlich geändert, lehnt der Server ab,
+     die lokale Änderung wird zurückgenommen und der neue Stand geladen. */
+(function (root) {
+  'use strict';
+
+  const ARR = { area: 'areas', shiftType: 'shiftTypes', shift: 'shifts', item: 'items', assignment: 'assignments', handover: 'handovers', task: 'tasks', log: 'log' };
+  const OBJ = { template: 'templates', setting: 'settings' };
+  const CHUNK = 400;
+  const PAGE = 1000;
+
+  class SyncError extends Error {
+    constructor(kind, message, extra) { super(message); this.kind = kind; Object.assign(this, extra || {}); }
+  }
+
+  function friendly(msg) {
+    const m = String(msg || '');
+    if (/invalid login credentials/i.test(m)) return 'E-Mail oder Passwort stimmt nicht.';
+    if (/already (been )?registered|already exists/i.test(m)) return 'Diese E-Mail ist schon registriert. Bitte melde dich an.';
+    if (/password should be at least|weak password|password.*characters/i.test(m)) return 'Das Passwort ist zu kurz. Bitte mindestens 8 Zeichen verwenden.';
+    if (/unable to validate email|invalid.*email|email.*invalid/i.test(m)) return 'Bitte eine gültige E-Mail-Adresse eingeben.';
+    if (/rate limit|too many|security purposes/i.test(m)) return 'Zu viele Versuche. Bitte warte einen Moment und versuche es dann noch einmal.';
+    if (/email not confirmed/i.test(m)) return 'Bitte bestätige zuerst den Link in der E-Mail, die du bekommen hast.';
+    if (/signups? (are )?(not allowed|disabled)/i.test(m)) return 'Neue Registrierungen sind gerade nicht erlaubt.';
+    return m;
+  }
+
+  function create(cfg) {
+    const state = cfg.state;
+    const storage = cfg.storage || null;
+    const fetchFn = cfg.fetch || ((...a) => root.fetch(...a));
+    const nowMs = cfg.now || (() => Date.now());
+    const SESSION_KEY = cfg.sessionKey || 'stalldienst-session-v1';
+    state.settings = state.settings || {};
+
+    let session = loadSession();
+    const base = new Map();            // "kind|id" -> { json, rev }  (letzter bestätigter Serverstand)
+    const knownImages = new Map();     // Foto-ID -> Aufgaben-ID (existiert auf dem Server)
+    const imgCache = new Map();        // Foto-ID -> data-URL (nur im Speicher)
+    let lastSeq = 0;
+    let chain = Promise.resolve();
+    let refreshing = null;
+    let online = true;
+    const handlers = {};
+    const emit = (ev, a, b) => { try { if (handlers[ev]) handlers[ev](a, b); } catch (e) { /* UI-Fehler dürfen den Abgleich nicht stören */ } };
+
+    // ---------- Sitzung ----------
+    function loadSession() {
+      try { const s = JSON.parse(storage && storage.getItem(SESSION_KEY)); if (s && s.access_token && s.refresh_token && s.user) return s; } catch (e) { /* keine Sitzung */ }
+      return null;
+    }
+    function saveSession() { try { if (storage) { session ? storage.setItem(SESSION_KEY, JSON.stringify(session)) : storage.removeItem(SESSION_KEY); } } catch (e) { /* ignorieren */ } }
+    function setSession(j) {
+      session = {
+        access_token: j.access_token, refresh_token: j.refresh_token,
+        expires_at: j.expires_at || Math.floor(nowMs() / 1000) + (j.expires_in || 3600),
+        user: { id: j.user.id, email: j.user.email }
+      };
+      saveSession();
+    }
+    function clearSession() { session = null; saveSession(); }
+
+    function toError(status, json, text) {
+      let msg = (json && (json.message || json.msg || json.error_description || json.error)) || text || ('Fehler ' + status);
+      if (typeof msg !== 'string') msg = JSON.stringify(msg);
+      let kind = 'other';
+      const m = /^(conflict|forbidden)\|(.*)$/s.exec(msg);
+      if (m) { kind = m[1]; msg = m[2]; }
+      else if (status === 401 || /jwt expired|invalid jwt/i.test(msg)) kind = 'auth';
+      else if (status === 403 || (json && json.code === '42501')) { kind = 'forbidden'; msg = 'Dafür fehlt die Berechtigung.'; }
+      return new SyncError(kind, friendly(msg), { status });
+    }
+
+    async function http(path, opt) {
+      const o = Object.assign({ method: 'GET', auth: true }, opt || {});
+      if (o.auth && session) await ensureFresh();
+      const run = () => {
+        const headers = Object.assign({ apikey: cfg.key }, o.headers || {});
+        if (o.body !== undefined) headers['Content-Type'] = 'application/json';
+        if (o.auth && session) headers.Authorization = 'Bearer ' + session.access_token;
+        return fetchFn(cfg.url + path, { method: o.method, headers, body: o.body !== undefined ? JSON.stringify(o.body) : undefined });
+      };
+      let res;
+      try { res = await run(); } catch (e) { throw new SyncError('net', 'Keine Verbindung zum Server.'); }
+      if (res.status === 401 && o.auth && session) {
+        await refresh();
+        try { res = await run(); } catch (e) { throw new SyncError('net', 'Keine Verbindung zum Server.'); }
+      }
+      let text = ''; try { text = await res.text(); } catch (e) { /* leer */ }
+      let json = null; if (text) { try { json = JSON.parse(text); } catch (e) { json = null; } }
+      if (!res.ok) throw toError(res.status, json, text);
+      return json;
+    }
+
+    async function ensureFresh() {
+      if (session && session.expires_at - 30 < nowMs() / 1000) await refresh();
+    }
+    function refresh() {
+      if (refreshing) return refreshing;
+      refreshing = (async () => {
+        try {
+          const j = await http('/auth/v1/token?grant_type=refresh_token', { method: 'POST', auth: false, body: { refresh_token: session.refresh_token } });
+          setSession(j);
+        } catch (e) {
+          if (e.kind === 'net') throw e;
+          clearSession();
+          throw new SyncError('auth', 'Bitte melde dich neu an.');
+        } finally { refreshing = null; }
+      })();
+      return refreshing;
+    }
+
+    async function signIn(email, password) {
+      const j = await http('/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email: String(email).trim(), password } });
+      setSession(j);
+      return session;
+    }
+    async function signUp(email, password, name) {
+      const j = await http('/auth/v1/signup', { method: 'POST', auth: false, body: { email: String(email).trim(), password, data: { name: String(name || '').trim() } } });
+      if (j && j.access_token) { setSession(j); return { session: true }; }
+      return { session: false };
+    }
+    async function signOut() {
+      const s = session;
+      clearSession();
+      resetLocal();
+      if (s) { try { await fetchFn(cfg.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: cfg.key, Authorization: 'Bearer ' + s.access_token } }); } catch (e) { /* egal */ } }
+    }
+    function resetLocal() {
+      base.clear(); knownImages.clear(); imgCache.clear(); lastSeq = 0;
+      for (const p of Object.values(ARR)) state[p].length = 0;
+      for (const p of Object.values(OBJ)) for (const k of Object.keys(state[p])) delete state[p][k];
+      state.users.length = 0;
+    }
+
+    // ---------- Profile ----------
+    async function loadProfiles() {
+      const rows = await http('/rest/v1/profiles?select=id,email,name,role,active,created_at&order=created_at.asc');
+      const list = (rows || []).map(r => ({ id: r.id, name: r.name, role: r.role, active: !!r.active, email: r.email || '', createdAt: r.created_at }));
+      const sig = JSON.stringify(state.users);
+      state.users.length = 0; list.forEach(u => state.users.push(u));
+      const mine = list.find(u => session && u.id === session.user.id) || null;
+      return { me: mine, changed: sig !== JSON.stringify(state.users) };
+    }
+    async function setProfile(p) {
+      await http('/rest/v1/rpc/set_profile', { method: 'POST', body: { p_id: p.id, p_name: p.name, p_role: p.role, p_active: p.active } });
+      return loadProfiles();
+    }
+    async function setMyName(name) {
+      await http('/rest/v1/rpc/set_my_name', { method: 'POST', body: { p_name: name } });
+      return loadProfiles();
+    }
+
+    // ---------- Datensätze <-> lokaler Zustand ----------
+    function ser(kind, rec) {
+      if (kind === 'task' && Array.isArray(rec.images) && rec.images.some(i => 'data' in i)) {
+        rec = Object.assign({}, rec, { images: rec.images.map(i => { const c = Object.assign({}, i); delete c.data; return c; }) });
+      }
+      return JSON.stringify(rec);
+    }
+    function* allRecords() {
+      for (const [kind, prop] of Object.entries(ARR)) for (const rec of state[prop]) yield [kind, rec.id, rec];
+      for (const id of Object.keys(state.templates)) yield ['template', id, state.templates[id]];
+      for (const id of Object.keys(state.settings)) yield ['setting', id, state.settings[id]];
+    }
+    function setRecord(kind, id, rec) {
+      if (ARR[kind]) {
+        const arr = state[ARR[kind]]; const i = arr.findIndex(r => r.id === id);
+        if (rec == null) { if (i >= 0) arr.splice(i, 1); } else if (i >= 0) arr[i] = rec; else arr.push(rec);
+      } else {
+        const o = state[OBJ[kind]];
+        if (rec == null) delete o[id]; else o[id] = rec;
+      }
+    }
+    const isEnsure = (kind, rec) => kind === 'shift' || (kind === 'item' && rec.origin === 'template');
+
+    function diff() {
+      const out = []; const seen = new Set();
+      for (const [kind, id, rec] of allRecords()) {
+        const key = kind + '|' + id; seen.add(key);
+        const json = ser(kind, rec); const b = base.get(key);
+        if (!b) out.push({ kind, id, op: isEnsure(kind, rec) ? 'ensure' : 'create', data: JSON.parse(json), _json: json });
+        else if (b.json !== json) out.push({ kind, id, op: 'update', base: b.rev, data: JSON.parse(json), _json: json });
+      }
+      for (const [key, b] of Array.from(base)) {
+        if (seen.has(key)) continue;
+        const i = key.indexOf('|'); const kind = key.slice(0, i); const id = key.slice(i + 1);
+        if (kind === 'log') { base.delete(key); continue; }   // Protokoll wird nie gelöscht (lokal nur gekürzt)
+        out.push({ kind, id, op: 'delete', base: b.rev });
+      }
+      return out;
+    }
+
+    function hydrate(task) {
+      if (task && Array.isArray(task.images)) task.images.forEach(im => { if (!im.data && imgCache.has(im.id)) im.data = imgCache.get(im.id); });
+    }
+    function trackImages(taskId, list) {
+      const ids = new Set((list || []).map(i => i.id));
+      for (const [id, tid] of Array.from(knownImages)) if (tid === taskId && !ids.has(id)) knownImages.delete(id);
+      ids.forEach(id => knownImages.set(id, taskId));
+    }
+
+    function applyRows(rows) {
+      const per = {}; let changed = 0;
+      for (const row of rows) {
+        const kind = row.kind; if (!ARR[kind] && !OBJ[kind]) continue;
+        const key = kind + '|' + row.id; const b = base.get(key);
+        if (b && b.rev >= row.rev) continue;
+        const p = per[kind] || (per[kind] = { up: new Map(), del: new Set() });
+        if (row.deleted) {
+          p.del.add(row.id); p.up.delete(row.id); base.delete(key);
+          if (kind === 'task') trackImages(row.id, []);
+        } else {
+          hydrate(kind === 'task' ? row.data : null);
+          p.up.set(row.id, row.data); p.del.delete(row.id);
+          base.set(key, { json: ser(kind, row.data), rev: row.rev });
+          if (kind === 'task') trackImages(row.id, row.data.images);
+        }
+        changed++;
+      }
+      for (const [kind, p] of Object.entries(per)) {
+        if (ARR[kind]) {
+          const arr = state[ARR[kind]]; const out = []; const used = new Set();
+          for (const r of arr) {
+            if (p.del.has(r.id)) continue;
+            if (p.up.has(r.id)) { out.push(p.up.get(r.id)); used.add(r.id); } else out.push(r);
+          }
+          for (const [id, d] of p.up) if (!used.has(id)) out.push(d);
+          arr.length = 0; for (const x of out) arr.push(x);
+        } else {
+          const o = state[OBJ[kind]];
+          for (const id of p.del) delete o[id];
+          for (const [id, d] of p.up) o[id] = d;
+        }
+      }
+      return changed;
+    }
+
+    async function fetchRows(query) {
+      return (await http('/rest/v1/records?select=kind,id,data,rev,seq,deleted&' + query)) || [];
+    }
+
+    async function loadAll() {
+      resetRecords();
+      const snap = await http('/rest/v1/records?select=seq&order=seq.desc&limit=1');
+      const snapshot = snap && snap[0] ? Number(snap[0].seq) : 0;
+      if (snapshot > 0) {
+        const logs = await fetchRows(`kind=eq.log&seq=lte.${snapshot}&order=seq.desc&limit=200`);
+        applyRows(logs);
+        let cursor = 0;
+        for (;;) {
+          const rows = await fetchRows(`kind=neq.log&seq=gt.${cursor}&seq=lte.${snapshot}&order=seq.asc&limit=${PAGE}`);
+          applyRows(rows);
+          if (rows.length < PAGE) break;
+          cursor = Number(rows[rows.length - 1].seq);
+        }
+      }
+      lastSeq = snapshot;
+    }
+    function resetRecords() {
+      base.clear(); knownImages.clear(); lastSeq = 0;
+      for (const p of Object.values(ARR)) state[p].length = 0;
+      for (const p of Object.values(OBJ)) for (const k of Object.keys(state[p])) delete state[p][k];
+    }
+
+    async function pullIncremental() {
+      let total = 0;
+      for (;;) {
+        const rows = await fetchRows(`seq=gt.${lastSeq}&order=seq.asc&limit=${PAGE}`);
+        total += applyRows(rows);
+        if (rows.length) lastSeq = Math.max(lastSeq, Number(rows[rows.length - 1].seq));
+        if (rows.length < PAGE) break;
+      }
+      return total;
+    }
+
+    // ---------- Speichern ----------
+    function currentImageIds() {
+      const s = new Set();
+      state.tasks.forEach(t => (t.images || []).forEach(i => s.add(i.id)));
+      return s;
+    }
+    function newImages() {
+      const out = [];
+      state.tasks.forEach(t => (t.images || []).forEach(i => { if (i.data && !knownImages.has(i.id)) out.push({ id: i.id, taskId: t.id, data: i.data, byName: i.byName }); }));
+      return out;
+    }
+    function revert(changes) {
+      for (const c of changes) {
+        const key = c.kind + '|' + c.id; const b = base.get(key);
+        setRecord(c.kind, c.id, b ? JSON.parse(b.json) : null);
+        if (c.kind === 'task' && b) hydrate(state.tasks.find(t => t.id === c.id));
+      }
+    }
+
+    async function pushChanges(changes, ctx) {
+      for (const im of newImages()) {
+        await http('/rest/v1/images', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { id: im.id, task_id: im.taskId, data: im.data, by_name: im.byName || null } });
+        imgCache.set(im.id, im.data); ctx.uploaded.push(im);
+      }
+      for (let i = 0; i < changes.length; i += CHUNK) {
+        const chunk = changes.slice(i, i + CHUNK);
+        const res = await http('/rest/v1/rpc/apply_changes', { method: 'POST', body: { changes: chunk.map(c => ({ kind: c.kind, id: c.id, op: c.op, base: c.base == null ? null : c.base, data: c.data || null })) } });
+        const byKey = new Map(chunk.map(c => [c.kind + '|' + c.id, c]));
+        for (const r of res || []) {
+          const key = r.kind + '|' + r.id; const c = byKey.get(key);
+          if (!c) continue;
+          if (c.op === 'delete') base.delete(key);
+          else if (r.inserted === false) { ctx.staleSeq = Math.min(ctx.staleSeq, Number(r.seq) - 1); }
+          else base.set(key, { json: c._json, rev: r.rev });
+        }
+        chunk.forEach(c => ctx.applied.add(c.kind + '|' + c.id));
+      }
+      // Fotos, die lokal entfernt wurden, auch auf dem Server löschen
+      const cur = currentImageIds(); const gone = [];
+      for (const [id] of knownImages) if (!cur.has(id)) gone.push(id);
+      for (const im of ctx.uploaded) knownImages.set(im.id, im.taskId);
+      if (gone.length) {
+        gone.forEach(id => knownImages.delete(id));
+        try { await http('/rest/v1/images?id=in.(' + gone.map(encodeURIComponent).join(',') + ')', { method: 'DELETE' }); } catch (e) { /* kein Drama: Aufräumjob */ }
+      }
+    }
+
+    function setOnline(v) { if (online !== v) { online = v; emit('online', v); } }
+
+    async function doPush() {
+      const changes = diff();
+      if (!changes.length && !newImages().length) return false;
+      const ctx = { applied: new Set(), uploaded: [], staleSeq: Infinity };
+      try {
+        await pushChanges(changes, ctx);
+        setOnline(true);
+        if (ctx.staleSeq !== Infinity) { lastSeq = Math.min(lastSeq, ctx.staleSeq); await pullIncremental(); emit('change'); }
+        return true;
+      } catch (e) {
+        revert(changes.filter(c => !ctx.applied.has(c.kind + '|' + c.id)));
+        // nach einem Konflikt sofort den neuen Stand holen
+        if (e.kind === 'conflict') { try { await pullIncremental(); } catch (e2) { /* später */ } }
+        if (e.kind === 'net') setOnline(false);
+        if (e.kind === 'auth') { clearSession(); emit('auth'); }
+        const msg = e.kind === 'net' ? 'Keine Verbindung. Die Änderung wurde nicht gespeichert.'
+          : e.kind === 'conflict' ? 'Das wurde gerade von jemand anderem geändert. Bitte schau auf den neuen Stand und versuche es noch einmal.'
+            : e.message;
+        emit('revert', msg, e);
+        return false;
+      }
+    }
+
+    function schedulePush() { chain = chain.then(doPush).catch(() => false); return chain; }
+
+    function poll() {
+      const p = chain.then(async () => {
+        if (!session) return false;
+        try {
+          let changed = await doPush();
+          const n = await pullIncremental();
+          const pr = await loadProfiles();
+          setOnline(true);
+          changed = n > 0 || pr.changed;
+          if (changed) emit('change');
+          return changed;
+        } catch (e) {
+          if (e.kind === 'net') setOnline(false);
+          else if (e.kind === 'auth') { emit('auth'); }
+          return false;
+        }
+      });
+      chain = p.catch(() => false);
+      return p;
+    }
+
+    // ---------- Start nach dem Login ----------
+    async function start() {
+      const pr = await loadProfiles();
+      if (!pr.me || !pr.me.active) return { me: pr.me, ready: false };
+      await loadAll();
+      return { me: pr.me, ready: true };
+    }
+
+    // ---------- Fotos laden / aufräumen ----------
+    async function loadImages(taskId) {
+      const rows = await http('/rest/v1/images?select=id,data&task_id=eq.' + encodeURIComponent(taskId));
+      let n = 0;
+      for (const r of rows || []) { imgCache.set(r.id, r.data); n++; }
+      const t = state.tasks.find(x => x.id === taskId); hydrate(t);
+      return n;
+    }
+    async function cleanupImages(force) {
+      const KEY = 'stalldienst-cleanup-at';
+      try { const last = Number(storage && storage.getItem(KEY)) || 0; if (!force && nowMs() - last < 6 * 3600 * 1000) return 0; } catch (e) { /* weiter */ }
+      const n = await http('/rest/v1/rpc/cleanup_images', { method: 'POST', body: {} });
+      try { if (storage) storage.setItem(KEY, String(nowMs())); } catch (e) { /* egal */ }
+      return Number(n) || 0;
+    }
+
+    return {
+      get session() { return session; }, get online() { return online; },
+      signIn, signUp, signOut, loadProfiles, setProfile, setMyName, start, poll, schedulePush,
+      loadImages, cleanupImages, on: (ev, fn) => { handlers[ev] = fn; },
+      pending: () => diff().length + newImages().length,
+      wait: () => chain,
+      _base: base, _known: knownImages, _lastSeq: () => lastSeq
+    };
+  }
+
+  const api = { create, SyncError, friendly };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Sync = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Stalldienst: Fachlogik. Keine DOM-Zugriffe, damit sie in Node getestet werden kann.
+   Alle Änderungen laufen über atomic(): schlägt etwas fehl, bleibt der Zustand unverändert. */
+(function (root) {
+  'use strict';
+
+  // ---------- Hilfsfunktionen (Datumsstrings als "YYYY-MM-DD", lokale Zeit) ----------
+  const pad = n => String(n).padStart(2, '0');
+  const dstr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return dstr(d); };
+  const diffDays = (a, b) => Math.round((parseD(b) - parseD(a)) / 86400000);
+  const fmtMin = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+  const parseMin = t => { const [h, m] = String(t).split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+  const atTime = (s, min) => { const d = parseD(s); d.setHours(0, min, 0, 0); return d; };
+  const weekStart = s => addDays(s, -((parseD(s).getDay() + 6) % 7));
+  let counter = 0;
+  const newId = p => `${p}-${Date.now().toString(36)}${(counter++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  const plural = (n, one, many) => (n === 1 ? one : many);
+
+  const isOpenItem = s => s === 'open' || s === 'progress';
+  const isOpenTask = s => s === 'open' || s === 'progress';
+  const ITEM_LABEL = { open: 'Offen', progress: 'In Bearbeitung', done: 'Erledigt', notdone: 'Nicht erledigt', handed: 'Übergeben' };
+  const TASK_LABEL = { open: 'Offen', progress: 'In Bearbeitung', done: 'Erledigt', notdone: 'Nicht erledigt' };
+  const PRIO_LABEL = ['Niedrig', 'Normal', 'Hoch', 'Dringend'];
+  const HANDOVER_WARN_DEPTH = 2;
+
+  // ---------- Grunddaten ----------
+  function baseState() {
+    const areas = [
+      { id: 'a-haupt', name: 'Hauptstall' }, { id: 'a-offen', name: 'Offenstall' },
+      { id: 'a-weide', name: 'Weiden' }, { id: 'a-halle', name: 'Halle' }, { id: 'a-aussen', name: 'Außenanlage' }
+    ];
+    const users = [
+      { id: 'u-bjoern', name: 'Björn', role: 'admin', active: true },
+      { id: 'u-lisa', name: 'Lisa', role: 'user', active: true },
+      { id: 'u-sarah', name: 'Sarah', role: 'user', active: true },
+      { id: 'u-tom', name: 'Tom', role: 'user', active: true },
+      { id: 'u-markus', name: 'Markus', role: 'user', active: false }
+    ];
+    const shiftTypes = [
+      { id: 't-frueh', name: 'Frühdienst', start: 360, end: 540, sort: 1, required: 1, active: true },
+      { id: 't-abend', name: 'Abenddienst', start: 1020, end: 1200, sort: 2, required: 1, active: true }
+    ];
+    const ti = (id, title, areaId, req) => ({ id, title, areaId, required: !!req });
+    const templates = {
+      't-frueh': {
+        id: 'tpl-frueh', name: 'Standard Frühdienst', version: 1, items: [
+          ti('ti-f1', 'Pferde füttern', 'a-haupt', true), ti('ti-f2', 'Wasser kontrollieren', 'a-haupt'),
+          ti('ti-f3', 'Pferde rausstellen', 'a-weide'), ti('ti-f4', 'Boxen kontrollieren', 'a-haupt'),
+          ti('ti-f5', 'Medikamente geben', 'a-haupt', true), ti('ti-f6', 'Weidezäune kontrollieren', 'a-weide')]
+      },
+      't-abend': {
+        id: 'tpl-abend', name: 'Standard Abenddienst', version: 1, items: [
+          ti('ti-a1', 'Pferde reinholen', 'a-weide'), ti('ti-a2', 'Füttern', 'a-haupt', true),
+          ti('ti-a3', 'Wasser auffüllen', 'a-haupt'), ti('ti-a4', 'Medikamente geben', 'a-haupt', true),
+          ti('ti-a5', 'Türen kontrollieren', 'a-haupt'), ti('ti-a6', 'Licht ausschalten', 'a-haupt')]
+      }
+    };
+    return { v: 1, users, areas, shiftTypes, templates, shifts: [], assignments: [], items: [], handovers: [], tasks: [], log: [] };
+  }
+
+  // ---------- Engine ----------
+  const MAX_IMAGES = 4;
+  const validImage = d => typeof d === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(d) && d.length < 1500000;
+  function createEngine(state, nowFn) {
+    const now = nowFn || (() => new Date());
+    const today = () => dstr(now());
+    const fail = m => { throw new Error(m); };
+
+    function atomic(fn) {
+      const snap = JSON.stringify(state);
+      try { return fn(); } catch (e) {
+        const old = JSON.parse(snap);
+        for (const k of Object.keys(state)) delete state[k];
+        Object.assign(state, old);
+        throw e;
+      }
+    }
+
+    const user = id => state.users.find(u => u.id === id);
+    const area = id => state.areas.find(a => a.id === id);
+    const isAdmin = u => !!u && u.active && u.role === 'admin';
+    const shift = id => state.shifts.find(s => s.id === id);
+    const item = id => state.items.find(i => i.id === id);
+    const task = id => state.tasks.find(t => t.id === id);
+    const startTs = s => atTime(s.date, s.start).getTime();
+    const endTs = s => atTime(s.date, s.end).getTime();
+    const shiftTitle = s => `${s.typeName} (${s.date === today() ? 'heute' : s.date})`;
+
+    function log(actor, action, summary, shiftId) {
+      state.log.push({ id: newId('l'), at: now().toISOString(), actorId: actor.id, actorName: actor.name, action, summary, shiftId: shiftId || null });
+      if (state.log.length > 600) state.log.splice(0, state.log.length - 600);
+    }
+
+    // --- Dienste ---
+    function createShift(type, date) {
+      const s = {
+        id: `s-${date}-${type.id}`, typeId: type.id, typeName: type.name, sort: type.sort, date,
+        start: type.start, end: type.end, status: 'planned', required: type.required || 1,
+        completedAt: null, completedBy: null, completedByName: null
+      };
+      state.shifts.push(s);
+      const tpl = state.templates[type.id];
+      if (tpl) {
+        tpl.items.forEach((t, idx) => {
+          state.items.push({
+            id: `i-${s.id}-${t.id}`, shiftId: s.id, title: t.title, details: t.details || '',
+            areaName: (area(t.areaId) || {}).name || null, sort: idx, templateItemId: t.id, origin: 'template',
+            status: 'open', required: !!t.required, depth: 0, comment: '',
+            doneBy: null, doneByName: null, doneAt: null
+          });
+        });
+      }
+      return s;
+    }
+
+    function ensureShifts(from, to) {
+      const keys = new Set(state.shifts.map(s => s.typeId + '|' + s.date));
+      for (let d = from; d <= to; d = addDays(d, 1)) {
+        for (const t of state.shiftTypes) {
+          if (!t.active || keys.has(t.id + '|' + d)) continue;
+          createShift(t, d);
+          keys.add(t.id + '|' + d);
+        }
+      }
+    }
+
+    const sortShifts = list => list.sort((a, b) => startTs(a) - startTs(b) || a.sort - b.sort);
+    const shiftsBetween = (from, to) => sortShifts(state.shifts.filter(s => s.date >= from && s.date <= to));
+    const assignmentsOf = id => state.assignments.filter(a => a.shiftId === id);
+    function overview(s) {
+      const assignees = assignmentsOf(s.id);
+      return { shift: s, assignees, unfilled: assignees.length < s.required };
+    }
+    const isAssigned = (shiftId, userId) => state.assignments.some(a => a.shiftId === shiftId && a.userId === userId);
+
+    function nextShift(s) {
+      ensureShifts(s.date, addDays(s.date, 3));
+      const t = startTs(s);
+      return sortShifts(state.shifts.filter(x => startTs(x) > t))[0] || null;
+    }
+
+    function nextShiftOf(userId) {
+      const t = today();
+      return sortShifts(state.shifts.filter(s => s.date >= t && s.status !== 'completed' && isAssigned(s.id, userId)))[0] || null;
+    }
+
+    // --- Rechte ---
+    function canEdit(u, shiftId) {
+      const s = shift(shiftId);
+      return !!(u && u.active && s && s.status !== 'completed' && (isAdmin(u) || isAssigned(shiftId, u.id)));
+    }
+    function requireEditable(shiftId, actor) {
+      const s = shift(shiftId);
+      if (!s) fail('Dienst nicht gefunden.');
+      if (s.status === 'completed') fail('Dieser Dienst ist bereits abgeschlossen.');
+      if (!canEdit(actor, shiftId)) fail('Dafür fehlt die Berechtigung. Nur zugewiesene Personen und Administratoren dürfen diesen Dienst bearbeiten.');
+      return s;
+    }
+
+    // --- Zuweisung ---
+    function assign(userId, shiftId, actor) {
+      return atomic(() => {
+        const u = user(userId); const s = shift(shiftId);
+        if (!u || !s) fail('Dienst oder Person nicht gefunden.');
+        if (!u.active) fail(`${u.name} ist inaktiv.`);
+        if (!isAdmin(actor) && actor.id !== userId) fail('Dafür fehlt die Berechtigung.');
+        if (s.status === 'completed') fail('Dieser Dienst ist bereits abgeschlossen.');
+        if (isAssigned(shiftId, userId)) return;
+        state.assignments.push({ id: newId('as'), shiftId, userId, userName: u.name });
+        log(actor, 'assign', `${u.name} übernimmt ${s.typeName} (${s.date})`, shiftId);
+      });
+    }
+    function unassign(assignmentId, actor) {
+      return atomic(() => {
+        const a = state.assignments.find(x => x.id === assignmentId);
+        if (!a) return;
+        const s = shift(a.shiftId);
+        if (!isAdmin(actor) && a.userId !== actor.id) fail('Dafür fehlt die Berechtigung.');
+        if (s.status === 'completed') fail('Dieser Dienst ist bereits abgeschlossen.');
+        state.assignments = state.assignments.filter(x => x.id !== assignmentId);
+        log(actor, 'unassign', `${a.userName} wurde aus ${s.typeName} (${s.date}) entfernt`, s.id);
+      });
+    }
+
+    // --- Checklisten ---
+    const itemsOf = shiftId => state.items.filter(i => i.shiftId === shiftId)
+      .sort((a, b) => a.sort - b.sort || a.title.localeCompare(b.title));
+    const openItems = shiftId => itemsOf(shiftId).filter(i => isOpenItem(i.status));
+    function progress(shiftId) {
+      const list = itemsOf(shiftId).filter(i => i.status !== 'handed');
+      return { done: list.filter(i => i.status === 'done').length, total: list.length };
+    }
+
+    function _setStatus(i, status, comment, actor, s) {
+      if (status === 'handed') fail('Übergaben laufen über die Übergabe-Funktion.');
+      if (i.status === 'handed') fail('Dieser Punkt wurde bereits übergeben.');
+      const text = (comment || '').trim();
+      if (status === 'notdone' && !text) fail('Bitte einen Grund für „Nicht erledigt“ angeben.');
+      const old = i.status;
+      i.status = status;
+      if (text) i.comment = text;
+      if (status === 'done' || status === 'notdone') {
+        i.doneBy = actor.id; i.doneByName = actor.name; i.doneAt = now().toISOString();
+      } else { i.doneBy = null; i.doneByName = null; i.doneAt = null; }
+      if (s.status === 'planned') s.status = 'active';
+      if (i.origin === 'handover') {
+        const h = state.handovers.find(x => x.targetId === i.id);
+        if (h) {
+          h.resolvedBy = status === 'done' ? actor.id : null;
+          h.resolvedByName = status === 'done' ? actor.name : null;
+          h.resolvedAt = status === 'done' ? now().toISOString() : null;
+        }
+      }
+      log(actor, 'item', `„${i.title}“: ${ITEM_LABEL[old]} → ${ITEM_LABEL[status]}`, s.id);
+    }
+    function setStatus(itemId, status, comment, actor) {
+      return atomic(() => {
+        const i = item(itemId); if (!i) fail('Aufgabe nicht gefunden.');
+        const s = requireEditable(i.shiftId, actor);
+        _setStatus(i, status, comment, actor, s);
+        return i;
+      });
+    }
+
+    function addItem(shiftId, title, actor) {
+      return atomic(() => {
+        const t = (title || '').trim();
+        if (!t) fail('Bitte einen Titel eingeben.');
+        const s = requireEditable(shiftId, actor);
+        const list = state.items.filter(i => i.shiftId === shiftId);
+        const i = {
+          id: newId('i'), shiftId, title: t, details: '', areaName: null,
+          sort: (list.reduce((m, x) => Math.max(m, x.sort), 0)) + 1, templateItemId: null, origin: 'adhoc',
+          status: 'open', required: false, depth: 0, comment: '', doneBy: null, doneByName: null, doneAt: null
+        };
+        state.items.push(i);
+        log(actor, 'item', `Punkt „${t}“ hinzugefügt`, s.id);
+        return i;
+      });
+    }
+
+    // --- Übergabe ---
+    function _handover(i, comment, actor, s) {
+      if (i.status === 'handed' || state.handovers.some(h => h.sourceId === i.id)) fail('Dieser Punkt wurde bereits übergeben.');
+      if (i.status === 'done') fail('Erledigte Punkte können nicht übergeben werden.');
+      const next = nextShift(s);
+      if (!next || next.status === 'completed') fail('Es gibt keinen nächsten Dienst für die Übergabe.');
+      const target = {
+        id: newId('i'), shiftId: next.id, title: i.title, details: i.details, areaName: i.areaName,
+        sort: -1000, templateItemId: null, origin: 'handover', status: 'open', required: i.required,
+        depth: i.depth + 1, comment: '', doneBy: null, doneByName: null, doneAt: null
+      };
+      i.status = 'handed'; i.doneBy = null; i.doneByName = null; i.doneAt = null;
+      const h = {
+        id: newId('h'), sourceId: i.id, targetId: target.id, fromShiftId: s.id, toShiftId: next.id,
+        by: actor.id, byName: actor.name, at: now().toISOString(), comment: (comment || '').trim(),
+        resolvedBy: null, resolvedByName: null, resolvedAt: null
+      };
+      state.items.push(target);
+      state.handovers.push(h);
+      log(actor, 'handover', `„${i.title}“ an ${next.typeName} (${next.date}) übergeben`, s.id);
+      return h;
+    }
+    function handover(itemId, comment, actor) {
+      return atomic(() => {
+        const i = item(itemId); if (!i) fail('Aufgabe nicht gefunden.');
+        const s = requireEditable(i.shiftId, actor);
+        return _handover(i, comment, actor, s);
+      });
+    }
+
+    function incoming(shiftId) {
+      return state.handovers.filter(h => h.toShiftId === shiftId)
+        .sort((a, b) => a.at.localeCompare(b.at))
+        .map(h => ({ handover: h, item: item(h.targetId), from: shift(h.fromShiftId) }))
+        .filter(x => x.item);
+    }
+    function chain(itemId) {
+      const links = [];
+      let cur = itemId; let guard = 0;
+      while (guard++ < 30) {
+        const h = state.handovers.find(x => x.targetId === cur);
+        if (!h) break;
+        links.unshift({ handover: h, from: shift(h.fromShiftId) });
+        cur = h.sourceId;
+      }
+      return links;
+    }
+
+    // --- Dienst abschließen ---
+    function complete(shiftId, decisions, actor) {
+      return atomic(() => {
+        const s = requireEditable(shiftId, actor);
+        const open = openItems(shiftId);
+        const undecided = open.filter(i => !decisions[i.id]);
+        if (undecided.length) fail(`Es ${plural(undecided.length, 'ist', 'sind')} noch ${undecided.length} ${plural(undecided.length, 'Aufgabe', 'Aufgaben')} ohne Entscheidung.`);
+        let needNext = false;
+        for (const i of open) {
+          const d = decisions[i.id];
+          if (!['done', 'notdone', 'handover'].includes(d.type)) fail('Ungültige Entscheidung.');
+          if (d.type === 'notdone' && !(d.text || '').trim()) fail(`Bitte für „${i.title}“ einen Grund angeben.`);
+          if (d.type === 'handover') needNext = true;
+        }
+        if (needNext) {
+          const n = nextShift(s);
+          if (!n || n.status === 'completed') fail('Es gibt keinen nächsten Dienst für die Übergabe.');
+        }
+        for (const i of open) {
+          const d = decisions[i.id];
+          if (d.type === 'done') _setStatus(i, 'done', '', actor, s);
+          else if (d.type === 'notdone') _setStatus(i, 'notdone', d.text, actor, s);
+          else _handover(i, d.text, actor, s);
+        }
+        s.status = 'completed'; s.completedAt = now().toISOString(); s.completedBy = actor.id; s.completedByName = actor.name;
+        log(actor, 'complete', `${s.typeName} (${s.date}) abgeschlossen`, s.id);
+        return s;
+      });
+    }
+    function reopen(shiftId, actor) {
+      return atomic(() => {
+        if (!isAdmin(actor)) fail('Nur Administratoren dürfen einen Dienst wieder öffnen.');
+        const s = shift(shiftId);
+        if (!s || s.status !== 'completed') return;
+        s.status = 'active'; s.completedAt = null; s.completedBy = null; s.completedByName = null;
+        log(actor, 'reopen', `${s.typeName} (${s.date}) wieder geöffnet`, s.id);
+      });
+    }
+
+    // --- Allgemeine Aufgaben ---
+    function createTask(data, actor) {
+      return atomic(() => {
+        const title = (data.title || '').trim();
+        if (!title) fail('Bitte einen Titel eingeben.');
+        if (!actor.active) fail('Dafür fehlt die Berechtigung.');
+        const a = data.areaId ? area(data.areaId) : null;
+        const t = {
+          id: newId('t'), title, details: (data.details || '').trim(), createdBy: actor.id, createdByName: actor.name,
+          createdAt: now().toISOString(), priority: data.priority == null ? 1 : data.priority, due: data.due || null,
+          status: 'open', areaId: a ? a.id : null, areaName: a ? a.name : null,
+          assignees: (data.assigneeIds || []).map(id => user(id)).filter(Boolean).map(u => ({ userId: u.id, name: u.name })),
+          comments: [], images: [], completedBy: null, completedByName: null, completedAt: null
+        };
+        (data.images || []).slice(0, MAX_IMAGES).forEach(d => { if (validImage(d)) t.images.push({ id: newId('p'), data: d, by: actor.id, byName: actor.name, at: now().toISOString() }); });
+        state.tasks.push(t);
+        log(actor, 'task', `Aufgabe „${title}“ erstellt`);
+        return t;
+      });
+    }
+    function setTaskStatus(taskId, status, actor) {
+      return atomic(() => {
+        const t = task(taskId); if (!t) fail('Aufgabe nicht gefunden.');
+        const old = t.status;
+        t.status = status;
+        if (status === 'done' || status === 'notdone') {
+          t.completedBy = actor.id; t.completedByName = actor.name; t.completedAt = now().toISOString();
+        } else { t.completedBy = null; t.completedByName = null; t.completedAt = null; }
+        log(actor, 'task', `„${t.title}“: ${TASK_LABEL[old]} → ${TASK_LABEL[status]}`);
+        return t;
+      });
+    }
+    function setTaskAssignees(taskId, userIds, actor) {
+      return atomic(() => {
+        const t = task(taskId); if (!t) fail('Aufgabe nicht gefunden.');
+        t.assignees = userIds.map(id => user(id)).filter(Boolean).map(u => ({ userId: u.id, name: u.name }));
+        const names = t.assignees.length ? t.assignees.map(a => a.name).join(', ') : 'niemandem';
+        log(actor, 'task', `„${t.title}“ zugewiesen an ${names}`);
+        return t;
+      });
+    }
+    function addTaskComment(taskId, text, actor) {
+      return atomic(() => {
+        const t = task(taskId); if (!t) fail('Aufgabe nicht gefunden.');
+        const c = (text || '').trim();
+        if (!c) fail('Bitte einen Kommentar eingeben.');
+        t.comments.push({ id: newId('c'), authorId: actor.id, authorName: actor.name, text: c, at: now().toISOString() });
+        log(actor, 'task', `Kommentar zu „${t.title}“`);
+        return t;
+      });
+    }
+
+    // --- Bilder an Aufgaben ---
+    function addTaskImage(taskId, dataUrl, actor) {
+      return atomic(() => {
+        const t = task(taskId); if (!t) fail('Aufgabe nicht gefunden.');
+        if (!actor || !actor.active) fail('Dafür fehlt die Berechtigung.');
+        if (!validImage(dataUrl)) fail('Das Bild konnte nicht verarbeitet werden.');
+        t.images = t.images || [];
+        if (t.images.length >= MAX_IMAGES) fail(`Pro Aufgabe sind höchstens ${MAX_IMAGES} Bilder möglich.`);
+        const img = { id: newId('p'), data: dataUrl, by: actor.id, byName: actor.name, at: now().toISOString() };
+        t.images.push(img);
+        log(actor, 'task', `Bild zu „${t.title}“ hinzugefügt`);
+        return img;
+      });
+    }
+    function removeTaskImage(taskId, imageId, actor) {
+      return atomic(() => {
+        const t = task(taskId); if (!t) fail('Aufgabe nicht gefunden.');
+        const img = (t.images || []).find(x => x.id === imageId); if (!img) fail('Bild nicht gefunden.');
+        if (!actor || !actor.active || !(isAdmin(actor) || img.by === actor.id)) fail('Nur Administratoren und die Person, die das Bild hochgeladen hat, dürfen es löschen.');
+        t.images = t.images.filter(x => x.id !== imageId);
+        log(actor, 'task', `Bild von „${t.title}“ gelöscht`);
+        return true;
+      });
+    }
+
+    // --- Dienstnotizen ---
+    function canNote(u, shiftId) { return !!(u && u.active && shift(shiftId) && (isAdmin(u) || isAssigned(shiftId, u.id))); }
+    function addShiftNote(shiftId, text, actor) {
+      return atomic(() => {
+        const s = shift(shiftId); if (!s) fail('Dienst nicht gefunden.');
+        const c = (text || '').trim();
+        if (!c) fail('Bitte eine Notiz eingeben.');
+        if (!canNote(actor, shiftId)) fail('Notizen dürfen nur die zugewiesenen Personen und Administratoren schreiben.');
+        s.notes = s.notes || [];
+        const n = { id: newId('n'), authorId: actor.id, authorName: actor.name, text: c, at: now().toISOString() };
+        s.notes.push(n);
+        log(actor, 'shift', `Notiz zum ${s.typeName} am ${s.date}`, s.id);
+        return n;
+      });
+    }
+    function recentNotes(days, limit) {
+      const t = today(), from = addDays(t, -days);
+      const out = [];
+      state.shifts.filter(s => s.date >= from && s.date <= t && (s.notes || []).length).forEach(s => s.notes.forEach(n => out.push({ shift: s, note: n })));
+      out.sort((a, b) => (a.note.at < b.note.at ? 1 : -1));
+      return out.slice(0, limit || 5);
+    }
+    function sortTasks(list) {
+      return list.sort((a, b) => (b.priority - a.priority) || ((a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : 0));
+    }
+    function mine(userId) {
+      const t = today();
+      const open = sortTasks(state.tasks.filter(x => isOpenTask(x.status) && x.assignees.some(a => a.userId === userId)));
+      return {
+        overdue: open.filter(x => x.due && x.due < t), today: open.filter(x => x.due === t),
+        upcoming: open.filter(x => x.due && x.due > t), undated: open.filter(x => !x.due), total: open.length
+      };
+    }
+    const allOpenTasks = () => sortTasks(state.tasks.filter(x => isOpenTask(x.status)));
+    const closedTasks = () => state.tasks.filter(x => !isOpenTask(x.status))
+      .sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''));
+    const isOverdue = t => !!(t.due && t.due < today() && isOpenTask(t.status));
+
+    // --- Kennzahlen für "Heute" ---
+    function stats(userId) {
+      const t = today();
+      const mineShifts = state.shifts.filter(s => s.date >= t && s.date <= addDays(t, 14) && s.status !== 'completed' && isAssigned(s.id, userId));
+      let openHandovers = 0;
+      for (const s of mineShifts) openHandovers += incoming(s.id).filter(x => isOpenItem(x.item.status)).length;
+      return {
+        openHandovers, myTasks: mine(userId).total,
+        urgent: state.tasks.filter(x => isOpenTask(x.status) && x.priority === 3).length,
+        next: nextShiftOf(userId)
+      };
+    }
+
+    // --- Verwaltung ---
+    function saveUser(u, actor) {
+      return atomic(() => {
+        if (!isAdmin(actor)) fail('Dafür fehlt die Berechtigung.');
+        const name = (u.name || '').trim();
+        if (!name) fail('Bitte einen Namen eingeben.');
+        const old = user(u.id);
+        if (old && old.role === 'admin' && old.active && !(u.role === 'admin' && u.active)) {
+          const others = state.users.filter(x => x.id !== u.id && x.role === 'admin' && x.active);
+          if (!others.length) fail('Es muss mindestens ein aktiver Administrator bleiben.');
+        }
+        if (old) { old.name = name; old.role = u.role; old.active = u.active; }
+        else state.users.push({ id: u.id || newId('u'), name, role: u.role, active: u.active !== false });
+        // Namens-Snapshots in der Historie bleiben bewusst unverändert.
+        log(actor, 'user', `Benutzer ${name} geändert`);
+      });
+    }
+    function addUser(name, role, actor) {
+      return saveUser({ id: newId('u'), name, role: role || 'user', active: true }, actor);
+    }
+    function saveShiftType(t, actor) {
+      return atomic(() => {
+        if (!isAdmin(actor)) fail('Dafür fehlt die Berechtigung.');
+        const name = (t.name || '').trim();
+        if (!name) fail('Bitte einen Namen eingeben.');
+        if (!(t.end > t.start)) fail('Das Ende muss nach dem Beginn liegen.');
+        const req = Math.max(1, Math.min(10, Number(t.required) || 1));
+        const old = state.shiftTypes.find(x => x.id === t.id);
+        if (old) { old.name = name; old.start = t.start; old.end = t.end; old.required = req; old.active = t.active; }
+        else {
+          const id = newId('t');
+          state.shiftTypes.push({ id, name, start: t.start, end: t.end, required: req, active: t.active !== false, sort: state.shiftTypes.reduce((m, x) => Math.max(m, x.sort), 0) + 1 });
+          state.templates[id] = { id: newId('tpl'), name: `Standard ${name}`, version: 0, items: [] };
+        }
+        log(actor, 'type', `Diensttyp ${name} geändert (gilt für neu erzeugte Dienste)`);
+        ensureShifts(today(), addDays(today(), 60));
+      });
+    }
+    function saveTemplate(typeId, items, actor) {
+      return atomic(() => {
+        if (!isAdmin(actor)) fail('Dafür fehlt die Berechtigung.');
+        const tpl = state.templates[typeId]; if (!tpl) fail('Vorlage nicht gefunden.');
+        tpl.items = items.filter(x => (x.title || '').trim()).map(x => ({ id: x.id || newId('ti'), title: x.title.trim(), areaId: x.areaId || null, required: !!x.required }));
+        tpl.version += 1;
+        log(actor, 'template', `Vorlage „${tpl.name}“ geändert (Version ${tpl.version})`);
+      });
+    }
+
+    return {
+      state, now, today, user, area, shift, item, task, isAdmin, canEdit, isAssigned,
+      ensureShifts, shiftsBetween, assignmentsOf, overview, nextShift, nextShiftOf,
+      assign, unassign, itemsOf, openItems, progress, setStatus, addItem, handover, incoming, chain,
+      complete, reopen, createTask, setTaskStatus, setTaskAssignees, addTaskComment, mine, allOpenTasks,
+      addTaskImage, removeTaskImage, canNote, addShiftNote, recentNotes, closedTasks, isOverdue, stats, saveUser, addUser, saveShiftType, saveTemplate, startTs, endTs
+    };
+  }
+
+  // ---------- Beispieldaten (läuft über die echten Regeln) ----------
+  function seedState(nowFn) {
+    const state = baseState();
+    const E = createEngine(state, nowFn);
+    const t = E.today();
+    const U = id => E.user(id);
+    const admin = U('u-bjoern');
+    E.ensureShifts(addDays(t, -7), addDays(t, 60));
+    const rotation = ['u-lisa', 'u-bjoern', 'u-sarah', 'u-tom'];
+    for (const s of E.shiftsBetween(addDays(t, -7), addDays(t, 60))) {
+      const d = diffDays(t, s.date);
+      const early = s.sort === 1;
+      if (d >= 1 && (early ? d % 5 === 2 : d % 4 === 3)) continue; // einzelne Dienste bleiben unbesetzt
+      const idx = ((((d * 2) + (early ? 0 : 1)) % 4) + 4) % 4;
+      const u = U(rotation[idx]);
+      E.assign(u.id, s.id, admin);
+      if (d < 0) {
+        const decisions = {};
+        E.itemsOf(s.id).forEach(i => { decisions[i.id] = { type: 'done' }; });
+        E.complete(s.id, decisions, u);
+      }
+    }
+    const early = E.shiftsBetween(t, t).find(s => s.sort === 1);
+    if (early) {
+      const lisa = U('u-lisa');
+      E.itemsOf(early.id).slice(0, 4).forEach(i => E.setStatus(i.id, 'done', '', lisa));
+      const extra = E.addItem(early.id, 'Tränke auf Weide 2 kontrollieren', lisa);
+      E.handover(extra.id, 'Ventil scheint undicht zu sein. Bitte beim Abenddienst kontrollieren.', lisa);
+      E.addShiftNote(early.id, 'Die Stute auf Box 4 hat schlecht gefressen. Bitte im Auge behalten.', lisa);
+    }
+    const mk = (title, details, by, prio, dueOff, areaId, assigneeIds, ageHours) => {
+      const task = E.createTask({ title, details, priority: prio, due: dueOff == null ? null : addDays(t, dueOff), areaId, assigneeIds }, U(by));
+      task.createdAt = new Date(now0(nowFn).getTime() - ageHours * 3600000).toISOString();
+    };
+    mk('Zaun auf Weide 3 reparieren', 'Zwei Pfosten wackeln, Litze hängt durch.', 'u-lisa', 2, 2, 'a-weide', ['u-bjoern'], 48);
+    mk('Heu bestellen', '', 'u-bjoern', 1, 5, null, ['u-lisa'], 72);
+    mk('Lampe im Stall austauschen', 'Gang links, flackert seit gestern.', 'u-sarah', 3, 0, 'a-haupt', ['u-bjoern', 'u-tom'], 5);
+    mk('Tierarzttermin vorbereiten', '', 'u-lisa', 1, 7, null, ['u-sarah'], 96);
+    mk('Tränke auf Weide 1 reparieren', '', 'u-tom', 2, -1, 'a-weide', ['u-bjoern'], 144);
+    return state;
+  }
+  const now0 = f => (f ? f() : new Date());
+
+  const api = {
+    createEngine, seedState, baseState,
+    util: { pad, dstr, parseD, addDays, diffDays, fmtMin, parseMin, atTime, weekStart, plural, isOpenItem, isOpenTask, ITEM_LABEL, TASK_LABEL, PRIO_LABEL, HANDOVER_WARN_DEPTH }
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Core = api;
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script>
+/* Stalldienst: Oberfläche. Rendert Strings, Ereignisse laufen über data-act (Event-Delegation).
+   Fachregeln stehen ausschließlich in core.js. */
+(function () {
+  'use strict';
+  const C = window.Core; const U = C.util;
+  const STORE_KEY = 'stalldienst-prototyp-v1';
+  const CFG = window.STALL_CONFIG || null;     // gesetzt = Online-Version mit Supabase, sonst Demo im Browser
+  const ONLINE = !!CFG;
+  let S = null;                                  // Abgleich (nur online)
+
+  // ---------- Zustand ----------
+  let state; let E;
+  const ui = { auth: null, offline: false, dirty: false, imgLoading: {}, me: 'u-bjoern', tab: 'today', stack: [], sheet: null, toast: null, sched: null, tasksScope: 'mine', showDone: false, confirmReset: false, tpl: null };
+
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      if (d && d.v === 1 && d.state && Array.isArray(d.state.shifts) && Array.isArray(d.state.users)) return d;
+    } catch (e) { /* ignorieren: dann Beispieldaten */ }
+    return null;
+  }
+  function save() {
+    if (ONLINE) return true;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, me: ui.me, state })); return true; } catch (e) { return false; /* Speicher voll oder nicht verfügbar */ }
+  }
+  function boot(fresh) {
+    const saved = fresh ? null : loadSaved();
+    state = saved ? saved.state : C.seedState();
+    ui.me = saved ? saved.me : 'u-bjoern';
+    E = C.createEngine(state);
+    const t = E.today();
+    E.ensureShifts(U.addDays(t, -7), U.addDays(t, 60));
+    const me = E.user(ui.me);
+    if (!me || !me.active) ui.me = (state.users.find(u => u.active && u.role === 'admin') || state.users.find(u => u.active) || state.users[0]).id;
+    ui.sched = { mode: 'day', anchor: t, selected: t };
+    save();
+  }
+
+  // ---------- Bilder ----------
+  function readImage(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !/^image\//.test(file.type || '')) { reject(new Error('Das ist keine Bilddatei.')); return; }
+      const url = URL.createObjectURL(file); const img = new Image();
+      img.onload = () => {
+        try {
+          const max = 1280; const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * k)); const h = Math.max(1, Math.round(img.naturalHeight * k));
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url); resolve(c.toDataURL('image/jpeg', 0.72));
+        } catch (e) { URL.revokeObjectURL(url); reject(new Error('Das Bild konnte nicht verarbeitet werden.')); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Das Bild konnte nicht gelesen werden.')); };
+      img.src = url;
+    });
+  }
+  const photoBtn = (kind, id, label) => `<label class="btn photo-btn">${ic('image', 22)}${esc(label)}<input type="file" accept="image/*" multiple data-file="${kind}" data-id="${id || ''}" aria-label="${esc(label)}"></label>`;
+  const thumbs = (list, act, id, removable) => list.length ? `<div class="thumbs">${list.map((im, k) => `<div class="thumb"><button class="thumb-open" data-act="${act}" data-id="${id}" data-v="${removable ? k : im.id}" aria-label="Bild ${k + 1} ansehen">${(im.data || typeof im === 'string') ? `<img src="${im.data || im}" alt="Bild ${k + 1}">` : '<span class="thumb-wait">Lädt …</span>'}</button>${removable ? `<button class="thumb-x" data-act="nt-img-del" data-v="${k}" aria-label="Bild ${k + 1} entfernen">${ic('x', 16)}</button>` : ''}</div>`).join('')}</div>` : '';
+  async function addFiles(files, onEach) {
+    let failed = 0;
+    for (const f of Array.from(files)) {
+      try { onEach(await readImage(f)); } catch (e) { failed++; toast(e.message || 'Bild konnte nicht hinzugefügt werden.', 'bad'); }
+    }
+    return failed;
+  }
+
+  // ---------- Helfer ----------
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = id => document.getElementById(id);
+  const me = () => E.user(ui.me);
+  const isAdmin = () => E.isAdmin(me());
+  const fmtLong = s => new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }).format(U.parseD(s));
+  const fmtShort = s => new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: 'numeric', month: 'short' }).format(U.parseD(s));
+  const fmtMonth = s => new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' }).format(U.parseD(s));
+  function relDay(s) {
+    const t = E.today(); const d = U.diffDays(t, s);
+    return d === 0 ? 'Heute' : d === 1 ? 'Morgen' : d === -1 ? 'Gestern' : fmtShort(s);
+  }
+  const isoDate = iso => U.dstr(new Date(iso));
+  const fmtTime = iso => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  const fmtStamp = iso => `${relDay(isoDate(iso))}, ${fmtTime(iso)} Uhr`;
+  const timeRange = s => `${U.fmtMin(s.start)}–${U.fmtMin(s.end)}`;
+  const names = list => list.length ? list.join(', ') : '';
+
+  const PATHS = {
+    circle: '<circle cx="12" cy="12" r="9"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    'check-circle': '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    'x-circle': '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+    handover: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 9l3 3-3 3"/>',
+    left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    list: '<path d="M10 7h10M10 12h10M10 17h10"/><path d="M3.5 7l1.2 1.2L7 6M3.5 12l1.2 1.2L7 11M3.5 17l1.2 1.2L7 16"/>',
+    more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    alert: '<path d="M12 4l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.6v.01"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',
+    'user-plus': '<circle cx="10" cy="8" r="4"/><path d="M3 20c1-4 3.5-6 7-6M18 9v6M15 12h6"/>',
+    hand: '<path d="M8 12V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7-3 0-4.5-1.5-6-4.5L4 12.5a1.5 1.5 0 012.5-1.5L8 13"/>',
+    star: '<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.2 7.2 18.9l1-5.4-4-3.8 5.4-.7z"/>',
+    pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    send: '<path d="M4 12l16-8-6 17-3-7z"/>',
+    history: '<path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7L4 9"/><path d="M4 4v5h5M12 8v4l3 2"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.2-5.5 6.5-5.5s5.7 2 6.5 5.5M16 5a3.5 3.5 0 010 7M18 14.5c1.7.6 2.9 2.4 3.5 5.5"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+    up: '<path d="M6 14l6-6 6 6"/>', down: '<path d="M6 10l6 6 6-6"/>', trash: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+    image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>', reopen: '<path d="M4 12a8 8 0 018-8 8 8 0 017 4M20 4v4h-4M20 12a8 8 0 01-8 8 8 8 0 01-7-4M4 20v-4h4"/>'
+  };
+  const ic = (n, s) => `<svg class="ic" width="${s || 24}" height="${s || 24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[n] || ''}</svg>`;
+  const pill = (text, kind, icon) => `<span class="pill ${kind || ''}">${icon ? ic(icon, 14) : ''}${esc(text)}</span>`;
+  const avatar = (name, size) => `<span class="avatar" style="--s:${size || 32}px" aria-hidden="true">${esc(String(name).slice(0, 1).toUpperCase())}</span>`;
+  const ITEM_ICON = { open: 'circle', progress: 'clock', done: 'check-circle', notdone: 'x-circle', handed: 'handover' };
+  const ITEM_KIND = { progress: 'info', notdone: 'bad', handed: 'warn' };
+  const PRIO_KIND = ['', 'info', 'warn', 'bad'];
+  const PRIO_ICON = ['', '', 'alert', 'alert'];
+
+  // ---------- Meldungen ----------
+  let toastTimer = null;
+  function toast(msg, kind) {
+    ui.toast = { msg, kind: kind || 'ok' };
+    renderToast();
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { ui.toast = null; renderToast(); }, 4200);
+  }
+  function renderToast() {
+    $('toastRoot').innerHTML = ui.toast ? `<div class="toast"><div class="wrap"><div class="msg ${ui.toast.kind === 'bad' ? 'bad' : ''}" role="${ui.toast.kind === 'bad' ? 'alert' : 'status'}">${esc(ui.toast.msg)}</div></div></div>` : '';
+  }
+  // lokal sichern bzw. an den Server schicken (online: asynchron, bei Ablehnung wird zurückgenommen)
+  function persist() { if (ONLINE) { S.schedulePush(); return true; } return save(); }
+  function run(fn, okMsg) {
+    try { const r = fn(); persist(); if (okMsg) toast(okMsg); render(); return r; }
+    catch (e) { toast(e.message || 'Das hat nicht geklappt.', 'bad'); render(); return null; }
+  }
+
+  // ---------- Navigation ----------
+  const current = () => ui.stack.length ? ui.stack[ui.stack.length - 1] : { name: ui.tab };
+  function go(name, params) {
+    ui.stack.push(Object.assign({ name, prevScroll: window.scrollY }, params || {}));
+    render(true); window.scrollTo(0, 0);
+  }
+  function back() {
+    const e = ui.stack.pop();
+    render(true); window.scrollTo(0, e ? e.prevScroll || 0 : 0);
+  }
+  function setTab(t) { ui.tab = t; ui.stack = []; render(true); window.scrollTo(0, 0); }
+
+  // ---------- Bausteine ----------
+  function shiftCard(ov, opts) {
+    const s = ov.shift; const mine = E.isAssigned(s.id, ui.me);
+    let badge = '';
+    if (s.status === 'completed') badge = pill('Abgeschlossen', 'ok', 'check');
+    else if (ov.unfilled) badge = pill('Unbesetzt', 'bad', 'alert');
+    else if (mine) badge = pill('Mein Dienst', 'info', 'user');
+    const who = ov.assignees.length
+      ? ov.assignees.map(a => `${avatar(a.userName, 30)}<span>${esc(a.userName)}</span>`).join('')
+      : `<span>Unbesetzt</span>`;
+    let act = '';
+    if (s.status !== 'completed' && (opts || {}).actions !== false) {
+      if (isAdmin()) act = `<button class="sc-act" data-act="assign-open" data-id="${s.id}" aria-label="${esc(s.typeName)} zuweisen">${ic('user-plus')}</button>`;
+      else if (ov.unfilled && !mine && me().active) act = `<button class="sc-act" data-act="claim" data-id="${s.id}" aria-label="${esc(s.typeName)} übernehmen">${ic('hand')}</button>`;
+    }
+    return `<div class="card shiftcard"><button class="sc-open" data-act="open-shift" data-id="${s.id}">
+      <span class="sc-main"><span class="sc-type">${esc(s.typeName)}</span><span class="sc-time">${timeRange(s)}</span>
+      <span class="sc-who ${ov.assignees.length ? '' : 'empty'}">${who}</span>${(s.notes || []).length ? `<span class="sc-note">${ic('chat', 15)}${s.notes.length} ${s.notes.length === 1 ? 'Notiz' : 'Notizen'}</span>` : ''}</span>
+      <span class="sc-badge">${badge}</span></button>${act}</div>`;
+  }
+
+  function checkRow(i, editable) {
+    const st = i.status;
+    const sub = [];
+    if (i.areaName) sub.push(esc(i.areaName));
+    if (i.comment) sub.push('„' + esc(i.comment) + '“');
+    const tags = [];
+    if (i.required && U.isOpenItem(st)) tags.push(pill('Pflicht', 'req', 'star'));
+    if (st !== 'open' && st !== 'done') tags.push(pill(U.ITEM_LABEL[st], ITEM_KIND[st], ''));
+    const canToggle = editable && st !== 'handed';
+    const label = st === 'done' ? `${i.title}, erledigt. Zurücksetzen` : `${i.title} als erledigt markieren`;
+    return `<div class="crow st-${st}">
+      <button class="crow-check" data-act="toggle-item" data-id="${i.id}" ${canToggle ? '' : 'disabled'} aria-label="${esc(label)}">${ic(ITEM_ICON[st], 32)}</button>
+      <button class="crow-body" data-act="item-actions" data-id="${i.id}" aria-label="Aktionen für ${esc(i.title)}">
+        <span class="crow-text"><span class="crow-title">${esc(i.title)}</span>${sub.length ? `<span class="crow-sub">${sub.join(' · ')}</span>` : ''}<span class="crow-tags">${tags.join('')}</span></span>
+        ${ic('more', 22)}</button></div>`;
+  }
+
+  function taskRow(t) {
+    const late = E.isOverdue(t);
+    const meta = [];
+    if (t.due) meta.push(`<span class="${late ? 'late' : ''}">${ic('calendar', 15)}${late ? 'Überfällig · ' : ''}${esc(relDay(t.due))}</span>`);
+    if (t.assignees.length) meta.push(`<span>${ic('user', 15)}${esc(names(t.assignees.map(a => a.name)))}</span>`);
+    if (t.areaName) meta.push(`<span>${ic('pin', 15)}${esc(t.areaName)}</span>`);
+    if ((t.images || []).length) meta.push(`<span>${ic('image', 15)}${t.images.length}</span>`);
+    const urgent = t.priority === 3 && U.isOpenTask(t.status);
+    return `<button class="trow ${urgent ? 'urgent' : ''} ${t.status === 'done' ? 'done' : ''}" data-act="open-task" data-id="${t.id}">
+      <span class="t-top"><span class="t-title">${esc(t.title)}</span>${t.priority >= 2 ? pill(U.PRIO_LABEL[t.priority], PRIO_KIND[t.priority], PRIO_ICON[t.priority]) : ''}${t.status === 'done' ? pill('Erledigt', 'ok', 'check') : ''}</span>
+      ${meta.length ? `<span class="t-meta">${meta.join('')}</span>` : ''}</button>`;
+  }
+  const taskSection = (title, list, kind) => list.length ? `<section><h2 class="sec ${kind || ''}">${esc(title)}</h2><div class="card list">${list.map(taskRow).join('')}</div></section>` : '';
+
+  function seg(items, value, act) {
+    return `<div class="seg" role="group">${items.map(([v, l]) => `<button data-act="${act}" data-v="${v}" aria-pressed="${value === v}">${esc(l)}</button>`).join('')}</div>`;
+  }
+
+  // ---------- Ansichten ----------
+  function viewToday() {
+    const t = E.today();
+    const list = E.shiftsBetween(t, t).map(s => E.overview(s));
+    const st = E.stats(ui.me);
+    const hour = new Date().getHours();
+    const hello = `${hour < 11 ? 'Guten Morgen' : hour < 18 ? 'Guten Tag' : 'Guten Abend'}, ${me().name}`;
+    const nxt = st.next;
+    const nextText = nxt ? `${relDay(nxt.date)} ${U.fmtMin(nxt.start)}` : 'Keiner';
+    const tile = (label, value, icon, act, cls) => `<button class="card tile ${cls || ''}" data-act="${act}"><span class="tile-label">${ic(icon, 16)}${esc(label)}</span><span class="tile-value">${esc(value)}</span></button>`;
+    const rn = E.recentNotes(3, 4);
+    const notesToday = rn.length ? `<section class="stack-s"><h2 class="sec">Neueste Dienstnotizen</h2><div class="card list">${rn.map(x => `<button class="listrow" data-act="open-shift" data-id="${x.shift.id}" style="align-items:flex-start"><span style="flex:1;min-width:0"><span style="overflow-wrap:anywhere">${esc(x.note.text)}</span><br><span class="small muted">${esc(x.note.authorName)} · ${esc(x.shift.typeName)}, ${esc(relDay(x.shift.date))}</span></span>${ic('right', 18)}</button>`).join('')}</div></section>` : '';
+    const body = `<div class="stack">
+      <div><h1>${esc(hello)}</h1><p class="muted" style="margin-top:6px">${esc(fmtLong(t))}</p></div>
+      <section class="stack-s"><h2 class="sec">Heute</h2>${list.length ? list.map(o => shiftCard(o)).join('') : '<div class="card pad muted">Heute sind keine Dienste geplant.</div>'}</section>
+      ${notesToday}
+      <div class="tiles">
+        ${tile('Offene Übergaben', st.openHandovers, 'handover', 'tile-handover', st.openHandovers ? 'warm' : '')}
+        ${tile('Meine Aufgaben', st.myTasks, 'list', 'tile-mine', '')}
+        ${tile('Dringende Aufgaben', st.urgent, 'alert', 'tile-urgent', st.urgent ? 'hot' : '')}
+        ${tile('Nächster Dienst', nextText, 'clock', 'tile-next', '')}
+      </div></div>`;
+    const action = nxt ? `<button class="btn primary" data-act="open-shift" data-id="${nxt.id}">${ic('sun', 22)}${nxt.date === t ? 'Meinen Dienst öffnen' : 'Nächsten Dienst öffnen'}: ${esc(nxt.typeName)}</button>` : '';
+    return { brand: true, body, action };
+  }
+
+  function schedRange() {
+    const s = ui.sched;
+    if (s.mode === 'day') return [s.anchor, s.anchor];
+    if (s.mode === 'week') { const w = U.weekStart(s.anchor); return [w, U.addDays(w, 6)]; }
+    const first = s.anchor.slice(0, 8) + '01';
+    const last = U.dstr(new Date(U.parseD(first).getFullYear(), U.parseD(first).getMonth() + 1, 0));
+    return [first, last];
+  }
+  function viewSchedule() {
+    const s = ui.sched; const [from, to] = schedRange();
+    const before = state.shifts.length; E.ensureShifts(ONLINE && from < E.today() ? E.today() : from, to); if (state.shifts.length !== before) persist();
+    const ovs = E.shiftsBetween(from, to).map(x => E.overview(x));
+    const on = d => ovs.filter(o => o.shift.date === d);
+    let title;
+    if (s.mode === 'day') title = fmtLong(s.anchor);
+    else if (s.mode === 'week') title = `${fmtShort(from)} – ${fmtShort(to)}`;
+    else title = fmtMonth(s.anchor);
+    let content = '';
+    if (s.mode === 'day') {
+      content = `<div class="stack-s">${on(from).map(o => shiftCard(o)).join('') || '<div class="card pad muted">Keine Dienste.</div>'}</div>`;
+    } else if (s.mode === 'week') {
+      content = `<div class="stack">${Array.from({ length: 7 }, (_, k) => U.addDays(from, k)).map(d => {
+        const isT = d === E.today();
+        return `<section class="stack-s"><h2 class="sec ${isT ? '' : ''}" ${isT ? 'style="color:var(--accent)"' : ''}>${isT ? 'Heute · ' : ''}${esc(fmtLong(d))}</h2>${on(d).map(o => shiftCard(o)).join('')}</section>`;
+      }).join('')}</div>`;
+    } else {
+      const firstDow = (U.parseD(from).getDay() + 6) % 7;
+      const count = U.diffDays(from, to) + 1;
+      const cells = [];
+      for (let k = 0; k < firstDow; k++) cells.push('<span></span>');
+      for (let k = 0; k < count; k++) {
+        const d = U.addDays(from, k);
+        const dots = on(d).map(o => `<i class="${o.shift.status === 'completed' ? 'ok' : o.unfilled ? 'bad' : E.isAssigned(o.shift.id, ui.me) ? 'info' : ''}"></i>`).join('');
+        cells.push(`<button class="day ${d === E.today() ? 'today' : ''}" data-act="sched-day" data-v="${d}" aria-pressed="${d === s.selected}" aria-label="${esc(fmtLong(d))}"><span>${k + 1}</span><span class="dots">${dots}</span></button>`);
+      }
+      content = `<div class="stack"><div><div class="cal">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(x => `<span class="dow">${x}</span>`).join('')}${cells.join('')}</div>
+        <div class="legend" style="margin-top:10px"><span><i style="background:var(--bad)"></i>Unbesetzt</span><span><i style="background:var(--info)"></i>Mein Dienst</span><span><i style="background:var(--muted)"></i>Besetzt</span><span><i style="background:var(--ok)"></i>Abgeschlossen</span></div></div>
+        <section class="stack-s"><h2 class="sec">${esc(fmtLong(s.selected))}</h2>${on(s.selected).map(o => shiftCard(o)).join('') || '<div class="card pad muted">Keine Dienste.</div>'}</section></div>`;
+    }
+    const body = `<div class="stack"><h1>Dienstplan</h1>
+      ${seg([['day', 'Tag'], ['week', 'Woche'], ['month', 'Monat']], s.mode, 'sched-mode')}
+      <div class="nav"><button class="icon-btn" data-act="sched-prev" aria-label="Zurück">${ic('left')}</button><button class="nav-title" data-act="sched-today" aria-label="${esc(title)}, zu heute springen">${esc(title)}</button><button class="icon-btn" data-act="sched-next" aria-label="Weiter">${ic('right')}</button></div>
+      ${content}</div>`;
+    return { brand: true, body };
+  }
+
+  function viewShift(p) {
+    const s = E.shift(p.id);
+    if (!s) return { title: 'Dienst', body: '<div class="empty-state">Dieser Dienst existiert nicht mehr.</div>' };
+    const ov = E.overview(s); const editable = E.canEdit(me(), s.id); const prog = E.progress(s.id);
+    const inc = E.incoming(s.id);
+    const items = E.itemsOf(s.id).filter(i => i.origin !== 'handover');
+    const who = ov.assignees.length ? ov.assignees.map(a => `${avatar(a.userName, 30)}<span>${esc(a.userName)}</span>`).join('') : '<span>Unbesetzt</span>';
+    const head = `<div class="card pad stack-s">
+      <div style="font-family:var(--font-display);font-weight:700;font-size:20px">${esc(relDay(s.date))} • ${timeRange(s)}</div>
+      <div class="sc-who ${ov.assignees.length ? '' : 'empty'}" style="margin:0">${who}</div>
+      ${s.status === 'completed' ? `<div>${pill('Abgeschlossen', 'ok', 'check')}</div><div class="small muted">von ${esc(s.completedByName || '?')}, ${esc(fmtStamp(s.completedAt))}</div>` :
+        `<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${prog.total}" aria-valuenow="${prog.done}"><i style="width:${prog.total ? Math.round(prog.done / prog.total * 100) : 0}%"></i></div>
+         <div class="small muted">${prog.done} von ${prog.total} Aufgaben erledigt</div>`}
+      ${s.status !== 'completed' && !editable ? `<div class="small muted" style="display:flex;gap:6px;align-items:flex-start">${ic('lock', 16)}<span>Du kannst diesen Dienst ansehen. Bearbeiten dürfen ihn die zugewiesenen Personen und Administratoren.</span></div>` : ''}
+    </div>`;
+    const incHtml = inc.length ? `<section class="stack-s"><h2 class="sec warn">Übergaben</h2>${inc.map(x => {
+      const h = x.handover; const from = x.from;
+      const label = from ? `Übergabe vom ${from.typeName}${from.date !== s.date ? ' · ' + relDay(from.date) : ''}` : 'Übergabe';
+      return `<div class="handover"><div class="ho-head">${ic('alert', 16)}${esc(label)}</div>
+        ${h.comment ? `<div class="ho-comment">„${esc(h.comment)}“</div>` : ''}
+        <div class="ho-meta">von ${esc(h.byName)}, ${esc(fmtStamp(h.at))}${x.item.depth >= U.HANDOVER_WARN_DEPTH ? ` · ${pill(`Zum ${x.item.depth}. Mal übergeben`, 'bad', 'alert')}` : ''}</div>
+        ${checkRow(x.item, editable)}</div>`;
+    }).join('')}</section>` : '';
+    const list = `<section class="stack-s"><h2 class="sec">Checkliste</h2>${items.length ? items.map(i => checkRow(i, editable)).join('') : '<div class="card pad muted">Diese Checkliste ist leer. Administratoren können unter Mehr eine Vorlage anlegen.</div>'}</section>`;
+    const notes = s.notes || []; const canNote = E.canNote(me(), s.id);
+    const notesHtml = `<section class="stack-s"><h2 class="sec">Dienstnotizen</h2><div class="card pad">
+      ${notes.length ? notes.map(n => `<div class="comment"><div style="overflow-wrap:anywhere;white-space:pre-wrap">${esc(n.text)}</div><div class="who">${esc(n.authorName)} · ${esc(fmtStamp(n.at))}</div></div>`).join('') : '<div class="muted small">Keine Notizen. Hier kannst du festhalten, was im Dienst besonders war.</div>'}
+      ${canNote ? `<div class="field" style="margin-top:12px"><label for="note-text">Neue Notiz zum Dienst</label><div class="btn-row"><input type="text" id="note-text" data-enter="note-send" placeholder="z. B. Pferd hat schlecht gefressen" autocomplete="off"><button class="btn primary" id="note-send" data-act="shift-note" data-id="${s.id}" style="width:56px;flex:none;padding:0" aria-label="Notiz senden">${ic('send', 22)}</button></div></div>` : ''}</div></section>`;
+    let action = '';
+    if (editable) action = `<button class="btn primary" data-act="complete-open" data-id="${s.id}">${ic('check', 22)}Dienst abschließen</button>`;
+    else if (s.status !== 'completed' && ov.unfilled && !E.isAssigned(s.id, ui.me) && me().active) action = `<button class="btn primary" data-act="claim" data-id="${s.id}">${ic('hand', 22)}Diesen Dienst übernehmen</button>`;
+    const menu = (isAdmin() && s.status !== 'completed') || editable || (isAdmin() && s.status === 'completed');
+    return { title: s.typeName, right: menu ? `<button class="icon-btn" data-act="shift-menu" data-id="${s.id}" aria-label="Weitere Aktionen">${ic('more')}</button>` : '', body: `<div class="stack">${head}${incHtml}${list}${notesHtml}</div>`, action };
+  }
+
+  function viewTasks() {
+    const mine = ui.tasksScope === 'mine';
+    let body = `<div class="stack"><h1>${mine ? 'Meine Aufgaben' : 'Aufgaben'}</h1>${seg([['mine', 'Meine'], ['all', 'Alle']], ui.tasksScope, 'tasks-scope')}`;
+    if (mine) {
+      const nxt = E.nextShiftOf(ui.me);
+      if (nxt) {
+        const inc = E.incoming(nxt.id).filter(x => U.isOpenItem(x.item.status));
+        const open = E.itemsOf(nxt.id).filter(i => i.origin !== 'handover' && U.isOpenItem(i.status)).length;
+        body += `<section class="stack-s"><h2 class="sec">Mein nächster Dienst</h2><div class="card list">
+          <button class="listrow" data-act="open-shift" data-id="${nxt.id}"><span style="flex:1"><b>${esc(nxt.typeName)} · ${esc(relDay(nxt.date))} ${U.fmtMin(nxt.start)}</b><br><span class="small muted">${open} ${open === 1 ? 'Punkt' : 'Punkte'} auf der Checkliste</span></span>${ic('right', 20)}</button>
+          ${inc.map(x => `<button class="listrow" data-act="open-shift" data-id="${nxt.id}"><span style="flex:1;color:var(--warn)">${ic('alert', 16)} <b>${esc(x.item.title)}</b><br><span class="small muted">Übergabe · ${esc(x.from ? x.from.typeName : '')}</span></span>${ic('right', 20)}</button>`).join('')}
+        </div></section>`;
+      }
+      const m = E.mine(ui.me);
+      body += taskSection('Überfällig', m.overdue, 'bad') + taskSection('Heute fällig', m.today) + taskSection('Demnächst', m.upcoming) + taskSection('Ohne Termin', m.undated);
+      if (!m.total) body += `<div class="card empty-state">${ic('check-circle', 40)}<div><b>Nichts offen</b></div><div class="small">Dir ist aktuell keine offene Aufgabe zugewiesen.</div></div>`;
+    } else {
+      const open = E.allOpenTasks();
+      body += taskSection('Offen', open);
+      if (!open.length) body += `<div class="card empty-state">${ic('check-circle', 40)}<div><b>Nichts offen</b></div></div>`;
+      body += `<button class="btn ghost" data-act="toggle-done" aria-pressed="${ui.showDone}">${ui.showDone ? 'Erledigte ausblenden' : 'Erledigte anzeigen'}</button>`;
+      if (ui.showDone) body += taskSection('Abgeschlossen', E.closedTasks());
+    }
+    body += '</div>';
+    return { brand: true, body, right: `<button class="icon-btn" data-act="new-task-open" aria-label="Neue Aufgabe">${ic('plus')}<span>Neu</span></button>` };
+  }
+
+  function viewTask(p) {
+    const t = E.task(p.id);
+    if (!t) return { title: 'Aufgabe', body: '<div class="empty-state">Diese Aufgabe existiert nicht mehr.</div>' };
+    const late = E.isOverdue(t);
+    const body = `<div class="stack">
+      <div class="card pad stack-s"><h1 style="font-size:24px">${esc(t.title)}</h1>
+        <div class="btn-row" style="flex-wrap:wrap">${pill(U.PRIO_LABEL[t.priority], PRIO_KIND[t.priority], PRIO_ICON[t.priority])}${pill(U.TASK_LABEL[t.status], t.status === 'done' ? 'ok' : t.status === 'notdone' ? 'bad' : t.status === 'progress' ? 'info' : '')}${late ? pill('Überfällig', 'bad', 'alert') : ''}</div>
+        ${t.details ? `<p style="overflow-wrap:anywhere">${esc(t.details)}</p>` : ''}
+        <div>${t.due ? `<div class="kv"><span class="muted">Fällig</span><b>${esc(fmtLong(t.due))}</b></div>` : ''}
+        ${t.areaName ? `<div class="kv"><span class="muted">Bereich</span><b>${esc(t.areaName)}</b></div>` : ''}
+        <div class="kv"><span class="muted">Erstellt von</span><b>${esc(t.createdByName)}, ${esc(fmtStamp(t.createdAt))}</b></div>
+        ${t.completedAt ? `<div class="kv"><span class="muted">${t.status === 'done' ? 'Erledigt von' : 'Abgeschlossen von'}</span><b>${esc(t.completedByName)}, ${esc(fmtStamp(t.completedAt))}</b></div>` : ''}</div></div>
+      <section class="stack-s"><h2 class="sec">Bilder</h2><div class="card pad stack-s">
+        ${(t.images || []).length ? thumbs(t.images, 'img-view', t.id, false) : '<div class="muted small">Noch keine Bilder.</div>'}
+        ${(t.images || []).length < 4 ? photoBtn('task-img', t.id, 'Foto hinzufügen') : '<div class="muted small">Maximal 4 Bilder pro Aufgabe.</div>'}</div></section>
+      <section class="stack-s"><h2 class="sec">Status</h2>
+        ${U.isOpenTask(t.status) ? `<button class="btn ok" data-act="task-status" data-v="done" data-id="${t.id}">${ic('check', 22)}Als erledigt markieren</button>` : ''}
+        ${seg([['open', 'Offen'], ['progress', 'In Arbeit'], ['done', 'Erledigt'], ['notdone', 'Nicht erl.']], t.status, 'task-status-seg')}</section>
+      <section class="stack-s"><h2 class="sec">Zuständig</h2><div class="card pad stack-s">
+        ${t.assignees.length ? `<div class="chips">${t.assignees.map(a => `<span class="chip" style="min-height:44px">${avatar(a.name, 26)}${esc(a.name)}</span>`).join('')}</div>` : '<div class="muted">Niemand zugewiesen</div>'}
+        <button class="btn" data-act="task-assignees-open" data-id="${t.id}">${ic('user-plus', 22)}Zuständige ändern</button></div></section>
+      <section class="stack-s"><h2 class="sec">Kommentare</h2><div class="card pad">
+        ${t.comments.length ? t.comments.map(c => `<div class="comment"><div style="overflow-wrap:anywhere">${esc(c.text)}</div><div class="who">${esc(c.authorName)} · ${esc(fmtStamp(c.at))}</div></div>`).join('') : '<div class="muted small">Noch keine Kommentare.</div>'}
+        <div class="field" style="margin-top:12px"><label for="comment-text">Neuer Kommentar</label><div class="btn-row"><input type="text" id="comment-text" data-enter="comment-send" placeholder="Kommentar schreiben" autocomplete="off"><button class="btn primary" id="comment-send" data-act="task-comment" data-id="${t.id}" style="width:56px;flex:none;padding:0" aria-label="Kommentar senden">${ic('send', 22)}</button></div></div></div></section>
+    </div>`;
+    return { title: 'Aufgabe', body };
+  }
+
+  function demoMore() {
+    return `<section class="stack-s"><h2 class="sec">Demo: Benutzer wechseln</h2><div class="card list">${state.users.filter(x => x.active).map(x => `<button class="listrow" data-act="switch-user" data-id="${x.id}">${avatar(x.name, 36)}<span style="flex:1"><b>${esc(x.name)}</b> <span class="muted small">· ${x.role === 'admin' ? 'Administrator' : 'Benutzer'}</span></span>${x.id === ui.me ? ic('check', 22) : ''}</button>`).join('')}</div>
+        <p class="small muted">So probierst du aus, was Administratoren und normale Benutzer sehen und dürfen.</p></section>
+      <section class="stack-s"><h2 class="sec">Prototyp</h2><div class="card pad stack-s"><p class="small muted">Alle Daten bleiben nur in diesem Browser gespeichert. Mehrere Personen gleichzeitig und Push-Mitteilungen kommen mit der Online-Version.</p>
+        ${ui.confirmReset ? `<p><b>Alle Änderungen gehen verloren.</b> Wirklich zurücksetzen?</p><div class="btn-row"><button class="btn bad" data-act="reset-yes">Ja, zurücksetzen</button><button class="btn" data-act="reset-no">Abbrechen</button></div>` : `<button class="btn ghost" data-act="reset-ask">${ic('reopen', 20)}Demo-Daten zurücksetzen</button>`}</div></section>`;
+  }
+  function onlineMore(u, admin) {
+    const ret = (state.settings.photoRetentionDays || {}).days || 14;
+    return `${admin ? `<section class="stack-s"><h2 class="sec">Fotos</h2><div class="card pad stack-s"><div class="field"><label for="ret">Fotos löschen, Tage nachdem die Aufgabe erledigt ist</label><input type="number" id="ret" inputmode="numeric" min="1" max="365" value="${ret}" data-change="retention"></div><p class="small muted">Offene Aufgaben behalten ihre Fotos. Texte, Kommentare und der Verlauf bleiben immer erhalten.</p></div></section>` : ''}
+      <section class="stack-s"><h2 class="sec">Konto</h2><div class="card pad stack-s"><div class="kv"><span class="muted">E-Mail</span><b style="overflow-wrap:anywhere">${esc((S.session && S.session.user.email) || '')}</b></div>
+        <button class="btn" data-act="rename-open">${ic('user', 22)}Anzeigenamen ändern</button>
+        <button class="btn" data-act="sync-now">${ic('reopen', 22)}Jetzt aktualisieren</button>
+        <button class="btn ghost" data-act="sign-out">Abmelden</button></div></section>`;
+  }
+  function viewMore() {
+    const u = me();
+    const admin = isAdmin();
+    const waiting = ONLINE ? state.users.filter(x => !x.active).length : 0;
+    const link = (act, icon, label, sub) => `<button class="listrow" data-act="${act}">${ic(icon, 22)}<span style="flex:1"><b>${esc(label)}</b>${sub ? `<br><span class="small muted">${esc(sub)}</span>` : ''}</span>${ic('right', 18)}</button>`;
+    const body = `<div class="stack"><h1>Mehr</h1>
+      <div class="card pad" style="display:flex;gap:14px;align-items:center">${avatar(u.name, 48)}<div><div style="font-weight:700;font-size:18px">${esc(u.name)}</div><div class="muted">${esc(u.role === 'admin' ? 'Administrator' : 'Benutzer')}</div></div></div>
+      <div class="card list">${link('go-activity', 'history', 'Aktivitätsverlauf', 'Wer hat wann was geändert')}</div>
+      ${admin ? `<section class="stack-s"><h2 class="sec">Verwaltung</h2><div class="card list">${link('go-users', 'users', 'Benutzer', waiting ? `${waiting} ${waiting === 1 ? 'Person wartet auf Freigabe oder ist inaktiv' : 'Personen warten auf Freigabe oder sind inaktiv'}` : 'Rollen, aktiv/inaktiv')}${link('go-types', 'settings', 'Dienste und Checklisten', 'Zeiten und Standard-Vorlagen')}</div></section>` : ''}
+      ${ONLINE ? onlineMore(u, admin) : demoMore()}</div>`;
+    return { brand: true, body };
+  }
+
+  function viewUsers() {
+    const sorted = ONLINE ? [...state.users].sort((x, y) => (Number(y.active) - Number(x.active)) || String(x.name).localeCompare(String(y.name), 'de')) : state.users;
+    const card = x => `<div class="card pad stack-s">
+      <div style="display:flex;align-items:center;gap:10px">${avatar(x.name, 36)}<div style="flex:1;min-width:0"><b style="font-size:18px;overflow-wrap:anywhere">${esc(x.name)}</b>${x.email ? `<div class="small muted" style="overflow-wrap:anywhere">${esc(x.email)}</div>` : ''}</div>${x.id === ui.me ? pill('Ich', 'info') : ''}${!x.active ? pill(ONLINE ? 'Wartet / inaktiv' : 'Inaktiv', '') : ''}</div>
+      <div class="field"><label for="role-${x.id}">Rolle</label><select id="role-${x.id}" data-change="user-role" data-id="${x.id}"><option value="user" ${x.role === 'user' ? 'selected' : ''}>Benutzer</option><option value="admin" ${x.role === 'admin' ? 'selected' : ''}>Administrator</option></select></div>
+      <label class="switch"><span>${ONLINE ? 'Aktiv (darf die App benutzen)' : 'Aktiv'}</span><input type="checkbox" data-change="user-active" data-id="${x.id}" ${x.active ? 'checked' : ''}></label></div>`;
+    const intro = ONLINE ? `<div class="card pad small muted">So kommen neue Personen dazu: Sie öffnen den Link, tippen auf „Konto anlegen“ und erscheinen hier. Schalte sie mit „Aktiv“ frei und wähle ihre Rolle.</div>` : '';
+    return { title: 'Benutzer', right: ONLINE ? '' : `<button class="icon-btn" data-act="user-add-open" aria-label="Benutzer hinzufügen">${ic('plus')}<span>Neu</span></button>`,
+      body: `<div class="stack-s">${intro}${sorted.map(card).join('')}<p class="small muted">Benutzer werden nie gelöscht, nur deaktiviert. So bleibt die Historie vollständig.</p></div>` };
+  }
+
+  function viewTypes() {
+    const list = [...state.shiftTypes].sort((a, b) => a.sort - b.sort).map(t => `<button class="listrow" data-act="type-open" data-id="${t.id}"><span style="flex:1"><b>${esc(t.name)}</b><br><span class="small muted">${U.fmtMin(t.start)}–${U.fmtMin(t.end)} · ${t.required} ${t.required === 1 ? 'Person' : 'Personen'}${t.active ? '' : ' · inaktiv'}</span></span>${ic('right', 18)}</button>`).join('');
+    return { title: 'Dienste', right: `<button class="icon-btn" data-act="type-new" aria-label="Dienst hinzufügen">${ic('plus')}<span>Neu</span></button>`,
+      body: `<div class="stack-s"><div class="card list">${list}</div><p class="small muted">Änderungen gelten nur für neu erzeugte Dienste. Bestehende Dienste behalten ihre Zeiten und Checklisten.</p></div>` };
+  }
+
+  function viewTemplate(p) {
+    const t = ui.tpl; const type = state.shiftTypes.find(x => x.id === p.typeId);
+    if (!t || !type) return { title: 'Vorlage', body: '<div class="empty-state">Vorlage nicht gefunden.</div>' };
+    const areaOpts = sel => `<option value="">Kein Bereich</option>${state.areas.map(a => `<option value="${a.id}" ${a.id === sel ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}`;
+    const rows = t.items.map((x, k) => `<div class="card tpl-item">
+      <input type="text" data-tpl="title" data-i="${k}" value="${esc(x.title)}" placeholder="Titel des Punkts" aria-label="Titel Punkt ${k + 1}" autocomplete="off">
+      <select data-tpl="areaId" data-i="${k}" aria-label="Bereich Punkt ${k + 1}">${areaOpts(x.areaId)}</select>
+      <div class="tpl-tools"><label class="switch" style="min-height:48px;gap:10px"><input type="checkbox" data-tpl="required" data-i="${k}" ${x.required ? 'checked' : ''}><span>Pflichtpunkt</span></label>
+        <span class="btn-row"><button class="icon-btn" data-act="tpl-up" data-i="${k}" aria-label="Nach oben" ${k === 0 ? 'disabled style="opacity:.3"' : ''}>${ic('up')}</button><button class="icon-btn" data-act="tpl-down" data-i="${k}" aria-label="Nach unten" ${k === t.items.length - 1 ? 'disabled style="opacity:.3"' : ''}>${ic('down')}</button><button class="icon-btn" data-act="tpl-del" data-i="${k}" aria-label="Punkt entfernen" style="color:var(--bad)">${ic('trash')}</button></span></div></div>`).join('');
+    return { title: type.name, body: `<div class="stack-s"><h1 style="font-size:24px">Checkliste ${esc(type.name)}</h1>${rows || '<div class="card pad muted">Noch keine Punkte.</div>'}
+      <button class="btn" data-act="tpl-add">${ic('plus', 22)}Punkt hinzufügen</button>
+      <p class="small muted">Die Vorlage gilt für künftig erzeugte Dienste. Bereits angelegte Dienste und vergangene Checklisten bleiben unverändert.</p></div>`,
+      action: `<button class="btn primary" data-act="tpl-save">${ic('check', 22)}Vorlage speichern</button>` };
+  }
+
+  function viewActivity() {
+    const rows = [...state.log].reverse().slice(0, 150).map(l => `<div class="listrow" style="align-items:flex-start;flex-direction:column;gap:2px"><span style="overflow-wrap:anywhere">${esc(l.summary)}</span><span class="small muted">${esc(fmtStamp(l.at))} · ${esc(l.actorName)}</span></div>`).join('');
+    return { title: 'Aktivitätsverlauf', body: rows ? `<div class="card list">${rows}</div>` : '<div class="empty-state">Noch keine Einträge.</div>' };
+  }
+
+  // ---------- Sheets ----------
+  function sheetFrame(title, body) {
+    return `<div class="backdrop" data-act="close-sheet" data-backdrop="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}" tabindex="-1">
+      <div class="sheet-grab"></div><div class="sheet-head"><h2>${esc(title)}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Schließen">${ic('x')}</button></div><div class="sheet-body">${body}</div></div></div>`;
+  }
+  const bigBtn = (act, id, icon, label, cls, extra) => `<button class="btn ${cls || ''}" data-act="${act}" data-id="${id}" ${extra || ''}>${ic(icon, 22)}${esc(label)}</button>`;
+
+  function sheetHtml() {
+    const sh = ui.sheet; if (!sh) return '';
+    switch (sh.type) {
+      case 'item-actions': {
+        const i = E.item(sh.id); if (!i) return '';
+        const editable = E.canEdit(me(), i.shiftId) && i.status !== 'handed';
+        let b = '';
+        if (editable) {
+          if (i.status !== 'done') b += bigBtn('item-set', i.id, 'check-circle', 'Als erledigt markieren', 'ok', 'data-v="done"');
+          if (i.status !== 'progress' && i.status !== 'done') b += bigBtn('item-set', i.id, 'clock', 'In Bearbeitung', '', 'data-v="progress"');
+          if (i.status !== 'open') b += bigBtn('item-set', i.id, 'circle', 'Zurück auf offen', '', 'data-v="open"');
+          if (i.status !== 'done') b += bigBtn('item-notdone', i.id, 'x-circle', 'Nicht erledigt …', '');
+          if (i.status !== 'done') b += bigBtn('item-handover', i.id, 'handover', 'An nächsten Dienst übergeben …', '');
+        } else {
+          b += `<p class="muted small">${i.status === 'handed' ? 'Dieser Punkt wurde übergeben und bleibt zur Nachvollziehbarkeit erhalten.' : 'Nur zugewiesene Personen und Administratoren können Punkte eines offenen Dienstes bearbeiten.'}</p>`;
+        }
+        b += bigBtn('item-detail', i.id, 'history', 'Details und Verlauf', 'ghost');
+        return sheetFrame(i.title, b);
+      }
+      case 'item-detail': {
+        const i = E.item(sh.id); if (!i) return '';
+        const ch = E.chain(i.id);
+        const ho = state.handovers.find(h => h.sourceId === i.id);
+        let b = `<div class="card pad"><div class="kv"><span class="muted">Status</span><b>${esc(U.ITEM_LABEL[i.status])}</b></div>
+          ${i.areaName ? `<div class="kv"><span class="muted">Bereich</span><b>${esc(i.areaName)}</b></div>` : ''}
+          ${i.doneByName ? `<div class="kv"><span class="muted">${i.status === 'notdone' ? 'Markiert von' : 'Erledigt von'}</span><b>${esc(i.doneByName)}, ${esc(fmtStamp(i.doneAt))}</b></div>` : ''}
+          ${i.comment ? `<div class="kv"><span class="muted">Kommentar</span><b>${esc(i.comment)}</b></div>` : ''}</div>`;
+        if (ch.length || ho) {
+          const steps = ch.map(l => `<div class="comment"><b>${esc(l.from ? l.from.typeName + ' · ' + relDay(l.from.date) : 'Dienst')}</b><div class="small">übergeben von ${esc(l.handover.byName)}, ${esc(fmtStamp(l.handover.at))}</div>${l.handover.comment ? `<div class="small" style="font-style:italic">„${esc(l.handover.comment)}“</div>` : ''}${l.handover.resolvedAt ? `<div class="small" style="color:var(--ok)">Erledigt von ${esc(l.handover.resolvedByName)}, ${esc(fmtStamp(l.handover.resolvedAt))}</div>` : ''}</div>`).join('');
+          const forward = ho ? (() => { const to = E.shift(ho.toShiftId); return `<div class="comment"><b>Weitergegeben an ${esc(to ? to.typeName + ' · ' + relDay(to.date) : 'nächsten Dienst')}</b><div class="small">von ${esc(ho.byName)}, ${esc(fmtStamp(ho.at))}</div>${ho.comment ? `<div class="small" style="font-style:italic">„${esc(ho.comment)}“</div>` : ''}${ho.resolvedAt ? `<div class="small" style="color:var(--ok)">Erledigt von ${esc(ho.resolvedByName)}, ${esc(fmtStamp(ho.resolvedAt))}</div>` : '<div class="small muted">Noch offen</div>'}</div>`; })() : '';
+          b += `<section><h2 class="sec">Übergabekette</h2><div class="card pad">${steps}${forward}</div></section>`;
+        }
+        return sheetFrame(i.title, b);
+      }
+      case 'reason': {
+        const i = E.item(sh.id); if (!i) return '';
+        const nd = sh.kind === 'notdone';
+        const quick = nd ? ['Keine Zeit', 'Material fehlt', 'Nicht nötig'] : [];
+        return sheetFrame(nd ? 'Nicht erledigt' : 'An nächsten Dienst übergeben', `<p><b>${esc(i.title)}</b></p>
+          <div class="field"><label for="reason-text">${nd ? 'Grund (Pflicht)' : 'Hinweis für den nächsten Dienst'}</label><textarea id="reason-text" data-reason="1" placeholder="${nd ? 'Warum konnte es nicht erledigt werden?' : 'z. B. Ventil scheint undicht zu sein.'}"></textarea></div>
+          ${quick.length ? `<div class="chips">${quick.map(q => `<button class="chip" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''}
+          <button class="btn primary" id="reason-submit" data-act="reason-submit" ${nd ? 'disabled' : ''}>${nd ? 'Speichern' : 'Übergeben'}</button>`);
+      }
+      case 'complete': {
+        const open = E.openItems(sh.id);
+        const s = E.shift(sh.id);
+        let b;
+        if (!open.length) b = `<div class="empty-state" style="padding:12px 0">${ic('check-circle', 40)}<div><b>Alle Aufgaben sind entschieden.</b></div></div>`;
+        else b = `<div><b style="font-size:18px">${open.length === 1 ? 'Es ist noch 1 Aufgabe offen.' : `Es sind noch ${open.length} Aufgaben offen.`}</b><p class="muted small">Entscheide für jede Aufgabe, wie es weitergeht.</p></div>` + open.map(i => {
+          const c = sh.choice[i.id];
+          const txt = sh.text[i.id] || '';
+          return `<div class="card pad stack-s"><div style="font-weight:700;font-size:17px;overflow-wrap:anywhere">${esc(i.title)}${i.required ? ' ' + pill('Pflicht', 'req', 'star') : ''}</div>
+            <div class="choices">
+              <button class="choice c-done" data-act="choose" data-id="${i.id}" data-v="done" aria-pressed="${c === 'done'}">${ic('check', 22)}Erledigt</button>
+              <button class="choice c-notdone" data-act="choose" data-id="${i.id}" data-v="notdone" aria-pressed="${c === 'notdone'}">${ic('x', 22)}Nicht erledigt</button>
+              <button class="choice c-handover" data-act="choose" data-id="${i.id}" data-v="handover" aria-pressed="${c === 'handover'}">${ic('handover', 22)}Übergeben</button></div>
+            ${c === 'notdone' ? `<textarea data-ctext="${i.id}" placeholder="Grund (Pflicht)" aria-label="Grund für ${esc(i.title)}">${esc(txt)}</textarea>` : ''}
+            ${c === 'handover' ? `<textarea data-ctext="${i.id}" placeholder="Hinweis für den nächsten Dienst (optional)" aria-label="Hinweis für ${esc(i.title)}">${esc(txt)}</textarea>${i.depth >= U.HANDOVER_WARN_DEPTH ? `<p class="small" style="color:var(--bad)">Dieser Punkt wurde schon ${i.depth}× übergeben. Lege dafür besser eine allgemeine Aufgabe an und weise sie einer Person zu.</p>` : ''}` : ''}</div>`;
+        }).join('');
+        b += `<div class="field"><label for="complete-note">Notiz zum Dienst (optional)</label><textarea id="complete-note" data-cnote="1" placeholder="Was war besonders? Wird für alle sichtbar gespeichert.">${esc(sh.note || '')}</textarea></div>`;
+        b += `<button class="btn primary" id="complete-submit" data-act="complete-submit" data-id="${sh.id}" ${completeValid(sh) ? '' : 'disabled'}>${ic('check', 22)}Dienst abschließen</button>`;
+        return sheetFrame(s ? `${s.typeName} abschließen` : 'Dienst abschließen', b);
+      }
+      case 'assign': {
+        const s = E.shift(sh.id); if (!s) return '';
+        const ov = E.overview(s);
+        return sheetFrame(`${s.typeName} · ${relDay(s.date)}`, `<p class="muted small">Tippe auf eine Person, um sie zuzuweisen oder zu entfernen. ${s.required > 1 ? `Benötigt: ${s.required} Personen.` : ''}</p><div class="card list">${state.users.filter(u => u.active).map(u => {
+          const on = E.isAssigned(s.id, u.id);
+          return `<button class="listrow" data-act="assign-toggle" data-id="${s.id}" data-v="${u.id}" aria-pressed="${on}">${avatar(u.name, 36)}<b style="flex:1">${esc(u.name)}</b>${on ? `<span style="color:var(--ok)">${ic('check-circle', 26)}</span>` : ''}</button>`;
+        }).join('')}</div><button class="btn primary" data-act="close-sheet">Fertig</button>`);
+      }
+      case 'shift-menu': {
+        const s = E.shift(sh.id); if (!s) return '';
+        let b = '';
+        if (isAdmin() && s.status !== 'completed') b += bigBtn('assign-open', s.id, 'user-plus', 'Personen zuweisen …', '');
+        if (E.canEdit(me(), s.id)) b += bigBtn('additem-open', s.id, 'plus', 'Punkt hinzufügen …', '');
+        if (isAdmin() && s.status === 'completed') b += bigBtn('reopen-shift', s.id, 'reopen', 'Dienst wieder öffnen', '');
+        return sheetFrame(`${s.typeName} · ${relDay(s.date)}`, b);
+      }
+      case 'rename': return sheetFrame('Anzeigename ändern', `<p class="muted small">Frühere Einträge behalten den Namen, den sie damals hatten.</p><div class="field"><label for="rn-name">Name</label><input type="text" id="rn-name" data-enter="rn-submit" value="${esc(me().name)}" autocomplete="name"></div><button class="btn primary" id="rn-submit" data-act="rename-submit">Speichern</button>`);
+      case 'add-item': return sheetFrame('Punkt hinzufügen', `<div class="field"><label for="additem-title">Titel</label><input type="text" id="additem-title" data-enter="additem-submit" placeholder="z. B. Hufschmied anrufen" autocomplete="off"></div><button class="btn primary" id="additem-submit" data-act="additem-submit" data-id="${sh.id}">Hinzufügen</button>`);
+      case 'new-task': {
+        const d = sh.draft;
+        return sheetFrame('Neue Aufgabe', `<div class="field"><label for="nt-title">Titel</label><input type="text" id="nt-title" data-k="title" value="${esc(d.title)}" placeholder="z. B. Zaun auf Weide 3 reparieren" autocomplete="off"></div>
+          <div class="field"><label for="nt-details">Beschreibung (optional)</label><textarea id="nt-details" data-k="details">${esc(d.details)}</textarea></div>
+          <div class="field"><span class="label">Priorität</span>${seg([['0', 'Niedrig'], ['1', 'Normal'], ['2', 'Hoch'], ['3', 'Dringend']], String(d.priority), 'nt-prio')}</div>
+          <div class="row2"><div class="field"><label for="nt-due">Fällig am</label><input type="date" id="nt-due" data-k="due" value="${esc(d.due)}"></div>
+          <div class="field"><label for="nt-area">Bereich</label><select id="nt-area" data-k="areaId"><option value="">Kein Bereich</option>${state.areas.map(a => `<option value="${a.id}" ${d.areaId === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div></div>
+          <div class="field"><span class="label">Zuständig</span><div class="chips">${state.users.filter(u => u.active).map(u => `<button class="chip" data-act="nt-toggle" data-id="${u.id}" aria-pressed="${d.assigneeIds.includes(u.id)}">${esc(u.name)}</button>`).join('')}</div></div>
+          <div class="field"><span class="label">Bilder (optional, max. 4)</span>${thumbs(d.images || [], 'noop', '', true)}${(d.images || []).length < 4 ? photoBtn('nt-img', '', 'Foto hinzufügen') : ''}</div>
+          <button class="btn primary" data-act="nt-submit">Aufgabe erstellen</button>`);
+      }
+      case 'image': {
+        const t = E.task(sh.id); const im = t && (t.images || []).find(x => x.id === sh.imgId);
+        if (!im) return sheetFrame('Bild', '<div class="empty-state">Dieses Bild existiert nicht mehr.</div>');
+        if (!im.data) return sheetFrame('Bild', '<div class="empty-state">Bild wird geladen …</div>');
+        const may = me().active && (E.isAdmin(me()) || im.by === ui.me);
+        return sheetFrame('Bild', `<img class="bigimg" src="${im.data}" alt="Bild zur Aufgabe ${esc(t.title)}"><div class="small muted">${esc(im.byName)} · ${esc(fmtStamp(im.at))}</div>
+          ${may ? (sh.confirm ? `<p><b>Bild wirklich löschen?</b></p><div class="btn-row"><button class="btn" data-act="img-del-no">Abbrechen</button><button class="btn bad" data-act="img-del-yes">Löschen</button></div>` : `<button class="btn" data-act="img-del-ask">${ic('trash', 22)}Bild löschen</button>`) : ''}`);
+      }
+      case 'task-assignees': {
+        const t = E.task(sh.id); if (!t) return '';
+        return sheetFrame('Zuständige', `<p><b>${esc(t.title)}</b></p><div class="chips">${state.users.filter(u => u.active).map(u => `<button class="chip" data-act="ta-toggle" data-id="${u.id}" aria-pressed="${sh.selected.includes(u.id)}">${esc(u.name)}</button>`).join('')}</div><button class="btn primary" data-act="ta-submit" data-id="${t.id}">Speichern</button>`);
+      }
+      case 'user-add': return sheetFrame('Benutzer hinzufügen', `<div class="field"><label for="nu-name">Name</label><input type="text" id="nu-name" data-enter="nu-submit" autocomplete="off"></div><div class="field"><label for="nu-role">Rolle</label><select id="nu-role"><option value="user">Benutzer</option><option value="admin">Administrator</option></select></div><button class="btn primary" id="nu-submit" data-act="user-add-submit">Hinzufügen</button>`);
+      case 'type-edit': {
+        const d = sh.draft;
+        return sheetFrame(d.id ? d.name || 'Dienst' : 'Neuer Dienst', `<div class="field"><label for="ty-name">Name</label><input type="text" id="ty-name" data-k="name" value="${esc(d.name)}" placeholder="z. B. Frühdienst" autocomplete="off"></div>
+          <div class="row2"><div class="field"><label for="ty-start">Beginn</label><input type="time" id="ty-start" data-k="start" value="${esc(d.start)}"></div><div class="field"><label for="ty-end">Ende</label><input type="time" id="ty-end" data-k="end" value="${esc(d.end)}"></div></div>
+          <div class="field"><label for="ty-req">Benötigte Personen</label><input type="number" id="ty-req" data-k="required" min="1" max="10" value="${esc(d.required)}" inputmode="numeric"></div>
+          <label class="switch"><span>Aktiv</span><input type="checkbox" data-k="active" ${d.active ? 'checked' : ''}></label>
+          <p class="small muted">Änderungen gelten nur für neu erzeugte Dienste.</p>
+          <button class="btn primary" data-act="type-submit">Speichern</button>
+          ${d.id ? `<button class="btn" data-act="tpl-open" data-id="${d.id}">${ic('list', 22)}Checkliste bearbeiten</button>` : ''}`);
+      }
+      default: return '';
+    }
+  }
+  function completeValid(sh) {
+    const open = E.openItems(sh.id);
+    return open.every(i => { const c = sh.choice[i.id]; return c === 'done' || c === 'handover' || (c === 'notdone' && (sh.text[i.id] || '').trim()); });
+  }
+
+  // ---------- Rendern ----------
+  function currentView() {
+    const c = current();
+    switch (c.name) {
+      case 'today': return viewToday();
+      case 'schedule': return viewSchedule();
+      case 'tasks': return viewTasks();
+      case 'more': return viewMore();
+      case 'shift': return viewShift(c);
+      case 'task': return viewTask(c);
+      case 'users': return viewUsers();
+      case 'types': return viewTypes();
+      case 'template': return viewTemplate(c);
+      case 'activity': return viewActivity();
+      default: return viewToday();
+    }
+  }
+  function render(noRestore) {
+    ui.dirty = false;
+    if (ONLINE && ui.auth) { renderAuth(); renderToast(); return; }
+    const y = window.scrollY;
+    const focusSel = (!noRestore && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.act)
+      ? { act: document.activeElement.dataset.act, id: document.activeElement.dataset.id, v: document.activeElement.dataset.v, i: document.activeElement.dataset.i } : null;
+    const v = currentView();
+    const sub = ui.stack.length > 0;
+    const handoverBadge = E.stats(ui.me).openHandovers;
+    const tabs = [['today', 'sun', 'Heute'], ['schedule', 'calendar', 'Dienstplan'], ['tasks', 'list', 'Aufgaben'], ['more', 'more', 'Mehr']];
+    $('view').innerHTML = `<header class="topbar"><div class="wrap">
+        ${sub ? `<button class="icon-btn tb-back" data-act="back" aria-label="Zurück">${ic('left')}<span>Zurück</span></button>` : `<span class="tb-title tb-brand">Stalldienst</span>`}
+        ${sub ? `<span class="tb-title" style="text-align:center">${esc(v.title || '')}</span>` : ''}
+        ${v.right || (sub ? '<span style="min-width:48px"></span>' : `<button class="tb-user" data-act="tab-more" aria-label="Angemeldet als ${esc(me().name)}">${avatar(me().name, 28)}${esc(me().name)}</button>`)}
+      </div></header>
+      <main class="page ${v.action ? 'has-action' : ''}" id="main"><div class="wrap">${ONLINE && ui.offline ? `<div class="offline" role="status">${ic('alert', 18)}<span>Keine Verbindung. Änderungen werden gerade nicht gespeichert.</span></div>` : ''}${v.body}</div></main>
+      ${v.action ? `<div class="actionbar"><div class="wrap">${v.action}</div></div>` : ''}
+      <nav class="tabbar" aria-label="Hauptnavigation"><div class="wrap">${tabs.map(([k, i, l]) => `<button class="tab" data-act="tab" data-v="${k}" ${ui.tab === k ? 'aria-current="page"' : ''}>${ic(i, 24)}<span>${l}</span>${k === 'today' && handoverBadge ? `<span class="dot" aria-label="${handoverBadge} offene Übergaben">${handoverBadge}</span>` : ''}</button>`).join('')}</div></nav>`;
+    renderSheet();
+    renderToast();
+    if (ONLINE) loadMissingImages();
+    if (!noRestore) window.scrollTo(0, y);
+    if (focusSel) {
+      let q = `[data-act="${focusSel.act}"]`;
+      if (focusSel.id) q += `[data-id="${focusSel.id}"]`;
+      if (focusSel.v) q += `[data-v="${focusSel.v}"]`;
+      if (focusSel.i) q += `[data-i="${focusSel.i}"]`;
+      const el = document.querySelector(q); if (el && !el.disabled) el.focus({ preventScroll: true });
+    }
+  }
+  // Fotos liegen getrennt von den Aufgaben und werden erst beim Öffnen einer Aufgabe geladen
+  function loadMissingImages() {
+    const c = current(); if (c.name !== 'task') return;
+    const t = E.task(c.id); if (!t || !(t.images || []).some(i => !i.data) || ui.imgLoading[t.id]) return;
+    ui.imgLoading[t.id] = true;
+    S.loadImages(t.id).then(() => { if (ui.sheet && ui.sheet.type === 'image') renderSheet(); render(); }).catch(() => { setTimeout(() => { delete ui.imgLoading[t.id]; }, 8000); });
+  }
+  function renderSheet() {
+    const root = $('sheetRoot');
+    const old = root.querySelector('.sheet'); const top = old ? old.scrollTop : 0;
+    root.innerHTML = sheetHtml();
+    document.body.classList.toggle('noscroll', !!ui.sheet);
+    const sheet = root.querySelector('.sheet');
+    if (sheet) { sheet.scrollTop = top; if (!old) { const f = sheet.querySelector('input[type="text"], textarea'); (f || sheet).focus({ preventScroll: true }); } }
+  }
+  function openSheet(sh) { ui.sheet = sh; renderSheet(); }
+  function closeSheet() { ui.sheet = null; renderSheet(); if (ui.dirty) render(); }
+
+  // ---------- Aktionen ----------
+  const A = {
+    tab: d => { setTab(d.v); if (ONLINE && S) S.poll(); },
+    'tab-more': () => setTab('more'),
+    back: () => back(),
+    'close-sheet': (d, el, ev) => { if (el.dataset.backdrop && ev.target !== el) return; closeSheet(); },
+    'open-shift': d => { ui.sheet = null; go('shift', { id: d.id }); },
+    'open-task': d => go('task', { id: d.id }),
+    'tile-handover': () => { const n = E.stats(ui.me).next; if (n) go('shift', { id: n.id }); else toast('Du hast keinen kommenden Dienst.'); },
+    'tile-mine': () => { ui.tasksScope = 'mine'; setTab('tasks'); },
+    'tile-urgent': () => { ui.tasksScope = 'all'; setTab('tasks'); },
+    'tile-next': () => { const n = E.stats(ui.me).next; if (n) go('shift', { id: n.id }); else toast('Du hast keinen kommenden Dienst.'); },
+    'sched-mode': d => { ui.sched.mode = d.v; if (d.v === 'month') ui.sched.selected = ui.sched.anchor; render(true); },
+    'sched-prev': () => schedStep(-1), 'sched-next': () => schedStep(1),
+    'sched-today': () => { ui.sched.anchor = E.today(); ui.sched.selected = E.today(); render(true); },
+    'sched-day': d => { ui.sched.selected = d.v; ui.sched.anchor = d.v; render(); },
+    'tasks-scope': d => { ui.tasksScope = d.v; render(true); },
+    'toggle-done': () => { ui.showDone = !ui.showDone; render(); },
+    'toggle-item': d => { const i = E.item(d.id); run(() => E.setStatus(d.id, i.status === 'done' ? 'open' : 'done', '', me())); },
+    'item-actions': d => openSheet({ type: 'item-actions', id: d.id }),
+    'item-set': d => { ui.sheet = null; renderSheet(); run(() => E.setStatus(d.id, d.v, '', me())); },
+    'item-notdone': d => openSheet({ type: 'reason', kind: 'notdone', id: d.id }),
+    'item-handover': d => openSheet({ type: 'reason', kind: 'handover', id: d.id }),
+    'item-detail': d => openSheet({ type: 'item-detail', id: d.id }),
+    quick: d => { const t = $('reason-text'); if (t) { t.value = d.v; syncReason(); t.focus(); } },
+    'reason-submit': () => {
+      const sh = ui.sheet; const text = ($('reason-text') || {}).value || '';
+      const ok = run(() => sh.kind === 'notdone' ? E.setStatus(sh.id, 'notdone', text, me()) : E.handover(sh.id, text, me()), sh.kind === 'notdone' ? 'Als nicht erledigt markiert' : 'An den nächsten Dienst übergeben');
+      if (ok) closeSheet();
+    },
+    'complete-open': d => openSheet({ type: 'complete', id: d.id, choice: {}, text: {} }),
+    choose: d => { const sh = ui.sheet; sh.choice[d.id] = d.v; renderSheet(); },
+    'complete-submit': d => {
+      const sh = ui.sheet; const dec = {};
+      E.openItems(d.id).forEach(i => { dec[i.id] = { type: sh.choice[i.id], text: sh.text[i.id] || '' }; });
+      const note = (sh.note || '').trim();
+      const r = run(() => { const x = E.complete(d.id, dec, me()); if (note) E.addShiftNote(d.id, note, me()); return x; }, 'Dienst abgeschlossen');
+      if (r) closeSheet();
+    },
+    claim: d => run(() => E.assign(ui.me, d.id, me()), 'Du hast den Dienst übernommen'),
+    'assign-open': d => openSheet({ type: 'assign', id: d.id }),
+    'assign-toggle': d => {
+      const a = E.assignmentsOf(d.id).find(x => x.userId === d.v);
+      run(() => a ? E.unassign(a.id, me()) : E.assign(d.v, d.id, me()));
+    },
+    'shift-menu': d => openSheet({ type: 'shift-menu', id: d.id }),
+    'additem-open': d => openSheet({ type: 'add-item', id: d.id }),
+    'additem-submit': d => { const v = ($('additem-title') || {}).value || ''; const r = run(() => E.addItem(d.id, v, me()), 'Punkt hinzugefügt'); if (r) closeSheet(); },
+    'reopen-shift': d => { const r = run(() => E.reopen(d.id, me()), 'Dienst wieder geöffnet'); if (r !== null) closeSheet(); },
+    'new-task-open': () => openSheet({ type: 'new-task', draft: { title: '', details: '', priority: 1, due: '', areaId: '', assigneeIds: [ui.me], images: [] } }),
+    'nt-prio': d => { ui.sheet.draft.priority = Number(d.v); renderSheet(); },
+    'nt-toggle': d => { const a = ui.sheet.draft.assigneeIds; const k = a.indexOf(d.id); if (k >= 0) a.splice(k, 1); else a.push(d.id); renderSheet(); },
+    'nt-submit': () => {
+      const dr = ui.sheet.draft;
+      const r = run(() => E.createTask({ title: dr.title, details: dr.details, priority: dr.priority, due: dr.due || null, areaId: dr.areaId || null, assigneeIds: dr.assigneeIds, images: dr.images }, me()), 'Aufgabe erstellt');
+      if (r) closeSheet();
+    },
+    'task-status': d => run(() => E.setTaskStatus(d.id, d.v, me()), d.v === 'done' ? 'Aufgabe erledigt' : null),
+    'task-status-seg': d => run(() => E.setTaskStatus(current().id, d.v, me())),
+    'task-assignees-open': d => openSheet({ type: 'task-assignees', id: d.id, selected: E.task(d.id).assignees.map(a => a.userId) }),
+    'ta-toggle': d => { const a = ui.sheet.selected; const k = a.indexOf(d.id); if (k >= 0) a.splice(k, 1); else a.push(d.id); renderSheet(); },
+    'ta-submit': d => { const r = run(() => E.setTaskAssignees(d.id, ui.sheet.selected, me()), 'Zuständige gespeichert'); if (r) closeSheet(); },
+    'shift-note': d => { const el = $('note-text'); const r = run(() => E.addShiftNote(d.id, el.value, me()), 'Notiz gespeichert'); if (r) { const n = $('note-text'); if (n) n.focus(); } },
+    'img-view': d => openSheet({ type: 'image', id: d.id, imgId: d.v, confirm: false }),
+    'img-del-ask': () => { ui.sheet.confirm = true; renderSheet(); },
+    'img-del-no': () => { ui.sheet.confirm = false; renderSheet(); },
+    'img-del-yes': () => { const sh = ui.sheet; const r = run(() => E.removeTaskImage(sh.id, sh.imgId, me()), 'Bild gelöscht'); if (r) closeSheet(); },
+    'nt-img-del': d => { ui.sheet.draft.images.splice(Number(d.v), 1); renderSheet(); },
+    noop: () => {},
+    'auth-mode': d => { const a = ui.auth; ui.auth = { mode: d.v, email: a.email, name: a.name }; renderAuth(); },
+    'auth-submit': () => submitAuth(),
+    'auth-retry': () => { if (S.session) enter(); else { ui.auth = { mode: 'login' }; renderAuth(); } },
+    'auth-logout': async () => { clearInterval(pollTimer); await S.signOut(); ui.stack = []; ui.tab = 'today'; ui.auth = { mode: 'login' }; render(true); },
+    'sign-out': async () => { clearInterval(pollTimer); await S.signOut(); ui.stack = []; ui.tab = 'today'; ui.sheet = null; ui.auth = { mode: 'login' }; render(true); },
+    'sync-now': async () => { const ch = await S.poll(); toast(S.online ? (ch ? 'Aktualisiert' : 'Alles aktuell') : 'Keine Verbindung', S.online ? 'ok' : 'bad'); render(); },
+    'rename-open': () => openSheet({ type: 'rename' }),
+    'rename-submit': async () => {
+      const v = (($('rn-name') || {}).value || '').trim(); if (!v) { toast('Bitte einen Namen eingeben.', 'bad'); return; }
+      try { await S.setMyName(v); closeSheet(); toast('Name gespeichert'); render(); } catch (e) { toast(e.message, 'bad'); }
+    },
+    'task-comment': d => { const el = $('comment-text'); const r = run(() => E.addTaskComment(d.id, el.value, me())); if (r) { const n = $('comment-text'); if (n) n.focus(); } },
+    'go-activity': () => go('activity'), 'go-users': () => { go('users'); if (ONLINE) S.poll(); }, 'go-types': () => go('types'),
+    'switch-user': d => { ui.me = d.id; ui.stack = []; save(); render(true); toast(`Angemeldet als ${E.user(d.id).name}`); },
+    'reset-ask': () => { ui.confirmReset = true; render(); },
+    'reset-no': () => { ui.confirmReset = false; render(); },
+    'reset-yes': () => { ui.confirmReset = false; ui.stack = []; ui.sheet = null; boot(true); render(true); toast('Demo-Daten zurückgesetzt'); },
+    'user-add-open': () => openSheet({ type: 'user-add' }),
+    'user-add-submit': () => { const r = run(() => E.addUser($('nu-name').value, $('nu-role').value, me()), 'Benutzer hinzugefügt'); if (r !== null) closeSheet(); },
+    'type-open': d => { const t = state.shiftTypes.find(x => x.id === d.id); openSheet({ type: 'type-edit', draft: { id: t.id, name: t.name, start: U.fmtMin(t.start), end: U.fmtMin(t.end), required: t.required, active: t.active } }); },
+    'type-new': () => openSheet({ type: 'type-edit', draft: { id: '', name: '', start: '12:00', end: '14:00', required: 1, active: true } }),
+    'type-submit': () => {
+      const d = ui.sheet.draft;
+      const r = run(() => E.saveShiftType({ id: d.id || null, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active }, me()), 'Gespeichert');
+      if (r !== null) closeSheet();
+    },
+    'tpl-open': d => {
+      const tpl = state.templates[d.id];
+      ui.tpl = { typeId: d.id, items: tpl.items.map(x => ({ id: x.id, title: x.title, areaId: x.areaId || '', required: !!x.required })) };
+      ui.sheet = null; go('template', { typeId: d.id });
+    },
+    'tpl-add': () => { ui.tpl.items.push({ id: null, title: '', areaId: '', required: false }); render(); const L = document.querySelectorAll('[data-tpl="title"]'); if (L.length) L[L.length - 1].focus(); },
+    'tpl-del': d => { ui.tpl.items.splice(Number(d.i), 1); render(); },
+    'tpl-up': d => { const k = Number(d.i); const a = ui.tpl.items; if (k > 0) { [a[k - 1], a[k]] = [a[k], a[k - 1]]; render(); } },
+    'tpl-down': d => { const k = Number(d.i); const a = ui.tpl.items; if (k < a.length - 1) { [a[k + 1], a[k]] = [a[k], a[k + 1]]; render(); } },
+    'tpl-save': () => { const r = run(() => E.saveTemplate(ui.tpl.typeId, ui.tpl.items, me()), 'Vorlage gespeichert (gilt für neue Dienste)'); if (r !== null) back(); }
+  };
+  function schedStep(dir) {
+    const s = ui.sched;
+    if (s.mode === 'day') s.anchor = U.addDays(s.anchor, dir);
+    else if (s.mode === 'week') s.anchor = U.addDays(s.anchor, 7 * dir);
+    else { const d = U.parseD(s.anchor); s.anchor = U.dstr(new Date(d.getFullYear(), d.getMonth() + dir, 1)); }
+    s.selected = s.anchor; render(true);
+  }
+  function syncReason() {
+    const sh = ui.sheet; const b = $('reason-submit'); const t = $('reason-text');
+    if (sh && sh.type === 'reason' && sh.kind === 'notdone' && b && t) b.disabled = !t.value.trim();
+  }
+
+  // ---------- Ereignisse ----------
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest('[data-act]');
+    if (!el) return;
+    const fn = A[el.dataset.act];
+    if (!fn) return;
+    try { fn(el.dataset, el, ev); } catch (e) { console.error(e); toast('Unerwarteter Fehler: ' + e.message, 'bad'); }
+  });
+  document.addEventListener('input', ev => {
+    const t = ev.target; const sh = ui.sheet;
+    if (t.dataset.reason) syncReason();
+    if (t.dataset.ctext && sh && sh.type === 'complete') {
+      sh.text[t.dataset.ctext] = t.value;
+      const b = $('complete-submit'); if (b) b.disabled = !completeValid(sh);
+    }
+    if (t.dataset.auth && ui.auth) ui.auth[t.dataset.auth] = t.value;
+    if (t.dataset.cnote && sh && sh.type === 'complete') sh.note = t.value;
+    if (t.dataset.k && sh && sh.draft) sh.draft[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
+    if (t.dataset.tpl && ui.tpl) { const it = ui.tpl.items[Number(t.dataset.i)]; if (it) it[t.dataset.tpl] = t.type === 'checkbox' ? t.checked : t.value; }
+  });
+  document.addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.dataset.file && t.files && t.files.length) {
+      const files = Array.from(t.files); const kind = t.dataset.file; const id = t.dataset.id; t.value = '';
+      if (kind === 'nt-img') {
+        const sh = ui.sheet; if (!sh || !sh.draft) return;
+        addFiles(files.slice(0, Math.max(0, 4 - sh.draft.images.length)), d => sh.draft.images.push(d)).then(() => { if (ui.sheet === sh) renderSheet(); });
+      } else if (kind === 'task-img') {
+        (async () => {
+          let added = 0;
+          for (const f of files) {
+            let data; try { data = await readImage(f); } catch (e) { toast(e.message, 'bad'); continue; }
+            try {
+              const img = E.addTaskImage(id, data, me());
+              if (ONLINE) S.schedulePush();
+              else if (!save()) { E.removeTaskImage(id, img.id, me()); toast('Der Speicher im Browser ist voll. Bitte lösche ältere Bilder.', 'bad'); break; }
+              added++;
+            } catch (e) { toast(e.message || 'Das hat nicht geklappt.', 'bad'); break; }
+          }
+          if (added) toast(added === 1 ? 'Bild hinzugefügt' : added + ' Bilder hinzugefügt');
+          render();
+        })();
+      }
+      return;
+    }
+    if (t.dataset.k && ui.sheet && ui.sheet.draft) ui.sheet.draft[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
+    if (t.dataset.tpl && ui.tpl) { const it = ui.tpl.items[Number(t.dataset.i)]; if (it) it[t.dataset.tpl] = t.type === 'checkbox' ? t.checked : t.value; }
+    if (t.dataset.change === 'retention') {
+      const n = Math.round(Number(t.value));
+      if (!(n >= 1 && n <= 365)) { toast('Bitte eine Zahl von 1 bis 365 eingeben.', 'bad'); render(); return; }
+      run(() => { state.settings.photoRetentionDays = { days: n }; }, 'Gespeichert');
+    }
+    if (t.dataset.change === 'user-role' || t.dataset.change === 'user-active') {
+      const u = E.user(t.dataset.id);
+      const upd = { id: u.id, name: u.name, role: t.dataset.change === 'user-role' ? t.value : u.role, active: t.dataset.change === 'user-active' ? t.checked : u.active };
+      if (ONLINE) {
+        S.setProfile(upd).then(() => { run(() => E.saveUser(upd, me()), 'Gespeichert'); }).catch(e => { toast(e.message, 'bad'); render(); });
+      } else run(() => E.saveUser(upd, me()));
+    }
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && ui.sheet) { closeSheet(); return; }
+    if (ev.key === 'Enter' && ev.target.dataset && ev.target.dataset.enter && ev.target.tagName === 'INPUT') {
+      ev.preventDefault(); const b = $(ev.target.dataset.enter); if (b && !b.disabled) b.click();
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (ONLINE) { if (ui.auth) { if (ui.auth.mode === 'pending') checkPending(); return; } const t = E.today(); E.ensureShifts(ensureFrom(), U.addDays(t, 60)); S.schedulePush(); S.poll(); render(); return; }
+    const t = E.today(); E.ensureShifts(U.addDays(t, -1), U.addDays(t, 60)); render();
+  });
+  document.addEventListener('focusout', () => setTimeout(() => {
+    const a = document.activeElement; const typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+    if (ui.dirty && !ui.sheet && !typing && !ui.auth) render();
+  }, 60));
+
+  // ---------- Online: Anmeldung und Start ----------
+  function renderAuth() {
+    const a = ui.auth; const root = $('view');
+    $('sheetRoot').innerHTML = ''; document.body.classList.remove('noscroll');
+    const err = a.error ? `<div class="auth-msg bad" role="alert">${esc(a.error)}</div>` : '';
+    const info = a.info ? `<div class="auth-msg" role="status">${esc(a.info)}</div>` : '';
+    let inner;
+    if (a.mode === 'loading') inner = `<h1>Stalldienst</h1><p class="muted" role="status">Wird geladen …</p>`;
+    else if (a.mode === 'error') inner = `<h1>Stalldienst</h1>${err}<button class="btn primary" data-act="auth-retry">Erneut versuchen</button><button class="btn ghost" data-act="auth-logout">Abmelden</button>`;
+    else if (a.mode === 'pending') inner = `<h1>Fast geschafft</h1><p>Hallo ${esc(a.name || '')}, dein Konto muss noch von einem Administrator freigeschaltet werden. Sag bitte kurz Bescheid. Diese Seite prüft automatisch, ob es schon geklappt hat.</p>${err}<button class="btn primary" data-act="auth-retry">Jetzt prüfen</button><button class="btn ghost" data-act="auth-logout">Abmelden</button>`;
+    else {
+      const reg = a.mode === 'register';
+      inner = `<h1>Stalldienst</h1><p class="muted">${reg ? 'Lege dein Konto an. Danach schaltet dich ein Administrator frei.' : 'Melde dich mit deinem Konto an.'}</p>${info}${err}
+        ${reg ? `<div class="field"><label for="au-name">Dein Name</label><input type="text" id="au-name" data-auth="name" value="${esc(a.name || '')}" autocomplete="name" placeholder="z. B. Lisa"></div>` : ''}
+        <div class="field"><label for="au-email">E-Mail</label><input type="email" id="au-email" data-auth="email" value="${esc(a.email || '')}" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label for="au-pw">Passwort${reg ? ' (mindestens 8 Zeichen)' : ''}</label><input type="password" id="au-pw" data-auth="password" data-enter="au-submit" autocomplete="${reg ? 'new-password' : 'current-password'}"></div>
+        <button class="btn primary" id="au-submit" data-act="auth-submit" ${a.busy ? 'disabled' : ''}>${a.busy ? 'Einen Moment …' : reg ? 'Konto anlegen' : 'Anmelden'}</button>
+        <button class="btn ghost" data-act="auth-mode" data-v="${reg ? 'login' : 'register'}">${reg ? 'Ich habe schon ein Konto' : 'Neu hier? Konto anlegen'}</button>`;
+    }
+    root.innerHTML = `<div class="auth"><div class="auth-card card pad stack">${inner}</div></div>`;
+  }
+  function emptyState() { return { v: 1, users: [], areas: [], shiftTypes: [], templates: {}, shifts: [], assignments: [], items: [], handovers: [], tasks: [], log: [], settings: {} }; }
+  const ensureFrom = () => (ONLINE ? E.today() : U.addDays(E.today(), -7));
+  let pollTimer = null;
+  function startPolling() {
+    clearInterval(pollTimer);
+    pollTimer = setInterval(() => {
+      if (document.hidden) return;
+      if (ui.auth && ui.auth.mode === 'pending') { checkPending(); return; }
+      if (!ui.auth && S && S.session) S.poll();
+    }, 15000);
+  }
+  async function checkPending() {
+    try { const pr = await S.loadProfiles(); if (pr.me && pr.me.active) await enter(); } catch (e) { /* später wieder */ }
+  }
+  function softRender() {
+    const a = document.activeElement; const typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+    if (ui.sheet || typing) { ui.dirty = true; return; }
+    render();
+  }
+  function afterChange() {
+    const m = E.user(ui.me);
+    if (!m || !m.active) { ui.auth = { mode: 'pending', name: m ? m.name : '' }; render(true); return; }
+    softRender();
+  }
+  async function enter() {
+    ui.auth = { mode: 'loading' }; render(true);
+    try {
+      const r = await S.start();
+      if (!r.me) throw new Error('Dein Profil wurde nicht gefunden.');
+      ui.me = r.me.id;
+      if (!r.ready) { ui.auth = { mode: 'pending', name: r.me.name }; render(true); startPolling(); return; }
+      if (!state.shiftTypes.length && E.isAdmin(r.me)) {      // erste Einrichtung: Standard-Bereiche, -Dienste, -Vorlagen
+        const b = C.baseState();
+        b.areas.forEach(x => state.areas.push(x)); b.shiftTypes.forEach(x => state.shiftTypes.push(x)); Object.assign(state.templates, b.templates);
+      }
+      const t = E.today();
+      E.ensureShifts(ensureFrom(), U.addDays(t, 60));
+      ui.stack = []; ui.tab = 'today'; ui.sched = { mode: 'day', anchor: t, selected: t };
+      ui.auth = null; ui.offline = false;
+      render(true);
+      S.schedulePush();
+      startPolling();
+      S.cleanupImages().catch(() => {});
+    } catch (e) {
+      if (e.kind === 'auth') ui.auth = { mode: 'login', error: 'Bitte melde dich neu an.' };
+      else ui.auth = { mode: 'error', error: e.kind === 'net' ? 'Keine Verbindung zum Server. Bitte prüfe dein Internet.' : (e.message || 'Das hat nicht geklappt.') };
+      render(true);
+    }
+  }
+  async function bootOnline() {
+    state = emptyState(); E = C.createEngine(state);
+    S = window.Sync.create({ url: CFG.url, key: CFG.key, state, storage: window.localStorage });
+    S.on('revert', msg => { toast(msg, 'bad'); render(); });
+    S.on('change', () => afterChange());
+    S.on('online', v => { ui.offline = !v; if (!ui.auth) softRender(); });
+    S.on('auth', () => { ui.auth = { mode: 'login', error: 'Bitte melde dich neu an.' }; render(true); });
+    if (!S.session) { ui.auth = { mode: 'login' }; render(true); return; }
+    await enter();
+  }
+  async function submitAuth() {
+    const a = ui.auth; if (!a || a.busy) return;
+    a.error = ''; a.info = '';
+    const email = (a.email || '').trim(); const pw = a.password || '';
+    if (a.mode === 'register' && !(a.name || '').trim()) { a.error = 'Bitte gib deinen Namen ein.'; renderAuth(); return; }
+    if (!email) { a.error = 'Bitte gib deine E-Mail-Adresse ein.'; renderAuth(); return; }
+    if (!pw) { a.error = 'Bitte gib dein Passwort ein.'; renderAuth(); return; }
+    if (a.mode === 'register' && pw.length < 8) { a.error = 'Das Passwort ist zu kurz. Bitte mindestens 8 Zeichen verwenden.'; renderAuth(); return; }
+    a.busy = true; renderAuth();
+    try {
+      if (a.mode === 'register') {
+        const r = await S.signUp(email, pw, a.name);
+        if (!r.session) { ui.auth = { mode: 'login', email, info: 'Fast geschafft: Wir haben dir eine E-Mail geschickt. Bitte bestätige den Link darin und melde dich dann an.' }; renderAuth(); return; }
+      } else await S.signIn(email, pw);
+      await enter();
+    } catch (e) {
+      ui.auth = { mode: a.mode, email, name: a.name, error: e.message || 'Das hat nicht geklappt.' };
+      renderAuth();
+      const f = $(e.kind === 'net' ? 'au-email' : 'au-pw'); if (f) f.focus();
+    }
+  }
+
+  // ---------- Start ----------
+  window.__stall = { ui, get state() { return state; }, get E() { return E; }, get S() { return S; } };
+  if (ONLINE) bootOnline();
+  else { boot(false); render(true); }
+})();
+
+</script>
+
+</body>
+</html>

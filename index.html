@@ -1254,7 +1254,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       return saveUser({ id: newId('u'), name, role: role || 'user', active: true }, actor);
     }
     // Änderungen am Diensttyp gelten auch für schon geplante, noch nicht abgeschlossene Dienste ab heute
-    function syncShiftsToType(type, prevDefaults) {
+    function syncShiftsToType(type, prevDefaults, force) {
       const t0 = today(); const days = typeDays(type); const res = { updated: 0, removed: 0, kept: 0 };
       const defaults = type.defaultUserIds || [];
       const added = defaults.filter(u => !prevDefaults.includes(u)); const dropped = prevDefaults.filter(u => !defaults.includes(u));
@@ -1262,7 +1262,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         if (!days.includes(isoDow(sh.date))) {
           const untouched = !assignmentsOf(sh.id).some(a => !a.auto) && !(sh.notes && sh.notes.length)
             && state.items.filter(i => i.shiftId === sh.id).every(i => i.status === 'open' && i.origin === 'template');
-          if (untouched) {
+          const hasHandover = state.items.some(i => i.shiftId === sh.id && (i.status === 'handed' || i.origin === 'handover'));
+          if (untouched || (force && !hasHandover)) {
             state.items = state.items.filter(i => i.shiftId !== sh.id);
             state.assignments = state.assignments.filter(a => a.shiftId !== sh.id);
             state.shifts = state.shifts.filter(x => x.id !== sh.id);
@@ -1302,7 +1303,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
           state.shiftTypes.push(type);
           state.templates[id] = { id: newId('tpl'), name: `Standard ${name}`, version: 0, items: [] };
         }
-        const res = syncShiftsToType(type, prev);
+        const res = syncShiftsToType(type, prev, !!t.forceRemove);
         log(actor, 'type', `Diensttyp ${name} geändert (gilt auch für bestehende Dienste ab heute)`);
         ensureShifts(today(), addDays(today(), 60));
         return res;
@@ -1558,7 +1559,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
   // lokal sichern bzw. an den Server schicken (online: asynchron, bei Ablehnung wird zurückgenommen)
   function persist() { if (ONLINE) { S.schedulePush(); return true; } return save(); }
   function run(fn, okMsg) {
-    try { const r = fn(); persist(); if (okMsg) toast(okMsg); render(); return r; }
+    try { const r = fn(); persist(); if (okMsg) toast(typeof okMsg === 'function' ? okMsg(r) : okMsg); render(); return r; }
     catch (e) { toast(e.message || 'Das hat nicht geklappt.', 'bad'); render(); return null; }
   }
 
@@ -1850,7 +1851,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       <div class="card pad" style="display:flex;gap:14px;align-items:center">${avatar(u.name, 48)}<div><div style="font-weight:700;font-size:18px">${esc(u.name)}</div><div class="muted">${esc(u.role === 'admin' ? 'Administrator' : 'Benutzer')}</div></div></div>
       <div class="card list">${link('go-activity', 'history', 'Aktivitätsverlauf', 'Wer hat wann was geändert')}</div>
       ${admin ? `<section class="stack-s"><h2 class="sec">Verwaltung</h2><div class="card list">${link('go-users', 'users', 'Benutzer', waiting ? `${waiting} ${waiting === 1 ? 'Person wartet auf Freigabe oder ist inaktiv' : 'Personen warten auf Freigabe oder sind inaktiv'}` : 'Rollen, aktiv/inaktiv')}${link('go-types', 'settings', 'Dienste und Checklisten', 'Zeiten und Standard-Vorlagen')}</div></section>` : ''}
-      ${ONLINE ? onlineMore(u, admin) : demoMore()}</div>`;
+      ${ONLINE ? onlineMore(u, admin) : demoMore()}
+      <p class="small muted" style="text-align:center">Version 15.11.26, 23:51</p></div>`;
     return { brand: true, body };
   }
 
@@ -2023,6 +2025,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         return sheetFrame('Zuständige', `<p><b>${esc(t.title)}</b></p><div class="chips">${state.users.filter(u => u.active).map(u => `<button class="chip" data-act="ta-toggle" data-id="${u.id}" aria-pressed="${sh.selected.includes(u.id)}">${esc(u.name)}</button>`).join('')}</div><button class="btn primary" data-act="ta-submit" data-id="${t.id}">Speichern</button>`);
       }
       case 'user-add': return sheetFrame('Benutzer hinzufügen', `<div class="field"><label for="nu-name">Name</label><input type="text" id="nu-name" data-enter="nu-submit" autocomplete="off"></div><div class="field"><label for="nu-role">Rolle</label><select id="nu-role"><option value="user">Benutzer</option><option value="admin">Administrator</option></select></div><button class="btn primary" id="nu-submit" data-act="user-add-submit">Hinzufügen</button>`);
+      case 'type-kept': return sheetFrame('Dienste an entfallenen Tagen', `<p><b>${sh.kept}</b> ${sh.kept === 1 ? 'Dienst liegt' : 'Dienste liegen'} an Tagen, die jetzt nicht mehr dazugehören, und ${sh.kept === 1 ? 'blieb' : 'blieben'} stehen, weil dort schon jemand eingetragen ist oder etwas bearbeitet wurde.</p>
+          <p class="small muted">Du kannst sie trotzdem entfernen (Einträge und Häkchen dort gehen verloren). Dienste mit Übergaben und abgeschlossene Dienste bleiben immer erhalten.</p>
+          <button class="btn bad" data-act="type-force">Trotzdem entfernen</button><button class="btn" data-act="close-sheet">Behalten</button>`);
       case 'type-edit': {
         const d = sh.draft;
         return sheetFrame(d.id ? d.name || 'Dienst' : 'Neuer Dienst', `<div class="field"><label for="ty-name">Name</label><input type="text" id="ty-name" data-k="name" value="${esc(d.name)}" placeholder="z. B. Frühdienst" autocomplete="off"></div>
@@ -2239,7 +2244,13 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     'ty-def': d => { const a = ui.sheet.draft.defaultUserIds; const i = a.indexOf(d.id); if (i >= 0) a.splice(i, 1); else a.push(d.id); renderSheet(); },
     'type-submit': () => {
       const d = ui.sheet.draft;
-      const r = run(() => E.saveShiftType({ id: d.id || null, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active, days: d.days, defaultUserIds: d.defaultUserIds }, me()), 'Gespeichert');
+      const r = run(() => E.saveShiftType({ id: d.id || null, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active, days: d.days, defaultUserIds: d.defaultUserIds, forceRemove: !!d.forceRemove }, me()),
+        x => x ? `Gespeichert: ${x.updated} geplante Dienste angepasst${x.removed ? `, ${x.removed} entfernt` : ''}` : 'Gespeichert');
+      if (r !== null) { if (r && r.kept > 0 && !d.forceRemove) openSheet({ type: 'type-kept', kept: r.kept, draft: d }); else closeSheet(); }
+    },
+    'type-force': () => {
+      const d = Object.assign({}, ui.sheet.draft, { forceRemove: true });
+      const r = run(() => E.saveShiftType({ id: d.id, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active, days: d.days, defaultUserIds: d.defaultUserIds, forceRemove: true }, me()), x => `${x.removed} Dienste entfernt`);
       if (r !== null) closeSheet();
     },
     'tpl-open': d => {
@@ -2251,7 +2262,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     'tpl-del': d => { ui.tpl.items.splice(Number(d.i), 1); render(); },
     'tpl-up': d => { const k = Number(d.i); const a = ui.tpl.items; if (k > 0) { [a[k - 1], a[k]] = [a[k], a[k - 1]]; render(); } },
     'tpl-down': d => { const k = Number(d.i); const a = ui.tpl.items; if (k < a.length - 1) { [a[k + 1], a[k]] = [a[k], a[k + 1]]; render(); } },
-    'tpl-save': () => { const r = run(() => E.saveTemplate(ui.tpl.typeId, ui.tpl.items, me()), 'Vorlage gespeichert (gilt auch für bestehende Dienste)'); if (r !== null) back(); }
+    'tpl-save': () => { const r = run(() => E.saveTemplate(ui.tpl.typeId, ui.tpl.items, me()), x => `Vorlage gespeichert, ${x.shifts} geplante Dienste angepasst`); if (r !== null) back(); }
   };
   function schedStep(dir) {
     const s = ui.sched;

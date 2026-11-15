@@ -456,7 +456,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         if (rec == null) delete o[id]; else o[id] = rec;
       }
     }
-    const isEnsure = (kind, rec) => kind === 'shift' || (kind === 'item' && rec.origin === 'template');
+    const isEnsure = (kind, rec) => kind === 'shift' || (kind === 'item' && rec.origin === 'template') || (kind === 'assignment' && rec.auto === true);
 
     function diff() {
       const out = []; const seen = new Set();
@@ -750,6 +750,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
   const fmtMin = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
   const parseMin = t => { const [h, m] = String(t).split(':').map(Number); return (h || 0) * 60 + (m || 0); };
   const atTime = (s, min) => { const d = parseD(s); d.setHours(0, min, 0, 0); return d; };
+  const ALL_DAYS = [1, 2, 3, 4, 5, 6, 7];
+  const isoDow = s => (parseD(s).getDay() + 6) % 7 + 1;   // Mo=1 … So=7
+  const typeDays = t => (Array.isArray(t.days) && t.days.length ? t.days : ALL_DAYS);
   const weekStart = s => addDays(s, -((parseD(s).getDay() + 6) % 7));
   let counter = 0;
   const newId = p => `${p}-${Date.now().toString(36)}${(counter++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -849,6 +852,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
           });
         });
       }
+      for (const uid of (type.defaultUserIds || []).slice(0, s.required)) {
+        const u = user(uid);
+        if (u && u.active) state.assignments.push({ id: `a-${s.id}-${uid}`, shiftId: s.id, userId: uid, userName: u.name, auto: true });
+      }
       return s;
     }
 
@@ -856,7 +863,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       const keys = new Set(state.shifts.map(s => s.typeId + '|' + s.date));
       for (let d = from; d <= to; d = addDays(d, 1)) {
         for (const t of state.shiftTypes) {
-          if (!t.active || keys.has(t.id + '|' + d)) continue;
+          if (!t.active || !typeDays(t).includes(isoDow(d)) || keys.has(t.id + '|' + d)) continue;
           createShift(t, d);
           keys.add(t.id + '|' + d);
         }
@@ -1246,6 +1253,33 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     function addUser(name, role, actor) {
       return saveUser({ id: newId('u'), name, role: role || 'user', active: true }, actor);
     }
+    // Änderungen am Diensttyp gelten auch für schon geplante, noch nicht abgeschlossene Dienste ab heute
+    function syncShiftsToType(type, prevDefaults) {
+      const t0 = today(); const days = typeDays(type); const res = { updated: 0, removed: 0, kept: 0 };
+      const defaults = type.defaultUserIds || [];
+      const added = defaults.filter(u => !prevDefaults.includes(u)); const dropped = prevDefaults.filter(u => !defaults.includes(u));
+      for (const sh of state.shifts.filter(x => x.typeId === type.id && x.date >= t0 && x.status !== 'completed')) {
+        if (!days.includes(isoDow(sh.date))) {
+          const untouched = !assignmentsOf(sh.id).some(a => !a.auto) && !(sh.notes && sh.notes.length)
+            && state.items.filter(i => i.shiftId === sh.id).every(i => i.status === 'open' && i.origin === 'template');
+          if (untouched) {
+            state.items = state.items.filter(i => i.shiftId !== sh.id);
+            state.assignments = state.assignments.filter(a => a.shiftId !== sh.id);
+            state.shifts = state.shifts.filter(x => x.id !== sh.id);
+            res.removed++;
+          } else { res.kept++; sh.typeName = type.name; sh.start = type.start; sh.end = type.end; sh.required = type.required; sh.sort = type.sort; }
+          continue;
+        }
+        sh.typeName = type.name; sh.start = type.start; sh.end = type.end; sh.required = type.required; sh.sort = type.sort;
+        state.assignments = state.assignments.filter(a => !(a.shiftId === sh.id && a.auto && dropped.includes(a.userId)));
+        for (const uid of added) {
+          const u = user(uid);
+          if (u && u.active && assignmentsOf(sh.id).length < sh.required && !isAssigned(sh.id, uid)) state.assignments.push({ id: `a-${sh.id}-${uid}`, shiftId: sh.id, userId: uid, userName: u.name, auto: true });
+        }
+        res.updated++;
+      }
+      return res;
+    }
     function saveShiftType(t, actor) {
       return atomic(() => {
         if (!isAdmin(actor)) fail('Dafür fehlt die Berechtigung.');
@@ -1253,16 +1287,58 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         if (!name) fail('Bitte einen Namen eingeben.');
         if (!(t.end > t.start)) fail('Das Ende muss nach dem Beginn liegen.');
         const req = Math.max(1, Math.min(10, Number(t.required) || 1));
-        const old = state.shiftTypes.find(x => x.id === t.id);
-        if (old) { old.name = name; old.start = t.start; old.end = t.end; old.required = req; old.active = t.active; }
-        else {
+        const days = Array.from(new Set((t.days || ALL_DAYS).map(Number))).filter(d => d >= 1 && d <= 7).sort((x, y) => x - y);
+        if (!days.length) fail('Bitte mindestens einen Wochentag wählen.');
+        const defaults = Array.from(new Set(t.defaultUserIds || []));
+        for (const uid of defaults) { const u = user(uid); if (!u || !u.active) fail('Eine Standard-Person ist nicht (mehr) aktiv.'); }
+        if (defaults.length > req) fail(`Es können höchstens ${req} Standard-${req === 1 ? 'Person' : 'Personen'} eingetragen werden.`);
+        let type = state.shiftTypes.find(x => x.id === t.id); let prev = [];
+        if (type) {
+          prev = type.defaultUserIds || [];
+          Object.assign(type, { name, start: t.start, end: t.end, required: req, active: t.active, days, defaultUserIds: defaults });
+        } else {
           const id = newId('t');
-          state.shiftTypes.push({ id, name, start: t.start, end: t.end, required: req, active: t.active !== false, sort: state.shiftTypes.reduce((m, x) => Math.max(m, x.sort), 0) + 1 });
+          type = { id, name, start: t.start, end: t.end, required: req, active: t.active !== false, days, defaultUserIds: defaults, sort: state.shiftTypes.reduce((m, x) => Math.max(m, x.sort), 0) + 1 };
+          state.shiftTypes.push(type);
           state.templates[id] = { id: newId('tpl'), name: `Standard ${name}`, version: 0, items: [] };
         }
-        log(actor, 'type', `Diensttyp ${name} geändert (gilt für neu erzeugte Dienste)`);
+        const res = syncShiftsToType(type, prev);
+        log(actor, 'type', `Diensttyp ${name} geändert (gilt auch für bestehende Dienste ab heute)`);
         ensureShifts(today(), addDays(today(), 60));
+        return res;
       });
+    }
+    // Vorlage ändern wirkt auch auf geplante, noch nicht abgeschlossene Dienste ab heute.
+    // Schon bearbeitete Punkte (erledigt, nicht erledigt, übergeben) und abgeschlossene Dienste behalten ihren Stand.
+    function syncShiftsToTemplate(typeId) {
+      const tpl = state.templates[typeId]; const t0 = today(); const res = { shifts: 0, added: 0, removed: 0 };
+      for (const sh of state.shifts.filter(x => x.typeId === typeId && x.date >= t0 && x.status !== 'completed')) {
+        const cur = state.items.filter(i => i.shiftId === sh.id && i.origin === 'template');
+        tpl.items.forEach((t, idx) => {
+          const it = cur.find(i => i.templateItemId === t.id);
+          if (!it) {
+            state.items.push({
+              id: `i-${sh.id}-${t.id}`, shiftId: sh.id, title: t.title, details: t.details || '',
+              areaName: (area(t.areaId) || {}).name || null, sort: idx, templateItemId: t.id, origin: 'template',
+              status: 'open', required: !!t.required, depth: 0, comment: '',
+              doneBy: null, doneByName: null, doneAt: null
+            });
+            res.added++;
+          } else {
+            it.sort = idx;
+            if (it.status === 'open' || it.status === 'progress') {
+              it.title = t.title; it.details = t.details || ''; it.areaName = (area(t.areaId) || {}).name || null; it.required = !!t.required;
+            }
+          }
+        });
+        for (const i of cur) {
+          if (tpl.items.some(t => t.id === i.templateItemId) || i.status !== 'open') continue;
+          if (state.handovers.some(h => h.sourceId === i.id || h.targetId === i.id)) continue;
+          state.items = state.items.filter(x => x.id !== i.id); res.removed++;
+        }
+        res.shifts++;
+      }
+      return res;
     }
     function saveTemplate(typeId, items, actor) {
       return atomic(() => {
@@ -1271,7 +1347,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         if (items.some(x => (x.details || '').length > 2000)) fail('Eine Anleitung ist zu lang (höchstens 2000 Zeichen).');
         tpl.items = items.filter(x => (x.title || '').trim()).map(x => ({ id: x.id || newId('ti'), title: x.title.trim(), details: (x.details || '').trim(), areaId: x.areaId || null, required: !!x.required }));
         tpl.version += 1;
-        log(actor, 'template', `Vorlage „${tpl.name}“ geändert (Version ${tpl.version})`);
+        const res = syncShiftsToTemplate(typeId);
+        log(actor, 'template', `Vorlage „${tpl.name}“ geändert (Version ${tpl.version}, ${res.shifts} bestehende Dienste angepasst)`);
+        return res;
       });
     }
 
@@ -1329,7 +1407,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
 
   const api = {
     createEngine, seedState, baseState,
-    util: { pad, dstr, parseD, addDays, diffDays, fmtMin, parseMin, atTime, weekStart, plural, isOpenItem, isOpenTask, ITEM_LABEL, TASK_LABEL, PRIO_LABEL, HANDOVER_WARN_DEPTH }
+    util: { isoDow, typeDays, ALL_DAYS, pad, dstr, parseD, addDays, diffDays, fmtMin, parseMin, atTime, weekStart, plural, isOpenItem, isOpenTask, ITEM_LABEL, TASK_LABEL, PRIO_LABEL, HANDOVER_WARN_DEPTH }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Core = api;
 })(typeof self !== 'undefined' ? self : this);
@@ -1787,10 +1865,19 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       body: `<div class="stack-s">${intro}${sorted.map(card).join('')}<p class="small muted">Benutzer werden nie gelöscht, nur deaktiviert. So bleibt die Historie vollständig.</p></div>` };
   }
 
+  const DAY_NAMES = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  function daysText(t) {
+    const d = U.typeDays(t);
+    if (d.length === 7) return 'täglich';
+    const runs = []; let a = d[0], b = d[0];
+    for (const x of d.slice(1)) { if (x === b + 1) b = x; else { runs.push([a, b]); a = b = x; } }
+    runs.push([a, b]);
+    return runs.map(([x, y]) => x === y ? DAY_NAMES[x - 1] : y === x + 1 ? `${DAY_NAMES[x - 1]}, ${DAY_NAMES[y - 1]}` : `${DAY_NAMES[x - 1]}–${DAY_NAMES[y - 1]}`).join(', ');
+  }
   function viewTypes() {
-    const list = [...state.shiftTypes].sort((a, b) => a.sort - b.sort).map(t => `<button class="listrow" data-act="type-open" data-id="${t.id}"><span style="flex:1"><b>${esc(t.name)}</b><br><span class="small muted">${U.fmtMin(t.start)}–${U.fmtMin(t.end)} · ${t.required} ${t.required === 1 ? 'Person' : 'Personen'}${t.active ? '' : ' · inaktiv'}</span></span>${ic('right', 18)}</button>`).join('');
+    const list = [...state.shiftTypes].sort((a, b) => a.sort - b.sort).map(t => `<button class="listrow" data-act="type-open" data-id="${t.id}"><span style="flex:1"><b>${esc(t.name)}</b><br><span class="small muted">${U.fmtMin(t.start)}–${U.fmtMin(t.end)} · ${t.required} ${t.required === 1 ? 'Person' : 'Personen'} · ${daysText(t)}${(t.defaultUserIds || []).length ? ' · Standard: ' + (t.defaultUserIds || []).map(id => (E.user(id) || {}).name || '?').join(', ') : ''}${t.active ? '' : ' · inaktiv'}</span></span>${ic('right', 18)}</button>`).join('');
     return { title: 'Dienste', right: `<button class="icon-btn" data-act="type-new" aria-label="Dienst hinzufügen">${ic('plus')}<span>Neu</span></button>`,
-      body: `<div class="stack-s"><div class="card list">${list}</div><p class="small muted">Änderungen gelten nur für neu erzeugte Dienste. Bestehende Dienste behalten ihre Zeiten und Checklisten.</p></div>` };
+      body: `<div class="stack-s"><div class="card list">${list}</div><p class="small muted">Änderungen gelten auch für bereits geplante, noch nicht abgeschlossene Dienste ab heute. Abgeschlossene Dienste und schon bearbeitete Punkte bleiben unverändert.</p></div>` };
   }
 
   function viewTemplate(p) {
@@ -1805,7 +1892,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         <span class="btn-row"><button class="icon-btn" data-act="tpl-up" data-i="${k}" aria-label="Nach oben" ${k === 0 ? 'disabled style="opacity:.3"' : ''}>${ic('up')}</button><button class="icon-btn" data-act="tpl-down" data-i="${k}" aria-label="Nach unten" ${k === t.items.length - 1 ? 'disabled style="opacity:.3"' : ''}>${ic('down')}</button><button class="icon-btn" data-act="tpl-del" data-i="${k}" aria-label="Punkt entfernen" style="color:var(--bad)">${ic('trash')}</button></span></div></div>`).join('');
     return { title: type.name, body: `<div class="stack-s"><h1 style="font-size:24px">Checkliste ${esc(type.name)}</h1>${rows || '<div class="card pad muted">Noch keine Punkte.</div>'}
       <button class="btn" data-act="tpl-add">${ic('plus', 22)}Punkt hinzufügen</button>
-      <p class="small muted">Neue Punkte, Titel und Reihenfolge gelten für künftig erzeugte Dienste. Bereits angelegte und vergangene Checklisten bleiben unverändert. Anleitungstexte erscheinen dagegen sofort auch in schon angelegten, noch offenen Diensten.</p></div>`,
+      <p class="small muted">Die Vorlage gilt auch für bereits geplante, noch nicht abgeschlossene Dienste ab heute: neue Punkte kommen dazu, Titel, Anleitung und Reihenfolge werden angepasst, entfernte Punkte verschwinden, sofern sie dort noch unberührt sind. Abgeschlossene Dienste und schon erledigte, nicht erledigte oder übergebene Punkte bleiben unverändert.</p></div>`,
       action: `<button class="btn primary" data-act="tpl-save">${ic('check', 22)}Vorlage speichern</button>` };
   }
 
@@ -1941,8 +2028,12 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         return sheetFrame(d.id ? d.name || 'Dienst' : 'Neuer Dienst', `<div class="field"><label for="ty-name">Name</label><input type="text" id="ty-name" data-k="name" value="${esc(d.name)}" placeholder="z. B. Frühdienst" autocomplete="off"></div>
           <div class="row2"><div class="field"><label for="ty-start">Beginn</label><input type="time" id="ty-start" data-k="start" value="${esc(d.start)}"></div><div class="field"><label for="ty-end">Ende</label><input type="time" id="ty-end" data-k="end" value="${esc(d.end)}"></div></div>
           <div class="field"><label for="ty-req">Benötigte Personen</label><input type="number" id="ty-req" data-k="required" min="1" max="10" value="${esc(d.required)}" inputmode="numeric"></div>
+          <div class="field"><label id="ty-days-l">An welchen Wochentagen?</label><div class="chips" role="group" aria-labelledby="ty-days-l">${DAY_NAMES.map((n, k) => `<button class="chip" data-act="ty-day" data-v="${k + 1}" aria-pressed="${d.days.includes(k + 1)}">${n}</button>`).join('')}</div>
+            <div class="chips" style="margin-top:8px"><button class="chip" data-act="ty-days-set" data-v="1,2,3,4,5">Mo–Fr</button><button class="chip" data-act="ty-days-set" data-v="6,7">Wochenende</button><button class="chip" data-act="ty-days-set" data-v="1,2,3,4,5,6,7">Täglich</button></div></div>
+          <div class="field"><label id="ty-def-l">Standard-Mitarbeiter (wird automatisch eingetragen)</label><div class="chips" role="group" aria-labelledby="ty-def-l">${state.users.filter(x => x.active).map(x => `<button class="chip" data-act="ty-def" data-id="${x.id}" aria-pressed="${d.defaultUserIds.includes(x.id)}">${esc(x.name)}</button>`).join('') || '<span class="muted small">Keine aktiven Personen.</span>'}</div>
+            <p class="small muted">Höchstens so viele wie benötigte Personen. Wer an einem Tag nicht kann, wird dort einfach ausgetragen.</p></div>
           <label class="switch"><span>Aktiv</span><input type="checkbox" data-k="active" ${d.active ? 'checked' : ''}></label>
-          <p class="small muted">Änderungen gelten nur für neu erzeugte Dienste.</p>
+          <p class="small muted">Änderungen gelten auch für bereits geplante, noch nicht abgeschlossene Dienste ab heute (Zeiten, Wochentage, Standard-Mitarbeiter). Dienste an entfallenen Wochentagen verschwinden nur, wenn dort noch nichts eingetragen oder bearbeitet wurde.</p>
           <button class="btn primary" data-act="type-submit">Speichern</button>
           ${d.id ? `<button class="btn" data-act="tpl-open" data-id="${d.id}">${ic('list', 22)}Checkliste bearbeiten</button>` : ''}`);
       }
@@ -2141,11 +2232,14 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     'reset-yes': () => { ui.confirmReset = false; ui.stack = []; ui.sheet = null; boot(true); render(true); toast('Demo-Daten zurückgesetzt'); },
     'user-add-open': () => openSheet({ type: 'user-add' }),
     'user-add-submit': () => { const r = run(() => E.addUser($('nu-name').value, $('nu-role').value, me()), 'Benutzer hinzugefügt'); if (r !== null) closeSheet(); },
-    'type-open': d => { const t = state.shiftTypes.find(x => x.id === d.id); openSheet({ type: 'type-edit', draft: { id: t.id, name: t.name, start: U.fmtMin(t.start), end: U.fmtMin(t.end), required: t.required, active: t.active } }); },
-    'type-new': () => openSheet({ type: 'type-edit', draft: { id: '', name: '', start: '12:00', end: '14:00', required: 1, active: true } }),
+    'type-open': d => { const t = state.shiftTypes.find(x => x.id === d.id); openSheet({ type: 'type-edit', draft: { id: t.id, name: t.name, start: U.fmtMin(t.start), end: U.fmtMin(t.end), required: t.required, active: t.active, days: U.typeDays(t).slice(), defaultUserIds: (t.defaultUserIds || []).filter(id => (E.user(id) || {}).active) } }); },
+    'type-new': () => openSheet({ type: 'type-edit', draft: { id: '', name: '', start: '12:00', end: '14:00', required: 1, active: true, days: [1, 2, 3, 4, 5, 6, 7], defaultUserIds: [] } }),
+    'ty-day': d => { const a = ui.sheet.draft.days; const v = Number(d.v); const i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); a.sort((x, y) => x - y); renderSheet(); },
+    'ty-days-set': d => { ui.sheet.draft.days = d.v.split(',').map(Number); renderSheet(); },
+    'ty-def': d => { const a = ui.sheet.draft.defaultUserIds; const i = a.indexOf(d.id); if (i >= 0) a.splice(i, 1); else a.push(d.id); renderSheet(); },
     'type-submit': () => {
       const d = ui.sheet.draft;
-      const r = run(() => E.saveShiftType({ id: d.id || null, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active }, me()), 'Gespeichert');
+      const r = run(() => E.saveShiftType({ id: d.id || null, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active, days: d.days, defaultUserIds: d.defaultUserIds }, me()), 'Gespeichert');
       if (r !== null) closeSheet();
     },
     'tpl-open': d => {
@@ -2157,7 +2251,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     'tpl-del': d => { ui.tpl.items.splice(Number(d.i), 1); render(); },
     'tpl-up': d => { const k = Number(d.i); const a = ui.tpl.items; if (k > 0) { [a[k - 1], a[k]] = [a[k], a[k - 1]]; render(); } },
     'tpl-down': d => { const k = Number(d.i); const a = ui.tpl.items; if (k < a.length - 1) { [a[k + 1], a[k]] = [a[k], a[k + 1]]; render(); } },
-    'tpl-save': () => { const r = run(() => E.saveTemplate(ui.tpl.typeId, ui.tpl.items, me()), 'Vorlage gespeichert (gilt für neue Dienste)'); if (r !== null) back(); }
+    'tpl-save': () => { const r = run(() => E.saveTemplate(ui.tpl.typeId, ui.tpl.items, me()), 'Vorlage gespeichert (gilt auch für bestehende Dienste)'); if (r !== null) back(); }
   };
   function schedStep(dir) {
     const s = ui.sched;

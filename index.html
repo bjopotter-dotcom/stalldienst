@@ -256,6 +256,20 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
 .offline { display: flex; gap: 8px; align-items: center; padding: 10px 12px; margin-bottom: 12px; border-radius: 12px; background: var(--bad-soft); color: var(--bad); font-weight: 600; font-size: 15px; }
 .thumb-wait { display: grid; place-items: center; width: 100%; height: 100%; color: var(--muted); font-size: 13px; }
 
+/* Anleitung am Checklistenpunkt */
+.crow { flex-wrap: wrap; }
+.crow-help { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-top: 1px solid var(--line); color: var(--accent); font-weight: 700; text-align: left; }
+.crow-help span { flex: 1; }
+.help-text { flex: 1 1 100%; padding: 12px 16px 14px; background: var(--accent-soft); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.5; border-top: 1px solid var(--line); }
+/* kommende Dienste */
+.duty { align-items: center; }
+.dtile { flex: none; width: 52px; height: 56px; border-radius: 12px; background: var(--surface2); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.dtile.today { background: var(--accent); color: var(--accent-ink); }
+.dtile .dw { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.dtile .dd { font-family: var(--font-display); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.week-empty { padding: 6px 4px; }
+.field label select { margin-top: 6px; }
+
 </style>
 <div id="view"></div>
 <div id="sheetRoot"></div>
@@ -663,8 +677,51 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       return Number(n) || 0;
     }
 
+    // ---------- Datensicherung ----------
+    const BACKUP_KINDS = new Set(['area', 'shiftType', 'template', 'shift', 'item', 'assignment', 'handover', 'task', 'setting']);
+    function exportBackup() {
+      const records = [];
+      for (const [kind, id, rec] of allRecords()) {
+        if (kind === 'log') continue;
+        records.push({ kind, id, data: JSON.parse(ser(kind, rec)) });
+      }
+      const logs = state.log.map(l => JSON.parse(JSON.stringify(l)));
+      return { app: 'stalldienst', version: 1, created: new Date(nowMs()).toISOString(), records, log: logs };
+    }
+    function checkBackup(b) {
+      if (!b || b.app !== 'stalldienst' || b.version !== 1 || !Array.isArray(b.records)) throw new SyncError('data', 'Das ist keine gültige Stalldienst-Sicherung.');
+      const seen = new Set();
+      for (const r of b.records) {
+        if (!r || !BACKUP_KINDS.has(r.kind) || typeof r.id !== 'string' || !r.id || !r.data || typeof r.data !== 'object' || Array.isArray(r.data)) throw new SyncError('data', 'Die Sicherung ist beschädigt (ungültiger Datensatz).');
+        if (r.data.id !== undefined && r.data.id !== r.id && ARR[r.kind]) throw new SyncError('data', 'Die Sicherung ist beschädigt (Kennung passt nicht).');
+        const k = r.kind + '|' + r.id; if (seen.has(k)) throw new SyncError('data', 'Die Sicherung ist beschädigt (doppelter Datensatz).'); seen.add(k);
+      }
+      return b;
+    }
+    // mode 'missing': nur Fehlendes ergänzen; mode 'all': zusätzlich Abweichendes auf den Stand der Sicherung setzen. Es wird nie etwas gelöscht.
+    function planRestore(b, mode) {
+      checkBackup(b); const plan = { missing: 0, changed: 0, same: 0, apply: [] };
+      for (const r of b.records) {
+        const key = r.kind + '|' + r.id; const cur = base.get(key); const json = JSON.stringify(r.data);
+        if (!cur) { plan.missing++; plan.apply.push(r); }
+        else if (cur.json === ser(r.kind, r.data)) plan.same++;
+        else { plan.changed++; if (mode === 'all') plan.apply.push(r); }
+      }
+      return plan;
+    }
+    async function restoreBackup(b, mode) {
+      const plan = planRestore(b, mode);
+      for (const r of plan.apply) {
+        if (r.kind === 'task') { const old = state.tasks.find(t => t.id === r.id); r.data.images = (r.data.images || []).map(i => { const o = old && (old.images || []).find(x => x.id === i.id); return o && o.data ? o : i; }); }
+        setRecord(r.kind, r.id, r.data);
+      }
+      if (plan.apply.length) { await schedulePush(); }
+      return plan;
+    }
+
     return {
       get session() { return session; }, get online() { return online; },
+      exportBackup, planRestore, restoreBackup,
       signIn, signUp, signOut, loadProfiles, setProfile, setMyName, start, poll, schedulePush,
       loadImages, cleanupImages, on: (ev, fn) => { handlers[ev] = fn; },
       pending: () => diff().length + newImages().length,
@@ -722,11 +779,11 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       { id: 't-frueh', name: 'Frühdienst', start: 360, end: 540, sort: 1, required: 1, active: true },
       { id: 't-abend', name: 'Abenddienst', start: 1020, end: 1200, sort: 2, required: 1, active: true }
     ];
-    const ti = (id, title, areaId, req) => ({ id, title, areaId, required: !!req });
+    const ti = (id, title, areaId, req, details) => ({ id, title, details: details || '', areaId, required: !!req });
     const templates = {
       't-frueh': {
         id: 'tpl-frueh', name: 'Standard Frühdienst', version: 1, items: [
-          ti('ti-f1', 'Pferde füttern', 'a-haupt', true), ti('ti-f2', 'Wasser kontrollieren', 'a-haupt'),
+          ti('ti-f1', 'Pferde füttern', 'a-haupt', true, 'Pferd A: Nassfutter\nPferd B: nur Stroh\nPferd C: 3 Portionen Hafer'), ti('ti-f2', 'Wasser kontrollieren', 'a-haupt'),
           ti('ti-f3', 'Pferde rausstellen', 'a-weide'), ti('ti-f4', 'Boxen kontrollieren', 'a-haupt'),
           ti('ti-f5', 'Medikamente geben', 'a-haupt', true), ti('ti-f6', 'Weidezäune kontrollieren', 'a-weide')]
       },
@@ -821,6 +878,11 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       return sortShifts(state.shifts.filter(x => startTs(x) > t))[0] || null;
     }
 
+    function upcomingShiftsOf(userId, limit) {
+      const t = today();
+      const list = sortShifts(state.shifts.filter(s => s.date >= t && s.status !== 'completed' && isAssigned(s.id, userId)));
+      return limit ? list.slice(0, limit) : list;
+    }
     function nextShiftOf(userId) {
       const t = today();
       return sortShifts(state.shifts.filter(s => s.date >= t && s.status !== 'completed' && isAssigned(s.id, userId)))[0] || null;
@@ -921,12 +983,34 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       });
     }
 
+    // Anleitung zu einem Punkt: eigener Text, sonst (bei offenen Diensten) die aktuelle Vorlage, sonst die Quelle einer Übergabe
+    function helpOf(itemId, depth) {
+      const i = item(itemId); if (!i) return '';
+      if (i.details) return i.details;
+      const s = shift(i.shiftId);
+      if (i.templateItemId && s && s.status !== 'completed') {
+        const tpl = state.templates[s.typeId];
+        const ti = tpl && tpl.items.find(x => x.id === i.templateItemId);
+        if (ti && ti.details) return ti.details;
+      }
+      if ((depth || 0) < 10) { const h = state.handovers.find(x => x.targetId === i.id); if (h) return helpOf(h.sourceId, (depth || 0) + 1); }
+      return '';
+    }
+
     // --- Übergabe ---
-    function _handover(i, comment, actor, s) {
+    function _handover(i, comment, actor, s, targetShiftId) {
       if (i.status === 'handed' || state.handovers.some(h => h.sourceId === i.id)) fail('Dieser Punkt wurde bereits übergeben.');
       if (i.status === 'done') fail('Erledigte Punkte können nicht übergeben werden.');
-      const next = nextShift(s);
-      if (!next || next.status === 'completed') fail('Es gibt keinen nächsten Dienst für die Übergabe.');
+      let next;
+      if (targetShiftId) {
+        next = shift(targetShiftId);
+        if (!next) fail('Der gewählte Dienst existiert nicht.');
+        if (next.id === s.id || startTs(next) <= startTs(s)) fail('Der gewählte Dienst muss nach diesem Dienst liegen.');
+        if (next.status === 'completed') fail('Der gewählte Dienst ist schon abgeschlossen.');
+      } else {
+        next = nextShift(s);
+        if (!next || next.status === 'completed') fail('Es gibt keinen nächsten Dienst für die Übergabe.');
+      }
       const target = {
         id: newId('i'), shiftId: next.id, title: i.title, details: i.details, areaName: i.areaName,
         sort: -1000, templateItemId: null, origin: 'handover', status: 'open', required: i.required,
@@ -943,12 +1027,18 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       log(actor, 'handover', `„${i.title}“ an ${next.typeName} (${next.date}) übergeben`, s.id);
       return h;
     }
-    function handover(itemId, comment, actor) {
+    function handover(itemId, comment, actor, targetShiftId) {
       return atomic(() => {
         const i = item(itemId); if (!i) fail('Aufgabe nicht gefunden.');
         const s = requireEditable(i.shiftId, actor);
-        return _handover(i, comment, actor, s);
+        return _handover(i, comment, actor, s, targetShiftId || null);
       });
+    }
+    // Mögliche Ziele für eine Übergabe: spätere, noch nicht abgeschlossene Dienste der nächsten Tage
+    function handoverTargets(shiftId, days) {
+      const s = shift(shiftId); if (!s) return [];
+      const t0 = startTs(s); const last = addDays(s.date, days || 21);
+      return sortShifts(state.shifts.filter(x => startTs(x) > t0 && x.date <= last && x.status !== 'completed'));
     }
 
     function incoming(shiftId) {
@@ -981,7 +1071,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
           const d = decisions[i.id];
           if (!['done', 'notdone', 'handover'].includes(d.type)) fail('Ungültige Entscheidung.');
           if (d.type === 'notdone' && !(d.text || '').trim()) fail(`Bitte für „${i.title}“ einen Grund angeben.`);
-          if (d.type === 'handover') needNext = true;
+          if (d.type === 'handover' && !d.target) needNext = true;
         }
         if (needNext) {
           const n = nextShift(s);
@@ -991,7 +1081,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
           const d = decisions[i.id];
           if (d.type === 'done') _setStatus(i, 'done', '', actor, s);
           else if (d.type === 'notdone') _setStatus(i, 'notdone', d.text, actor, s);
-          else _handover(i, d.text, actor, s);
+          else _handover(i, d.text, actor, s, d.target || null);
         }
         s.status = 'completed'; s.completedAt = now().toISOString(); s.completedBy = actor.id; s.completedByName = actor.name;
         log(actor, 'complete', `${s.typeName} (${s.date}) abgeschlossen`, s.id);
@@ -1178,7 +1268,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       return atomic(() => {
         if (!isAdmin(actor)) fail('Dafür fehlt die Berechtigung.');
         const tpl = state.templates[typeId]; if (!tpl) fail('Vorlage nicht gefunden.');
-        tpl.items = items.filter(x => (x.title || '').trim()).map(x => ({ id: x.id || newId('ti'), title: x.title.trim(), areaId: x.areaId || null, required: !!x.required }));
+        if (items.some(x => (x.details || '').length > 2000)) fail('Eine Anleitung ist zu lang (höchstens 2000 Zeichen).');
+        tpl.items = items.filter(x => (x.title || '').trim()).map(x => ({ id: x.id || newId('ti'), title: x.title.trim(), details: (x.details || '').trim(), areaId: x.areaId || null, required: !!x.required }));
         tpl.version += 1;
         log(actor, 'template', `Vorlage „${tpl.name}“ geändert (Version ${tpl.version})`);
       });
@@ -1186,7 +1277,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
 
     return {
       state, now, today, user, area, shift, item, task, isAdmin, canEdit, isAssigned,
-      ensureShifts, shiftsBetween, assignmentsOf, overview, nextShift, nextShiftOf,
+      ensureShifts, shiftsBetween, assignmentsOf, overview, nextShift, nextShiftOf, upcomingShiftsOf, handoverTargets, helpOf,
       assign, unassign, itemsOf, openItems, progress, setStatus, addItem, handover, incoming, chain,
       complete, reopen, createTask, setTaskStatus, setTaskAssignees, addTaskComment, mine, allOpenTasks,
       addTaskImage, removeTaskImage, canNote, addShiftNote, recentNotes, closedTasks, isOverdue, stats, saveUser, addUser, saveShiftType, saveTemplate, startTs, endTs
@@ -1257,7 +1348,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
 
   // ---------- Zustand ----------
   let state; let E;
-  const ui = { auth: null, offline: false, dirty: false, imgLoading: {}, me: 'u-bjoern', tab: 'today', stack: [], sheet: null, toast: null, sched: null, tasksScope: 'mine', showDone: false, confirmReset: false, tpl: null };
+  const ui = { helpOpen: {}, auth: null, offline: false, dirty: false, imgLoading: {}, me: 'u-bjoern', tab: 'today', stack: [], sheet: null, toast: null, sched: null, tasksScope: 'mine', showDone: false, confirmReset: false, tpl: null };
 
   function loadSaved() {
     try {
@@ -1281,7 +1372,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     E.ensureShifts(U.addDays(t, -7), U.addDays(t, 60));
     const me = E.user(ui.me);
     if (!me || !me.active) ui.me = (state.users.find(u => u.active && u.role === 'admin') || state.users.find(u => u.active) || state.users[0]).id;
-    ui.sched = { mode: 'day', anchor: t, selected: t };
+    ui.sched = newSched(t);
     save();
   }
 
@@ -1311,6 +1402,16 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       try { onEach(await readImage(f)); } catch (e) { failed++; toast(e.message || 'Bild konnte nicht hinzugefügt werden.', 'bad'); }
     }
     return failed;
+  }
+
+  // ---------- Einstellungen pro Gerät und Person (Dienstplan-Ansicht) ----------
+  function loadPrefs() { try { return JSON.parse(localStorage.getItem('stalldienst-prefs-v1')) || {}; } catch (e) { return {}; } }
+  function savePref(key, val) {
+    try { const all = loadPrefs(); const mine = all[ui.me] || {}; mine[key] = val; all[ui.me] = mine; localStorage.setItem('stalldienst-prefs-v1', JSON.stringify(all)); } catch (e) { /* ohne Speicher: egal */ }
+  }
+  function newSched(t) {
+    const pr = loadPrefs()[ui.me] || {}; const u = E.user(ui.me);
+    return { mode: pr.mode || 'list', mine: typeof pr.mine === 'boolean' ? pr.mine : !(u && E.isAdmin(u)), anchor: t, selected: t, listDays: 14 };
   }
 
   // ---------- Helfer ----------
@@ -1355,7 +1456,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.2-5.5 6.5-5.5s5.7 2 6.5 5.5M16 5a3.5 3.5 0 010 7M18 14.5c1.7.6 2.9 2.4 3.5 5.5"/>',
     settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
     up: '<path d="M6 14l6-6 6 6"/>', down: '<path d="M6 10l6 6 6-6"/>', trash: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
-    image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>', reopen: '<path d="M4 12a8 8 0 018-8 8 8 0 017 4M20 4v4h-4M20 12a8 8 0 01-8 8 8 8 0 01-7-4M4 20v-4h4"/>'
+    image: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>', reopen: '<path d="M4 12a8 8 0 018-8 8 8 0 017 4M20 4v4h-4M20 12a8 8 0 01-8 8 8 8 0 01-7-4M4 20v-4h4"/>'
   };
   const ic = (n, s) => `<svg class="ic" width="${s || 24}" height="${s || 24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[n] || ''}</svg>`;
   const pill = (text, kind, icon) => `<span class="pill ${kind || ''}">${icon ? ic(icon, 14) : ''}${esc(text)}</span>`;
@@ -1426,11 +1527,13 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     if (st !== 'open' && st !== 'done') tags.push(pill(U.ITEM_LABEL[st], ITEM_KIND[st], ''));
     const canToggle = editable && st !== 'handed';
     const label = st === 'done' ? `${i.title}, erledigt. Zurücksetzen` : `${i.title} als erledigt markieren`;
+    const help = E.helpOf(i.id); const open = !!(help && ui.helpOpen[i.id]);
+    const helpHtml = help ? `<button class="crow-help" data-act="toggle-help" data-id="${i.id}" aria-expanded="${open}" aria-controls="help-${i.id}">${ic('info', 18)}<span>Anleitung</span>${ic(open ? 'up' : 'down', 18)}</button>${open ? `<div class="help-text" id="help-${i.id}">${esc(help)}</div>` : ''}` : '';
     return `<div class="crow st-${st}">
       <button class="crow-check" data-act="toggle-item" data-id="${i.id}" ${canToggle ? '' : 'disabled'} aria-label="${esc(label)}">${ic(ITEM_ICON[st], 32)}</button>
       <button class="crow-body" data-act="item-actions" data-id="${i.id}" aria-label="Aktionen für ${esc(i.title)}">
         <span class="crow-text"><span class="crow-title">${esc(i.title)}</span>${sub.length ? `<span class="crow-sub">${sub.join(' · ')}</span>` : ''}<span class="crow-tags">${tags.join('')}</span></span>
-        ${ic('more', 22)}</button></div>`;
+        ${ic('more', 22)}</button>${helpHtml}</div>`;
   }
 
   function taskRow(t) {
@@ -1444,6 +1547,17 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     return `<button class="trow ${urgent ? 'urgent' : ''} ${t.status === 'done' ? 'done' : ''}" data-act="open-task" data-id="${t.id}">
       <span class="t-top"><span class="t-title">${esc(t.title)}</span>${t.priority >= 2 ? pill(U.PRIO_LABEL[t.priority], PRIO_KIND[t.priority], PRIO_ICON[t.priority]) : ''}${t.status === 'done' ? pill('Erledigt', 'ok', 'check') : ''}</span>
       ${meta.length ? `<span class="t-meta">${meta.join('')}</span>` : ''}</button>`;
+  }
+  // Zeile für einen kommenden Dienst: Datums-Kachel, Dienst, wer noch dabei ist, Punkte und Übergaben
+  function dutyRow(sh) {
+    const d = U.parseD(sh.date);
+    const dow = new Intl.DateTimeFormat('de-DE', { weekday: 'short' }).format(d).replace('.', '');
+    const points = E.itemsOf(sh.id).filter(i => i.origin !== 'handover').length;
+    const inc = E.incoming(sh.id).filter(x => U.isOpenItem(x.item.status)).length;
+    const mates = E.assignmentsOf(sh.id).filter(a => a.userId !== ui.me).map(a => a.userName);
+    const sub = [relDay(sh.date), `${points} ${points === 1 ? 'Punkt' : 'Punkte'}`].concat(mates.length ? ['mit ' + mates.join(', ')] : []);
+    return `<button class="listrow duty" data-act="open-shift" data-id="${sh.id}"><span class="dtile ${sh.date === E.today() ? 'today' : ''}"><span class="dw">${esc(dow)}</span><span class="dd">${d.getDate()}</span></span>
+      <span style="flex:1;min-width:0"><b>${esc(sh.typeName)} · ${timeRange(sh)}</b><br><span class="small muted">${esc(sub.join(' · '))}</span>${inc ? `<br>${pill(`${inc} ${inc === 1 ? 'Übergabe' : 'Übergaben'} warten`, 'warn', 'handover')}` : ''}</span>${ic('right', 18)}</button>`;
   }
   const taskSection = (title, list, kind) => list.length ? `<section><h2 class="sec ${kind || ''}">${esc(title)}</h2><div class="card list">${list.map(taskRow).join('')}</div></section>` : '';
 
@@ -1479,6 +1593,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
 
   function schedRange() {
     const s = ui.sched;
+    if (s.mode === 'list') return [E.today(), U.addDays(E.today(), (s.listDays || 14) - 1)];
     if (s.mode === 'day') return [s.anchor, s.anchor];
     if (s.mode === 'week') { const w = U.weekStart(s.anchor); return [w, U.addDays(w, 6)]; }
     const first = s.anchor.slice(0, 8) + '01';
@@ -1487,20 +1602,39 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
   }
   function viewSchedule() {
     const s = ui.sched; const [from, to] = schedRange();
-    const before = state.shifts.length; E.ensureShifts(ONLINE && from < E.today() ? E.today() : from, to); if (state.shifts.length !== before) persist();
+    const t0 = E.today();
+    const fromEff = ONLINE && from < t0 ? t0 : from;
+    const before = state.shifts.length;
+    E.ensureShifts(fromEff, s.mode === 'list' ? U.addDays(t0, (s.listDays || 14) - 1) : to);
+    if (state.shifts.length !== before) persist();
+    const mineOnly = !!s.mine;
+    const keep = o => !mineOnly || E.isAssigned(o.shift.id, ui.me);
     const ovs = E.shiftsBetween(from, to).map(x => E.overview(x));
-    const on = d => ovs.filter(o => o.shift.date === d);
-    let title;
-    if (s.mode === 'day') title = fmtLong(s.anchor);
+    const on = d => ovs.filter(o => o.shift.date === d && keep(o));
+    const emptyMsg = () => `<div class="card pad stack-s"><div class="muted">${mineOnly ? 'Du hast hier keine eigenen Dienste.' : 'Keine Dienste.'}</div>${mineOnly ? `<button class="btn" data-act="sched-filter" data-v="all">Alle Dienste anzeigen</button>` : ''}</div>`;
+    let title; let nav = true;
+    if (s.mode === 'list') { title = `Nächste ${s.listDays || 14} Tage`; nav = false; }
+    else if (s.mode === 'day') title = fmtLong(s.anchor);
     else if (s.mode === 'week') title = `${fmtShort(from)} – ${fmtShort(to)}`;
     else title = fmtMonth(s.anchor);
     let content = '';
-    if (s.mode === 'day') {
-      content = `<div class="stack-s">${on(from).map(o => shiftCard(o)).join('') || '<div class="card pad muted">Keine Dienste.</div>'}</div>`;
+    if (s.mode === 'list') {
+      const n = s.listDays || 14; let any = false;
+      const days = Array.from({ length: n }, (_, k) => U.addDays(t0, k)).map(d => {
+        const list = E.shiftsBetween(d, d).map(x => E.overview(x)).filter(keep);
+        if (!list.length) return '';
+        any = true;
+        const isT = d === t0;
+        return `<section class="stack-s"><h2 class="sec" ${isT ? 'style="color:var(--accent)"' : ''}>${isT ? 'Heute · ' : d === U.addDays(t0, 1) ? 'Morgen · ' : ''}${esc(fmtLong(d))}</h2>${list.map(o => shiftCard(o)).join('')}</section>`;
+      }).join('');
+      content = `<div class="stack">${any ? days : emptyMsg()}<button class="btn" data-act="sched-more">${ic('down', 22)}Weitere 14 Tage anzeigen</button></div>`;
+    } else if (s.mode === 'day') {
+      content = `<div class="stack-s">${on(from).map(o => shiftCard(o)).join('') || emptyMsg()}</div>`;
     } else if (s.mode === 'week') {
       content = `<div class="stack">${Array.from({ length: 7 }, (_, k) => U.addDays(from, k)).map(d => {
-        const isT = d === E.today();
-        return `<section class="stack-s"><h2 class="sec ${isT ? '' : ''}" ${isT ? 'style="color:var(--accent)"' : ''}>${isT ? 'Heute · ' : ''}${esc(fmtLong(d))}</h2>${on(d).map(o => shiftCard(o)).join('')}</section>`;
+        const isT = d === t0; const list = on(d);
+        if (mineOnly && !list.length) return `<div class="week-empty small muted">${esc(fmtShort(d))}: kein eigener Dienst</div>`;
+        return `<section class="stack-s"><h2 class="sec" ${isT ? 'style="color:var(--accent)"' : ''}>${isT ? 'Heute · ' : ''}${esc(fmtLong(d))}</h2>${list.map(o => shiftCard(o)).join('')}</section>`;
       }).join('')}</div>`;
     } else {
       const firstDow = (U.parseD(from).getDay() + 6) % 7;
@@ -1510,15 +1644,16 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       for (let k = 0; k < count; k++) {
         const d = U.addDays(from, k);
         const dots = on(d).map(o => `<i class="${o.shift.status === 'completed' ? 'ok' : o.unfilled ? 'bad' : E.isAssigned(o.shift.id, ui.me) ? 'info' : ''}"></i>`).join('');
-        cells.push(`<button class="day ${d === E.today() ? 'today' : ''}" data-act="sched-day" data-v="${d}" aria-pressed="${d === s.selected}" aria-label="${esc(fmtLong(d))}"><span>${k + 1}</span><span class="dots">${dots}</span></button>`);
+        cells.push(`<button class="day ${d === t0 ? 'today' : ''}" data-act="sched-day" data-v="${d}" aria-pressed="${d === s.selected}" aria-label="${esc(fmtLong(d))}"><span>${k + 1}</span><span class="dots">${dots}</span></button>`);
       }
       content = `<div class="stack"><div><div class="cal">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(x => `<span class="dow">${x}</span>`).join('')}${cells.join('')}</div>
         <div class="legend" style="margin-top:10px"><span><i style="background:var(--bad)"></i>Unbesetzt</span><span><i style="background:var(--info)"></i>Mein Dienst</span><span><i style="background:var(--muted)"></i>Besetzt</span><span><i style="background:var(--ok)"></i>Abgeschlossen</span></div></div>
-        <section class="stack-s"><h2 class="sec">${esc(fmtLong(s.selected))}</h2>${on(s.selected).map(o => shiftCard(o)).join('') || '<div class="card pad muted">Keine Dienste.</div>'}</section></div>`;
+        <section class="stack-s"><h2 class="sec">${esc(fmtLong(s.selected))}</h2>${on(s.selected).map(o => shiftCard(o)).join('') || emptyMsg()}</section></div>`;
     }
     const body = `<div class="stack"><h1>Dienstplan</h1>
-      ${seg([['day', 'Tag'], ['week', 'Woche'], ['month', 'Monat']], s.mode, 'sched-mode')}
-      <div class="nav"><button class="icon-btn" data-act="sched-prev" aria-label="Zurück">${ic('left')}</button><button class="nav-title" data-act="sched-today" aria-label="${esc(title)}, zu heute springen">${esc(title)}</button><button class="icon-btn" data-act="sched-next" aria-label="Weiter">${ic('right')}</button></div>
+      ${seg([['all', 'Alle Dienste'], ['mine', 'Nur meine']], mineOnly ? 'mine' : 'all', 'sched-filter')}
+      ${seg([['list', 'Liste'], ['day', 'Tag'], ['week', 'Woche'], ['month', 'Monat']], s.mode, 'sched-mode')}
+      ${nav ? `<div class="nav"><button class="icon-btn" data-act="sched-prev" aria-label="Zurück">${ic('left')}</button><button class="nav-title" data-act="sched-today" aria-label="${esc(title)}, zu heute springen">${esc(title)}</button><button class="icon-btn" data-act="sched-next" aria-label="Weiter">${ic('right')}</button></div>` : ''}
       ${content}</div>`;
     return { brand: true, body };
   }
@@ -1562,15 +1697,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const mine = ui.tasksScope === 'mine';
     let body = `<div class="stack"><h1>${mine ? 'Meine Aufgaben' : 'Aufgaben'}</h1>${seg([['mine', 'Meine'], ['all', 'Alle']], ui.tasksScope, 'tasks-scope')}`;
     if (mine) {
-      const nxt = E.nextShiftOf(ui.me);
-      if (nxt) {
-        const inc = E.incoming(nxt.id).filter(x => U.isOpenItem(x.item.status));
-        const open = E.itemsOf(nxt.id).filter(i => i.origin !== 'handover' && U.isOpenItem(i.status)).length;
-        body += `<section class="stack-s"><h2 class="sec">Mein nächster Dienst</h2><div class="card list">
-          <button class="listrow" data-act="open-shift" data-id="${nxt.id}"><span style="flex:1"><b>${esc(nxt.typeName)} · ${esc(relDay(nxt.date))} ${U.fmtMin(nxt.start)}</b><br><span class="small muted">${open} ${open === 1 ? 'Punkt' : 'Punkte'} auf der Checkliste</span></span>${ic('right', 20)}</button>
-          ${inc.map(x => `<button class="listrow" data-act="open-shift" data-id="${nxt.id}"><span style="flex:1;color:var(--warn)">${ic('alert', 16)} <b>${esc(x.item.title)}</b><br><span class="small muted">Übergabe · ${esc(x.from ? x.from.typeName : '')}</span></span>${ic('right', 20)}</button>`).join('')}
-        </div></section>`;
-      }
+      const ups = E.upcomingShiftsOf(ui.me, 5); const totalUp = E.upcomingShiftsOf(ui.me).length;
+      body += `<section class="stack-s"><h2 class="sec">Meine nächsten Dienste</h2>${ups.length
+        ? `<div class="card list">${ups.map(dutyRow).join('')}</div><button class="btn ghost" data-act="open-my-shifts">${totalUp > ups.length ? `Alle ${totalUp} Dienste im Dienstplan ansehen` : 'Im Dienstplan ansehen'}</button>`
+        : `<div class="card pad stack-s"><div class="muted">Du hast gerade keine kommenden Dienste.</div><button class="btn" data-act="open-free-shifts">Freie Dienste ansehen</button></div>`}</section>`;
       const m = E.mine(ui.me);
       body += taskSection('Überfällig', m.overdue, 'bad') + taskSection('Heute fällig', m.today) + taskSection('Demnächst', m.upcoming) + taskSection('Ohne Termin', m.undated);
       if (!m.total) body += `<div class="card empty-state">${ic('check-circle', 40)}<div><b>Nichts offen</b></div><div class="small">Dir ist aktuell keine offene Aufgabe zugewiesen.</div></div>`;
@@ -1621,7 +1751,13 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
   }
   function onlineMore(u, admin) {
     const ret = (state.settings.photoRetentionDays || {}).days || 14;
-    return `${admin ? `<section class="stack-s"><h2 class="sec">Fotos</h2><div class="card pad stack-s"><div class="field"><label for="ret">Fotos löschen, Tage nachdem die Aufgabe erledigt ist</label><input type="number" id="ret" inputmode="numeric" min="1" max="365" value="${ret}" data-change="retention"></div><p class="small muted">Offene Aufgaben behalten ihre Fotos. Texte, Kommentare und der Verlauf bleiben immer erhalten.</p></div></section>` : ''}
+    let lastBk = ''; try { lastBk = localStorage.getItem('stalldienst-backup-at') || ''; } catch (e) { /* egal */ }
+    const bkAge = lastBk ? Math.floor((Date.now() - Number(lastBk)) / 86400000) : null;
+    const bkTxt = bkAge == null ? 'Auf diesem Gerät wurde noch keine Sicherung erstellt.' : bkAge === 0 ? 'Letzte Sicherung von diesem Gerät: heute.' : `Letzte Sicherung von diesem Gerät: vor ${bkAge} ${bkAge === 1 ? 'Tag' : 'Tagen'}.`;
+    const backup = admin ? `<section class="stack-s"><h2 class="sec">Datensicherung</h2><div class="card pad stack-s"><p class="small muted">${esc(bkTxt)} Die Sicherung enthält Dienste, Checklisten, Vorlagen, Aufgaben, Übergaben und Einstellungen, aber keine Fotos und keine Konten.</p>
+        <button class="btn" data-act="backup-download">Sicherung herunterladen</button>
+        <label class="btn ghost" style="cursor:pointer;position:relative">Sicherung einspielen …<input type="file" accept=".json,application/json" data-file="restore" class="sr-only" style="position:absolute;width:1px;height:1px;opacity:0"></label></div></section>` : '';
+    return `${backup}${admin ? `<section class="stack-s"><h2 class="sec">Fotos</h2><div class="card pad stack-s"><div class="field"><label for="ret">Fotos löschen, Tage nachdem die Aufgabe erledigt ist</label><input type="number" id="ret" inputmode="numeric" min="1" max="365" value="${ret}" data-change="retention"></div><p class="small muted">Offene Aufgaben behalten ihre Fotos. Texte, Kommentare und der Verlauf bleiben immer erhalten.</p></div></section>` : ''}
       <section class="stack-s"><h2 class="sec">Konto</h2><div class="card pad stack-s"><div class="kv"><span class="muted">E-Mail</span><b style="overflow-wrap:anywhere">${esc((S.session && S.session.user.email) || '')}</b></div>
         <button class="btn" data-act="rename-open">${ic('user', 22)}Anzeigenamen ändern</button>
         <button class="btn" data-act="sync-now">${ic('reopen', 22)}Jetzt aktualisieren</button>
@@ -1664,11 +1800,12 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const rows = t.items.map((x, k) => `<div class="card tpl-item">
       <input type="text" data-tpl="title" data-i="${k}" value="${esc(x.title)}" placeholder="Titel des Punkts" aria-label="Titel Punkt ${k + 1}" autocomplete="off">
       <select data-tpl="areaId" data-i="${k}" aria-label="Bereich Punkt ${k + 1}">${areaOpts(x.areaId)}</select>
+      <textarea data-tpl="details" data-i="${k}" rows="3" maxlength="2000" placeholder="Anleitung (optional): wird im Dienst aufklappbar angezeigt, z. B. Pferd A: Nassfutter, Pferd B: nur Stroh" aria-label="Anleitung Punkt ${k + 1}">${esc(x.details || '')}</textarea>
       <div class="tpl-tools"><label class="switch" style="min-height:48px;gap:10px"><input type="checkbox" data-tpl="required" data-i="${k}" ${x.required ? 'checked' : ''}><span>Pflichtpunkt</span></label>
         <span class="btn-row"><button class="icon-btn" data-act="tpl-up" data-i="${k}" aria-label="Nach oben" ${k === 0 ? 'disabled style="opacity:.3"' : ''}>${ic('up')}</button><button class="icon-btn" data-act="tpl-down" data-i="${k}" aria-label="Nach unten" ${k === t.items.length - 1 ? 'disabled style="opacity:.3"' : ''}>${ic('down')}</button><button class="icon-btn" data-act="tpl-del" data-i="${k}" aria-label="Punkt entfernen" style="color:var(--bad)">${ic('trash')}</button></span></div></div>`).join('');
     return { title: type.name, body: `<div class="stack-s"><h1 style="font-size:24px">Checkliste ${esc(type.name)}</h1>${rows || '<div class="card pad muted">Noch keine Punkte.</div>'}
       <button class="btn" data-act="tpl-add">${ic('plus', 22)}Punkt hinzufügen</button>
-      <p class="small muted">Die Vorlage gilt für künftig erzeugte Dienste. Bereits angelegte Dienste und vergangene Checklisten bleiben unverändert.</p></div>`,
+      <p class="small muted">Neue Punkte, Titel und Reihenfolge gelten für künftig erzeugte Dienste. Bereits angelegte und vergangene Checklisten bleiben unverändert. Anleitungstexte erscheinen dagegen sofort auch in schon angelegten, noch offenen Diensten.</p></div>`,
       action: `<button class="btn primary" data-act="tpl-save">${ic('check', 22)}Vorlage speichern</button>` };
   }
 
@@ -1696,7 +1833,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
           if (i.status !== 'progress' && i.status !== 'done') b += bigBtn('item-set', i.id, 'clock', 'In Bearbeitung', '', 'data-v="progress"');
           if (i.status !== 'open') b += bigBtn('item-set', i.id, 'circle', 'Zurück auf offen', '', 'data-v="open"');
           if (i.status !== 'done') b += bigBtn('item-notdone', i.id, 'x-circle', 'Nicht erledigt …', '');
-          if (i.status !== 'done') b += bigBtn('item-handover', i.id, 'handover', 'An nächsten Dienst übergeben …', '');
+          if (i.status !== 'done') b += bigBtn('item-handover', i.id, 'handover', 'An einen Dienst übergeben …', '');
         } else {
           b += `<p class="muted small">${i.status === 'handed' ? 'Dieser Punkt wurde übergeben und bleibt zur Nachvollziehbarkeit erhalten.' : 'Nur zugewiesene Personen und Administratoren können Punkte eines offenen Dienstes bearbeiten.'}</p>`;
         }
@@ -1718,11 +1855,21 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         }
         return sheetFrame(i.title, b);
       }
+      case 'restore': {
+        const pl = sh.plan;
+        return sheetFrame('Sicherung einspielen', `<p>Sicherung vom <b>${esc(sh.when)}</b>.</p>
+          <div class="card pad stack-s"><div class="kv"><span class="muted">Fehlt aktuell</span><b>${pl.missing}</b></div><div class="kv"><span class="muted">Anders als aktuell</span><b>${pl.changed}</b></div><div class="kv"><span class="muted">Gleich</span><b>${pl.same}</b></div></div>
+          <p class="small muted">Es wird nichts gelöscht. Konten und Rollen sind nicht Teil der Sicherung. Fotos werden nicht wiederhergestellt.</p>
+          <button class="btn primary" data-act="restore-go" data-v="missing" ${pl.missing ? '' : 'disabled'}>Nur Fehlendes ergänzen (${pl.missing})</button>
+          <button class="btn" data-act="restore-go" data-v="all" ${pl.missing + pl.changed ? '' : 'disabled'}>Alles auf Stand der Sicherung setzen (${pl.missing + pl.changed})</button>
+          <p class="small muted">„Alles auf Stand der Sicherung" überschreibt auch neuere Änderungen an vorhandenen Einträgen.</p>`);
+      }
       case 'reason': {
         const i = E.item(sh.id); if (!i) return '';
         const nd = sh.kind === 'notdone';
         const quick = nd ? ['Keine Zeit', 'Material fehlt', 'Nicht nötig'] : [];
-        return sheetFrame(nd ? 'Nicht erledigt' : 'An nächsten Dienst übergeben', `<p><b>${esc(i.title)}</b></p>
+        return sheetFrame(nd ? 'Nicht erledigt' : 'Übergeben', `<p><b>${esc(i.title)}</b></p>
+          ${nd ? '' : targetSelect(i.shiftId, sh.target, 'data-target="1"')}
           <div class="field"><label for="reason-text">${nd ? 'Grund (Pflicht)' : 'Hinweis für den nächsten Dienst'}</label><textarea id="reason-text" data-reason="1" placeholder="${nd ? 'Warum konnte es nicht erledigt werden?' : 'z. B. Ventil scheint undicht zu sein.'}"></textarea></div>
           ${quick.length ? `<div class="chips">${quick.map(q => `<button class="chip" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''}
           <button class="btn primary" id="reason-submit" data-act="reason-submit" ${nd ? 'disabled' : ''}>${nd ? 'Speichern' : 'Übergeben'}</button>`);
@@ -1741,7 +1888,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
               <button class="choice c-notdone" data-act="choose" data-id="${i.id}" data-v="notdone" aria-pressed="${c === 'notdone'}">${ic('x', 22)}Nicht erledigt</button>
               <button class="choice c-handover" data-act="choose" data-id="${i.id}" data-v="handover" aria-pressed="${c === 'handover'}">${ic('handover', 22)}Übergeben</button></div>
             ${c === 'notdone' ? `<textarea data-ctext="${i.id}" placeholder="Grund (Pflicht)" aria-label="Grund für ${esc(i.title)}">${esc(txt)}</textarea>` : ''}
-            ${c === 'handover' ? `<textarea data-ctext="${i.id}" placeholder="Hinweis für den nächsten Dienst (optional)" aria-label="Hinweis für ${esc(i.title)}">${esc(txt)}</textarea>${i.depth >= U.HANDOVER_WARN_DEPTH ? `<p class="small" style="color:var(--bad)">Dieser Punkt wurde schon ${i.depth}× übergeben. Lege dafür besser eine allgemeine Aufgabe an und weise sie einer Person zu.</p>` : ''}` : ''}</div>`;
+            ${c === 'handover' ? `${targetSelect(sh.id, sh.target[i.id], `data-ctarget="${i.id}"`)}<textarea data-ctext="${i.id}" placeholder="Hinweis für den Dienst, der den Punkt übernimmt (optional)" aria-label="Hinweis für ${esc(i.title)}">${esc(txt)}</textarea>${i.depth >= U.HANDOVER_WARN_DEPTH ? `<p class="small" style="color:var(--bad)">Dieser Punkt wurde schon ${i.depth}× übergeben. Lege dafür besser eine allgemeine Aufgabe an und weise sie einer Person zu.</p>` : ''}` : ''}</div>`;
         }).join('');
         b += `<div class="field"><label for="complete-note">Notiz zum Dienst (optional)</label><textarea id="complete-note" data-cnote="1" placeholder="Was war besonders? Wird für alle sichtbar gespeichert.">${esc(sh.note || '')}</textarea></div>`;
         b += `<button class="btn primary" id="complete-submit" data-act="complete-submit" data-id="${sh.id}" ${completeValid(sh) ? '' : 'disabled'}>${ic('check', 22)}Dienst abschließen</button>`;
@@ -1861,6 +2008,15 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     ui.imgLoading[t.id] = true;
     S.loadImages(t.id).then(() => { if (ui.sheet && ui.sheet.type === 'image') renderSheet(); render(); }).catch(() => { setTimeout(() => { delete ui.imgLoading[t.id]; }, 8000); });
   }
+  // Auswahl des Dienstes, an den ein Punkt übergeben wird (Standard: nächster Dienst)
+  function targetSelect(srcShiftId, selectedId, attr) {
+    const list = E.handoverTargets(srcShiftId, 21);
+    if (!list.length) return '<p class="small" style="color:var(--bad)">Es gibt keinen späteren Dienst für die Übergabe.</p>';
+    const sel = list.some(x => x.id === selectedId) ? selectedId : list[0].id;
+    const label = x => { const who = E.assignmentsOf(x.id).map(a => a.userName); return `${relDay(x.date)} · ${x.typeName} ${U.fmtMin(x.start)} – ${who.length ? who.join(', ') : 'unbesetzt'}`; };
+    return `<div class="field"><label>An welchen Dienst?<select ${attr} aria-label="Zieldienst für die Übergabe">${list.map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(label(x))}</option>`).join('')}</select></label></div>`;
+  }
+  const firstTarget = (srcShiftId, chosen) => { const l = E.handoverTargets(srcShiftId, 21); return l.some(x => x.id === chosen) ? chosen : (l[0] ? l[0].id : null); };
   function renderSheet() {
     const root = $('sheetRoot');
     const old = root.querySelector('.sheet'); const top = old ? old.scrollTop : 0;
@@ -1884,13 +2040,38 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     'tile-mine': () => { ui.tasksScope = 'mine'; setTab('tasks'); },
     'tile-urgent': () => { ui.tasksScope = 'all'; setTab('tasks'); },
     'tile-next': () => { const n = E.stats(ui.me).next; if (n) go('shift', { id: n.id }); else toast('Du hast keinen kommenden Dienst.'); },
-    'sched-mode': d => { ui.sched.mode = d.v; if (d.v === 'month') ui.sched.selected = ui.sched.anchor; render(true); },
+    'sched-mode': d => { ui.sched.mode = d.v; savePref('mode', d.v); if (d.v === 'month') ui.sched.selected = ui.sched.anchor; render(true); },
+    'sched-filter': d => { ui.sched.mine = d.v === 'mine'; savePref('mine', ui.sched.mine); render(); },
+    'backup-download': async () => {
+      try {
+        try { await S.poll(); } catch (e) { /* Stand von vorhin nehmen */ }
+        const b = S.exportBackup(); const name = `stalldienst-sicherung-${E.today()}.json`;
+        const url = URL.createObjectURL(new Blob([JSON.stringify(b)], { type: 'application/json' }));
+        const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        try { localStorage.setItem('stalldienst-backup-at', String(Date.now())); } catch (e) { /* egal */ }
+        toast(`Sicherung erstellt (${b.records.length} Einträge)`); render();
+      } catch (e) { toast(e.message || 'Die Sicherung ist fehlgeschlagen.', 'bad'); }
+    },
+    'restore-go': async d => {
+      const sh = ui.sheet; if (!sh || sh.type !== 'restore') return;
+      closeSheet();
+      try {
+        const pl = await S.restoreBackup(sh.backup, d.v);
+        toast(S.pending() ? 'Einspielen nicht vollständig, bitte erneut versuchen' : `${pl.apply.length} Einträge wiederhergestellt`, S.pending() ? 'bad' : undefined);
+        afterChange();
+      } catch (e) { toast(e.message || 'Das Einspielen ist fehlgeschlagen.', 'bad'); }
+    },
+    'sched-more': () => { ui.sched.listDays = (ui.sched.listDays || 14) + 14; render(); },
+    'open-my-shifts': () => { ui.sched.mode = 'list'; ui.sched.mine = true; setTab('schedule'); },
+    'open-free-shifts': () => { ui.sched.mode = 'list'; ui.sched.mine = false; setTab('schedule'); },
     'sched-prev': () => schedStep(-1), 'sched-next': () => schedStep(1),
     'sched-today': () => { ui.sched.anchor = E.today(); ui.sched.selected = E.today(); render(true); },
     'sched-day': d => { ui.sched.selected = d.v; ui.sched.anchor = d.v; render(); },
     'tasks-scope': d => { ui.tasksScope = d.v; render(true); },
     'toggle-done': () => { ui.showDone = !ui.showDone; render(); },
     'toggle-item': d => { const i = E.item(d.id); run(() => E.setStatus(d.id, i.status === 'done' ? 'open' : 'done', '', me())); },
+    'toggle-help': d => { ui.helpOpen[d.id] = !ui.helpOpen[d.id]; render(); },
     'item-actions': d => openSheet({ type: 'item-actions', id: d.id }),
     'item-set': d => { ui.sheet = null; renderSheet(); run(() => E.setStatus(d.id, d.v, '', me())); },
     'item-notdone': d => openSheet({ type: 'reason', kind: 'notdone', id: d.id }),
@@ -1899,14 +2080,14 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     quick: d => { const t = $('reason-text'); if (t) { t.value = d.v; syncReason(); t.focus(); } },
     'reason-submit': () => {
       const sh = ui.sheet; const text = ($('reason-text') || {}).value || '';
-      const ok = run(() => sh.kind === 'notdone' ? E.setStatus(sh.id, 'notdone', text, me()) : E.handover(sh.id, text, me()), sh.kind === 'notdone' ? 'Als nicht erledigt markiert' : 'An den nächsten Dienst übergeben');
+      const ok = run(() => sh.kind === 'notdone' ? E.setStatus(sh.id, 'notdone', text, me()) : E.handover(sh.id, text, me(), firstTarget(E.item(sh.id).shiftId, sh.target)), sh.kind === 'notdone' ? 'Als nicht erledigt markiert' : 'Übergeben');
       if (ok) closeSheet();
     },
-    'complete-open': d => openSheet({ type: 'complete', id: d.id, choice: {}, text: {} }),
+    'complete-open': d => openSheet({ type: 'complete', id: d.id, choice: {}, text: {}, target: {} }),
     choose: d => { const sh = ui.sheet; sh.choice[d.id] = d.v; renderSheet(); },
     'complete-submit': d => {
       const sh = ui.sheet; const dec = {};
-      E.openItems(d.id).forEach(i => { dec[i.id] = { type: sh.choice[i.id], text: sh.text[i.id] || '' }; });
+      E.openItems(d.id).forEach(i => { dec[i.id] = { type: sh.choice[i.id], text: sh.text[i.id] || '', target: sh.choice[i.id] === 'handover' ? firstTarget(d.id, sh.target[i.id]) : null }; });
       const note = (sh.note || '').trim();
       const r = run(() => { const x = E.complete(d.id, dec, me()); if (note) E.addShiftNote(d.id, note, me()); return x; }, 'Dienst abgeschlossen');
       if (r) closeSheet();
@@ -1954,7 +2135,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     },
     'task-comment': d => { const el = $('comment-text'); const r = run(() => E.addTaskComment(d.id, el.value, me())); if (r) { const n = $('comment-text'); if (n) n.focus(); } },
     'go-activity': () => go('activity'), 'go-users': () => { go('users'); if (ONLINE) S.poll(); }, 'go-types': () => go('types'),
-    'switch-user': d => { ui.me = d.id; ui.stack = []; save(); render(true); toast(`Angemeldet als ${E.user(d.id).name}`); },
+    'switch-user': d => { ui.me = d.id; ui.stack = []; ui.sched = newSched(E.today()); save(); render(true); toast(`Angemeldet als ${E.user(d.id).name}`); },
     'reset-ask': () => { ui.confirmReset = true; render(); },
     'reset-no': () => { ui.confirmReset = false; render(); },
     'reset-yes': () => { ui.confirmReset = false; ui.stack = []; ui.sheet = null; boot(true); render(true); toast('Demo-Daten zurückgesetzt'); },
@@ -1969,10 +2150,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     },
     'tpl-open': d => {
       const tpl = state.templates[d.id];
-      ui.tpl = { typeId: d.id, items: tpl.items.map(x => ({ id: x.id, title: x.title, areaId: x.areaId || '', required: !!x.required })) };
+      ui.tpl = { typeId: d.id, items: tpl.items.map(x => ({ id: x.id, title: x.title, details: x.details || '', areaId: x.areaId || '', required: !!x.required })) };
       ui.sheet = null; go('template', { typeId: d.id });
     },
-    'tpl-add': () => { ui.tpl.items.push({ id: null, title: '', areaId: '', required: false }); render(); const L = document.querySelectorAll('[data-tpl="title"]'); if (L.length) L[L.length - 1].focus(); },
+    'tpl-add': () => { ui.tpl.items.push({ id: null, title: '', details: '', areaId: '', required: false }); render(); const L = document.querySelectorAll('[data-tpl="title"]'); if (L.length) L[L.length - 1].focus(); },
     'tpl-del': d => { ui.tpl.items.splice(Number(d.i), 1); render(); },
     'tpl-up': d => { const k = Number(d.i); const a = ui.tpl.items; if (k > 0) { [a[k - 1], a[k]] = [a[k], a[k - 1]]; render(); } },
     'tpl-down': d => { const k = Number(d.i); const a = ui.tpl.items; if (k < a.length - 1) { [a[k + 1], a[k]] = [a[k], a[k + 1]]; render(); } },
@@ -2006,6 +2187,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       const b = $('complete-submit'); if (b) b.disabled = !completeValid(sh);
     }
     if (t.dataset.auth && ui.auth) ui.auth[t.dataset.auth] = t.value;
+    if (t.dataset.target && sh) sh.target = t.value;
+    if (t.dataset.ctarget && sh && sh.type === 'complete') sh.target[t.dataset.ctarget] = t.value;
     if (t.dataset.cnote && sh && sh.type === 'complete') sh.note = t.value;
     if (t.dataset.k && sh && sh.draft) sh.draft[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
     if (t.dataset.tpl && ui.tpl) { const it = ui.tpl.items[Number(t.dataset.i)]; if (it) it[t.dataset.tpl] = t.type === 'checkbox' ? t.checked : t.value; }
@@ -2014,7 +2197,15 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const t = ev.target;
     if (t.dataset.file && t.files && t.files.length) {
       const files = Array.from(t.files); const kind = t.dataset.file; const id = t.dataset.id; t.value = '';
-      if (kind === 'nt-img') {
+      if (kind === 'restore') {
+        const f = files[0];
+        if (f.size > 50 * 1024 * 1024) { toast('Die Datei ist zu groß.', 'bad'); return; }
+        f.text().then(txt => {
+          let obj; try { obj = JSON.parse(txt); } catch (e) { toast('Das ist keine gültige Sicherungsdatei.', 'bad'); return; }
+          try { const plan = S.planRestore(obj, 'all'); openSheet({ type: 'restore', backup: obj, plan: { missing: plan.missing, changed: plan.changed, same: plan.same }, when: new Date(obj.created).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) }); }
+          catch (e) { toast(e.message, 'bad'); }
+        }).catch(() => toast('Die Datei konnte nicht gelesen werden.', 'bad'));
+      } else if (kind === 'nt-img') {
         const sh = ui.sheet; if (!sh || !sh.draft) return;
         addFiles(files.slice(0, Math.max(0, 4 - sh.draft.images.length)), d => sh.draft.images.push(d)).then(() => { if (ui.sheet === sh) renderSheet(); });
       } else if (kind === 'task-img') {
@@ -2035,6 +2226,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       }
       return;
     }
+    if (t.dataset.target && ui.sheet) ui.sheet.target = t.value;
+    if (t.dataset.ctarget && ui.sheet && ui.sheet.type === 'complete') ui.sheet.target[t.dataset.ctarget] = t.value;
     if (t.dataset.k && ui.sheet && ui.sheet.draft) ui.sheet.draft[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
     if (t.dataset.tpl && ui.tpl) { const it = ui.tpl.items[Number(t.dataset.i)]; if (it) it[t.dataset.tpl] = t.type === 'checkbox' ? t.checked : t.value; }
     if (t.dataset.change === 'retention') {
@@ -2124,7 +2317,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       }
       const t = E.today();
       E.ensureShifts(ensureFrom(), U.addDays(t, 60));
-      ui.stack = []; ui.tab = 'today'; ui.sched = { mode: 'day', anchor: t, selected: t };
+      ui.stack = []; ui.tab = 'today'; ui.sched = newSched(t);
       ui.auth = null; ui.offline = false;
       render(true);
       S.schedulePush();

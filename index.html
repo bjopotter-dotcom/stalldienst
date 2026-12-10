@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-frMabM6M4Q3aSuYTWF0eIcCWKdOKxrnsptuXZydReU4=' 'sha256-9emONtcMvP6p4ZgUdKmzTYymJ1tHZFgMPJnljqpJ7dE=' 'sha256-8PJZ+oEGYrdVB8nyd4iC7IcpMw2CNdbIHaaFEbtMoJA=' 'sha256-Sbq8ak7fN2S4AFLnsQ/dPSCVmdtGo64OT/4MrdFFrY8=' 'sha256-gMbOaYHbC6xGFlgVZfpcEyBL1y/21TjR1v8Jl7E3Fpw='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://ykuztugdcbnkfhdrqjss.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-frMabM6M4Q3aSuYTWF0eIcCWKdOKxrnsptuXZydReU4=' 'sha256-9emONtcMvP6p4ZgUdKmzTYymJ1tHZFgMPJnljqpJ7dE=' 'sha256-8PJZ+oEGYrdVB8nyd4iC7IcpMw2CNdbIHaaFEbtMoJA=' 'sha256-Sbq8ak7fN2S4AFLnsQ/dPSCVmdtGo64OT/4MrdFFrY8=' 'sha256-BQZIm57sAFukljB7G6OS6lCMOjzgtRuXMbB1prvevXs='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://ykuztugdcbnkfhdrqjss.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -1726,6 +1726,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
   }
   const taskSection = (title, list, kind) => list.length ? `<section><h2 class="sec ${kind || ''}">${esc(title)}</h2><div class="card list">${list.map(taskRow).join('')}</div></section>` : '';
 
+  // Darstellung: Automatisch (folgt dem Handy), Hell oder Dunkel; gilt pro Gerät
+  const getTheme = () => { try { const v = localStorage.getItem('stalldienst-theme'); return v === 'light' || v === 'dark' ? v : 'auto'; } catch (e) { return 'auto'; } };
+  const applyTheme = v => { if (v === 'light' || v === 'dark') document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme; };
+  applyTheme(getTheme());
   function seg(items, value, act) {
     return `<div class="seg" role="group">${items.map(([v, l]) => `<button data-act="${act}" data-v="${v}" aria-pressed="${value === v}">${esc(l)}</button>`).join('')}</div>`;
   }
@@ -1948,8 +1952,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       <div class="card pad" style="display:flex;gap:14px;align-items:center">${avatar(u.name, 48)}<div><div style="font-weight:700;font-size:18px">${esc(u.name)}</div><div class="muted">${esc(u.role === 'admin' ? 'Administrator' : 'Benutzer')}</div></div></div>
       <div class="card list">${link('go-activity', 'history', 'Aktivitätsverlauf', 'Wer hat wann was geändert')}</div>
       ${admin ? `<section class="stack-s"><h2 class="sec">Verwaltung</h2><div class="card list">${link('go-users', 'users', 'Benutzer', waiting ? `${waiting} ${waiting === 1 ? 'Person wartet auf Freigabe oder ist inaktiv' : 'Personen warten auf Freigabe oder sind inaktiv'}` : 'Rollen, aktiv/inaktiv')}${link('go-types', 'settings', 'Dienste', 'Zeiten, Wochentage, Standard-Mitarbeiter')}${link('go-templates', 'list', 'Checklisten-Vorlagen', 'Wiederverwendbar, Änderungen gelten überall')}</div></section>` : ''}
+      <section class="stack-s"><h2 class="sec">Darstellung</h2>${seg([['auto', 'Automatisch'], ['light', 'Hell'], ['dark', 'Dunkel']], getTheme(), 'theme-set')}<p class="small muted">„Automatisch“ folgt der Einstellung deines Handys. Die Wahl gilt nur für dieses Gerät.</p></section>
       ${ONLINE ? onlineMore(u, admin) : demoMore()}
-      <p class="small muted" style="text-align:center">Version 10.12.26, 20:26</p></div>`;
+      <p class="small muted" style="text-align:center">Version 10.12.26, 20:35</p></div>`;
     return { brand: true, body };
   }
 
@@ -2263,6 +2268,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     'tile-urgent': () => { ui.tasksScope = 'all'; setTab('tasks'); },
     'tile-next': () => { const n = E.stats(ui.me).next; if (n) go('shift', { id: n.id }); else toast('Du hast keinen kommenden Dienst.'); },
     'sched-mode': d => { ui.sched.mode = d.v; savePref('mode', d.v); if (d.v === 'month') ui.sched.selected = ui.sched.anchor; render(true); },
+    'theme-set': d => { try { if (d.v === 'auto') localStorage.removeItem('stalldienst-theme'); else localStorage.setItem('stalldienst-theme', d.v); } catch (e) { /* ohne Speicher: gilt bis zum Neustart */ } applyTheme(d.v); render(); },
     'sched-filter': d => { ui.sched.mine = d.v === 'mine'; savePref('mine', ui.sched.mine); render(); },
     'backup-download': async () => {
       try {

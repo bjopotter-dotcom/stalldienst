@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-frMabM6M4Q3aSuYTWF0eIcCWKdOKxrnsptuXZydReU4=' 'sha256-9emONtcMvP6p4ZgUdKmzTYymJ1tHZFgMPJnljqpJ7dE=' 'sha256-8PJZ+oEGYrdVB8nyd4iC7IcpMw2CNdbIHaaFEbtMoJA=' 'sha256-ZZbntOuaJNeQTKTGumEtzhrFOkGO94TZ85aoZbc94QQ=' 'sha256-wkNShJ/7T0FABJqEhbl5QiLFVGg1f/oeFbHTSZPclkk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://ykuztugdcbnkfhdrqjss.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1b6b52">
@@ -12,7 +14,7 @@
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAANa0lEQVR4AeydB1BVVxrHfSqC3SjGOLp2jZtgCbjGWBIVdMSy66ix47oxNpxVEQRN1MAgxaisUcSGrmB3scUKGrBgz6xmY4kl0VVEI1akg7Cf8xwWfWXePee+d75z7+ccH+ee9n3f//u9++479w6Ub+D7ORVSwKwC5cvRP1LAggIEhwVhqLlcOYKDKLCoAMFhURrqIDiIAYsKEBwWpaEOgoOBAb1MITj0kmmGOAkOBtH0MoXg0EumGeIkOBhE08sUgkMvmWaIk+BgEE0vUwgOvWSaIU5V4WCwT1MQK0BwIE6OaNcIDtEZQGyf4ECcHNGuERyiM4DYPsGBODmiXSM4RGcAsX2CQ3RyENsnOBAnR7RrBIfoDCC2T3AgTo5o1wgO0RlAbJ/gQJwc0a4RHKIzgNg+wYE4OaJdQwdH77YdAgcMj/OddSFiNZS4ybNm9h/m1cZDtFBq2pclRkRwNKrz7r7A8HUTA6f2GeT5oXvdGrWgeLq5T/MevH5S0G7/0Aa1XdVMkYi15IoRCxyjungd+XpR+8YtLKWsQ7P3k+dEDfukh6UB+NulixEFHGM+7b1g5IQqzi7WE1zV2WXx6Mk+XXtZH4azV8YYxcPR2LXevEFjbM/o3EE+0n2+SBqjYDgMBsOKcX4uTpVshwNOMNFjp9o+XvhIeWMUDAdcSbRt1Exp/v7UvLV7k5ZKZ4kaL2+MguFgzrFHs1aikq3UriNjVOqb9fGi4WjKeALwaCoPHNLGKBiOT1p+YB1eS70SnTnkjVEwHLWr1bCUfuvt9WvVsT4AT6+8MQqGA08KyRNTBQgOU02o5bUCBMdrIeiHqQIEh6km1PJaAZ3A8Tpa+qFIAYJDkVz6Gkxw6CvfiqIlOBTJpa/BBIe+8q0oWoJDkVz6Gkxw6CvfiqIlOBTJpavBKP9SU/LlC30igz4IGAsFKnCovZxAUBAaBAgFKnCIMEZcZ46XxcWRezaPiYm4dPdWZm4OFKjA4bd7t0IXQvkYXIJAZIkRFxxnbl6JTtptqviyxF2nrl8ybZexRaIYccERk7THbL5LSkpWHtlrtku6RolixAXH5bTblpJtpcvSFJztVgKx0iUkFlxwCJGAjFpSABccHzZsYslRK12WpuBstxKIlS4hseCCY5LXALMqGAwG395/MdsloJHPpEQx4oKjW+u243r0NRV/uvfgLq3cTNtlbJEoRlxwQLJDhoxNnhM1vHPPBrVdoUAFDv37DYUuzRRZYkQHBxDQqn7DRaMmnQ2NgQIVOIRGjRUICkKDAKFABQ4RBogRDoQy6dMlgkOfebcpaoLDJpn0OYjg0GfebYpaTThsMkiD5FGA4JAnVw73lOBwuOTyGCQ45MmVwz0lOBwuuTwGCQ55cuVwTwkOh0suj0GMcCTr6elzevrc1jeLRE9m2xqSyTiJYsR15pDoyWyTpNvaIFGMuOCQ6MlsW1kwGSdRjLjgsPL4tZUuE/1RN1gJxEqXkJBwwSFEAjJqSQFccFh5/NpKl6XYcLZbCcRKl5BYcMEh0ZPZzNmSKEZccJR5MvsN8enp8zfkcNQBLjggalmezAZXmYssMaKDAxRvRU+fgwoICkY4EMhCLrxSgOB4pQL9N6sAwWFWFmp8pQDB8UoF+m9WAYLDrCySNqrsNsGhsqBaWo7g0FI2VY6F4FBZUC0tR3BoKZsqx0JwqCyolpYjOLSUTZVjIThUFlRLywmGo/BlEbOalSs52zpX3DgeJwuK2MVRJWLBcGTn5zGHUbd6Tea5Dpv4bo1azLZyOMRhNlp2omA4cgvyy3qjqO7KobsiQzyD63I4yfPO4fG5dK5gOLLzNH7mqFuD/fSWlZ9bmichFcFw5HCcOXh0d5jWdOZglzoj8xnzZNfq7B/nzEaVTuS55uARR6mfZscLPnPcynhg1i1bGts1bmbLMLFj2jZqzuzAbQ5xmI2WnSgYDp74P/tjexcnp7LBYKtXdXbp+n4bZq9uP2R/5zAb/f/EcqL/ACAPHJUqVvR08ygbDLa6p5s7OMnsFc9pldlo2YkSnzkgjD7tOsIr2uLdnss9nneOKpoIhuO/j37n+Tbv5eZe3mBQRQjVF3GqUMHLrQPzss9zstOeZDBPV2WiYDhKSkpSr/3MHEn1ylVGdPZknm7XiSO6eFauVInZBI8szEbfmigYDvDm5DWuvwk6c8Cwyvhusrg4VQocMByiYy4nEfypVOnhcK1e07cXur/wNc17cK0q1ZjJgImc7xlYgb+Ih+Pa/bvpTx/xRDK515/rVKvBs4K6c+vVfGdCz/48a8Kl2K+/p/OsoMpc8XBAGAlnj8Mrc4FzePTfphoMDroyte4nXCCvGOfn7MS1AbPz3AnrVhzTiwKO3T+mckbbrXXbeYN8OBdRZXrwkLEdm7fmXOpfZ45yrqDKdBRwXL+fdjX9Dmc843v2H9ihC+cinNOHfPzZF929ORe5dPfWnccPORdRZToKOCCSDSeS4JWzLB7t6/aHppyLME9v37j5wlETmaeXTtxw4nBpXWwFCxzbTqU8ycrk1MLZySned/Z7NWtzrsMwHYz+c1KQU4WKDHPLTnmclbnp5JGyLQLrWODILyqMTTnALwTcIt8XGO7g37wG5g7NXsDz6EZp4KuO7C2tC69ggQOEiDuWmFtQABXO8l6t2nsC5vduw751rciBfh91AnOw3aJoltnBWXm5cccTzXYJaUQEx/Pc7A1qXHmAjvDldu3EmdO9h0DdrgW2QVd9OQPMqWIl/kQSz50mVXwou4iKcJRdlrG+NHEn3HBinPzmNIPBENB/6N6AsPZNWrzZo85R20bN9gdGTO0zSJ3lypV7mvVi2aGdaq2myjq44HiWnRW8I06VwIyLfNS0JfABW2QNarsaW/hf69eqs2Lc9ANBke0asz/lZerGNwnrX+QJfqL4La9wwQHOwf7P6euXoaJWgVPIwA5dj81bAh8BnLfoqjq7fDVwVGrI0gHundVyz7jOmRtXdp5HsStq9Mf4ig4OcGvGxpj8wkKoqFjgsgA+Ai5Grlk93h+2qhTdFXunavWhnbrHTgi4ELEabvI5V+TaGjcNqqCoaHr8ctN24S0Y4bj7OCNkp5ofLqUqw1u/b/uPl4yZcmnhOviK4d9v6OiuXn3adXRv2qqxaz0YVsXZBSpwCI0+XXvBVcv3M8N+/nZtlI8vtEAvjFG9zN2+TvhzPWaDwggHOBp/PGn/hTNQsV/xaNrKr++QyBET4JTwfcD8kyHL0pZvvx4VDxU4hMaIEePh+457k5b28wFW3nU+Fc+uF/hTtiCFA1ycFhd940EaVDRcbj64578xBm2AeOHIKywYvTycf08drfQZmc9GRs+HCw60HuKFAyS79+TRyOgwVbZNYTVUJSc/b/jS0PSnj1F59ZYzqOEAX+H+9YTYxS+Li6GumQLhjF254Nr9u8gjwg4HyJdy+YL/xhVQ0UyBL66nVN3LsZMyEsABkSecPTZz06qSkhKoS12Ki4sB9F349rvMqioHHOD6llM/TFizmOfXRMEiYgvs7P11ReS20yli3bDdujRwQEgHfzo3clkY3NeGunQF3P78u+CUKxcl8lwmOEDW0zcu94kMuvXwPtQlKrBhA27/+9YNiXwGV7HCAa5ZKLczHvSOCLT3/qkF4yzNsAfqHRkEbrNMFjqnvFDrjMZzC/InxkZ9vW0t5h0kiC2/qHD21ti/r1+ap/Z9RFjcAUVKOIy6xB1P9Arz//G3a8ZDbK/gWK+wALWebRMSncRwgF6/Pbw/cPHcGRtinma/gEMk5XFWJuxkgGPgHhKX2NyQGw5jzNvPHO0WMm3rqWThGyHgwOaTP3QLngobM0bfpH7VAhyQgGfZWQGbVvac778x9UheoQqPsMOaigpcBm1IPfxpyLTAzasyc3MUzUU7WCNwGPWFb4yztqz2mD0xcs9mh925uJp+J3z3Jo+vJs7eskb4b/Ey6qDWq6bgMIryPDc7Omm353z/7qF+3x3cYafvkLDXsuRgApiAq86Yw3tQnC2M8av3qkE4SsW5+eDewn3bugZP7RE6I2RH3NErFzk/ceCzA7Y4gxPWdw/1g6ucRfu2g4lSc9qraBmO0mzBx82a5P2jl4e3mD568D++mR4fDZ87648dSvzP+XO//vJL+p20Jxlw1WIcDxU4hEboOvTTORgGg2EKTGzp5+OzPDw25YC2mTDqAK+6gAPiLC1nb15NOHscPnfmbF83btXCQVHzvMICOs2d4hb4RcMpQ6FABQ6hEbq+XL0IhsFgmAITSxfRSUV3cOgkr6qESXCoIqM2FyE4tJlXVaIiOFSRUZuL6AIObabO/lERHPbXWFoLBIe0qbO/4wSH/TWW1gLBIW3q7O84wWF/jaW1QHBImzr7O05w2F9jOS2A1wQHiEDFvAIEh3ldqBUUIDhABCrmFSA4zOtCraAAwQEiUDGvAMFhXhdqBQUIDhCBinkFCA7zulhu1VEPwaGjZCsNleBQqpiOxhMcOkq20lAJDqWK6Wg8waGjZCsNleBQqpiOxhMcOkq20lDVg0OpZRqPXgGCA32KxDlIcIjTHr1lggN9isQ5SHCI0x69ZYIDfYrEOfg/AAAA//+ZtD71AAAABklEQVQDAPI12O0v90PrAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <title>Stalldienst</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<script>if (window.top !== window.self) { document.documentElement.style.display = 'none'; }</script>
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px system-ui,-apple-system,sans-serif}
@@ -301,7 +303,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const m = String(msg || '');
     if (/invalid login credentials/i.test(m)) return 'E-Mail oder Passwort stimmt nicht.';
     if (/already (been )?registered|already exists/i.test(m)) return 'Diese E-Mail ist schon registriert. Bitte melde dich an.';
-    if (/password should be at least|weak password|password.*characters/i.test(m)) return 'Das Passwort ist zu kurz. Bitte mindestens 8 Zeichen verwenden.';
+    if (/password should be at least|weak password|password.*characters/i.test(m)) return 'Das Passwort ist zu kurz. Bitte mindestens 10 Zeichen verwenden.';
     if (/unable to validate email|invalid.*email|email.*invalid/i.test(m)) return 'Bitte eine gültige E-Mail-Adresse eingeben.';
     if (/rate limit|too many|security purposes/i.test(m)) return 'Zu viele Versuche. Bitte warte einen Moment und versuche es dann noch einmal.';
     if (/email not confirmed/i.test(m)) return 'Bitte bestätige zuerst den Link in der E-Mail, die du bekommen hast.';
@@ -419,8 +421,13 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
 
     // ---------- Profile ----------
     async function loadProfiles() {
-      const rows = await http('/rest/v1/profiles?select=id,email,name,role,active,created_at&order=created_at.asc');
-      const list = (rows || []).map(r => ({ id: r.id, name: r.name, role: r.role, active: !!r.active, email: r.email || '', createdAt: r.created_at }));
+      const rows = await http('/rest/v1/profiles?select=id,name,role,active,created_at&order=created_at.asc');
+      let emails = {};
+      const myRow = (rows || []).find(r => session && r.id === session.user.id);
+      if (myRow && myRow.role === 'admin' && myRow.active) {   // E-Mail-Adressen sehen nur Administratoren
+        try { for (const e of (await http('/rest/v1/rpc/admin_emails', { method: 'POST', body: {} })) || []) emails[e.id] = e.email; } catch (e) { if (e.kind === 'net' || e.kind === 'auth') throw e; }
+      }
+      const list = (rows || []).map(r => ({ id: r.id, name: r.name, role: r.role, active: !!r.active, email: emails[r.id] || (session && r.id === session.user.id ? session.user.email || '' : ''), createdAt: r.created_at }));
       const sig = JSON.stringify(state.users);
       state.users.length = 0; list.forEach(u => state.users.push(u));
       const mine = list.find(u => session && u.id === session.user.id) || null;
@@ -484,10 +491,25 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       ids.forEach(id => knownImages.set(id, taskId));
     }
 
+    // Schutz vor eingeschleusten Zeichen: Kennungen dürfen nur harmlose Zeichen enthalten, Bilder nur echte Base64-Bilder
+    const ID_RE = /^[A-Za-z0-9_.:@-]{1,120}$/;
+    const IMG_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+    function idsOk(v) {
+      if (Array.isArray(v)) return v.every(x => !x || typeof x !== 'object' || idsOk(x));
+      if (!v || typeof v !== 'object') return true;
+      for (const [k, x] of Object.entries(v)) {
+        if (k === 'id' || k === 'by' || k === 'actor' || /Id$/.test(k)) { if (typeof x === 'string' && !ID_RE.test(x)) return false; }
+        else if (/Ids$/.test(k) && Array.isArray(x)) { if (x.some(e => typeof e === 'string' && !ID_RE.test(e))) return false; }
+        if (x && typeof x === 'object' && !idsOk(x)) return false;
+      }
+      return true;
+    }
     function applyRows(rows) {
       const per = {}; let changed = 0;
       for (const row of rows) {
         const kind = row.kind; if (!ARR[kind] && !OBJ[kind]) continue;
+        if (!row.deleted && (!ID_RE.test(String(row.id)) || !row.data || typeof row.data !== 'object' || !idsOk(row.data))) continue;   // verdächtigen Datensatz ignorieren
+        if (!row.deleted && kind === 'task' && Array.isArray(row.data.images)) row.data.images = row.data.images.filter(i => i && typeof i === 'object').map(i => { if ('data' in i && !IMG_RE.test(String(i.data))) delete i.data; return i; });
         const key = kind + '|' + row.id; const b = base.get(key);
         if (b && b.rev >= row.rev) continue;
         const p = per[kind] || (per[kind] = { up: new Map(), del: new Set() });
@@ -665,7 +687,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     async function loadImages(taskId) {
       const rows = await http('/rest/v1/images?select=id,data&task_id=eq.' + encodeURIComponent(taskId));
       let n = 0;
-      for (const r of rows || []) { imgCache.set(r.id, r.data); n++; }
+      for (const r of rows || []) { if (typeof r.data === 'string' && IMG_RE.test(r.data) && ID_RE.test(String(r.id))) { imgCache.set(r.id, r.data); n++; } }
       const t = state.tasks.find(x => x.id === taskId); hydrate(t);
       return n;
     }
@@ -802,7 +824,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
 
   // ---------- Engine ----------
   const MAX_IMAGES = 4;
-  const validImage = d => typeof d === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(d) && d.length < 1500000;
+  const validImage = d => typeof d === 'string' && d.length < 1500000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(d);
   function createEngine(state, nowFn) {
     const now = nowFn || (() => new Date());
     const today = () => dstr(now());
@@ -1504,8 +1526,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       img.src = url;
     });
   }
-  const photoBtn = (kind, id, label) => `<label class="btn photo-btn">${ic('image', 22)}${esc(label)}<input type="file" accept="image/*" multiple data-file="${kind}" data-id="${id || ''}" aria-label="${esc(label)}"></label>`;
-  const thumbs = (list, act, id, removable) => list.length ? `<div class="thumbs">${list.map((im, k) => `<div class="thumb"><button class="thumb-open" data-act="${act}" data-id="${id}" data-v="${removable ? k : im.id}" aria-label="Bild ${k + 1} ansehen">${(im.data || typeof im === 'string') ? `<img src="${im.data || im}" alt="Bild ${k + 1}">` : '<span class="thumb-wait">Lädt …</span>'}</button>${removable ? `<button class="thumb-x" data-act="nt-img-del" data-v="${k}" aria-label="Bild ${k + 1} entfernen">${ic('x', 16)}</button>` : ''}</div>`).join('')}</div>` : '';
+  const photoBtn = (kind, id, label) => `<label class="btn photo-btn">${ic('image', 22)}${esc(label)}<input type="file" accept="image/*" multiple data-file="${kind}" data-id="${esc(id || '')}" aria-label="${esc(label)}"></label>`;
+  const thumbs = (list, act, id, removable) => list.length ? `<div class="thumbs">${list.map((im, k) => `<div class="thumb"><button class="thumb-open" data-act="${act}" data-id="${esc(id)}" data-v="${esc(removable ? k : im.id)}" aria-label="Bild ${k + 1} ansehen">${(im.data || typeof im === 'string') ? `<img src="${esc(safeSrc(im.data || im))}" alt="Bild ${k + 1}">` : '<span class="thumb-wait">Lädt …</span>'}</button>${removable ? `<button class="thumb-x" data-act="nt-img-del" data-v="${k}" aria-label="Bild ${k + 1} entfernen">${ic('x', 16)}</button>` : ''}</div>`).join('')}</div>` : '';
   async function addFiles(files, onEach) {
     let failed = 0;
     for (const f of Array.from(files)) {
@@ -1525,6 +1547,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
   }
 
   // ---------- Helfer ----------
+  const safeSrc = d => (typeof d === 'string' && d.length < 1500000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(d)) ? d : '';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = id => document.getElementById(id);
   const me = () => E.user(ui.me);
@@ -1618,10 +1641,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       : `<span>Unbesetzt</span>`;
     let act = '';
     if (s.status !== 'completed' && (opts || {}).actions !== false) {
-      if (isAdmin()) act = `<button class="sc-act" data-act="assign-open" data-id="${s.id}" aria-label="${esc(s.typeName)} zuweisen">${ic('user-plus')}</button>`;
-      else if (ov.unfilled && !mine && me().active) act = `<button class="sc-act" data-act="claim" data-id="${s.id}" aria-label="${esc(s.typeName)} übernehmen">${ic('hand')}</button>`;
+      if (isAdmin()) act = `<button class="sc-act" data-act="assign-open" data-id="${esc(s.id)}" aria-label="${esc(s.typeName)} zuweisen">${ic('user-plus')}</button>`;
+      else if (ov.unfilled && !mine && me().active) act = `<button class="sc-act" data-act="claim" data-id="${esc(s.id)}" aria-label="${esc(s.typeName)} übernehmen">${ic('hand')}</button>`;
     }
-    return `<div class="card shiftcard"><button class="sc-open" data-act="open-shift" data-id="${s.id}">
+    return `<div class="card shiftcard"><button class="sc-open" data-act="open-shift" data-id="${esc(s.id)}">
       <span class="sc-main"><span class="sc-type">${esc(s.typeName)}</span><span class="sc-time">${timeRange(s)}</span>
       <span class="sc-who ${ov.assignees.length ? '' : 'empty'}">${who}</span>${(s.notes || []).length ? `<span class="sc-note">${ic('chat', 15)}${s.notes.length} ${s.notes.length === 1 ? 'Notiz' : 'Notizen'}</span>` : ''}</span>
       <span class="sc-badge">${badge}</span></button>${act}</div>`;
@@ -1638,10 +1661,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const canToggle = editable && st !== 'handed';
     const label = st === 'done' ? `${i.title}, erledigt. Zurücksetzen` : `${i.title} als erledigt markieren`;
     const help = E.helpOf(i.id); const open = !!(help && ui.helpOpen[i.id]);
-    const helpHtml = help ? `<button class="crow-help" data-act="toggle-help" data-id="${i.id}" aria-expanded="${open}" aria-controls="help-${i.id}">${ic('info', 18)}<span>Anleitung</span>${ic(open ? 'up' : 'down', 18)}</button>${open ? `<div class="help-text" id="help-${i.id}">${esc(help)}</div>` : ''}` : '';
-    return `<div class="crow st-${st}">
-      <button class="crow-check" data-act="toggle-item" data-id="${i.id}" ${canToggle ? '' : 'disabled'} aria-label="${esc(label)}">${ic(ITEM_ICON[st], 32)}</button>
-      <button class="crow-body" data-act="item-actions" data-id="${i.id}" aria-label="Aktionen für ${esc(i.title)}">
+    const helpHtml = help ? `<button class="crow-help" data-act="toggle-help" data-id="${esc(i.id)}" aria-expanded="${open}" aria-controls="help-${i.id}">${ic('info', 18)}<span>Anleitung</span>${ic(open ? 'up' : 'down', 18)}</button>${open ? `<div class="help-text" id="help-${esc(i.id)}">${esc(help)}</div>` : ''}` : '';
+    return `<div class="crow st-${esc(st)}">
+      <button class="crow-check" data-act="toggle-item" data-id="${esc(i.id)}" ${canToggle ? '' : 'disabled'} aria-label="${esc(label)}">${ic(ITEM_ICON[st], 32)}</button>
+      <button class="crow-body" data-act="item-actions" data-id="${esc(i.id)}" aria-label="Aktionen für ${esc(i.title)}">
         <span class="crow-text"><span class="crow-title">${esc(i.title)}</span>${sub.length ? `<span class="crow-sub">${sub.join(' · ')}</span>` : ''}<span class="crow-tags">${tags.join('')}</span></span>
         ${ic('more', 22)}</button>${helpHtml}</div>`;
   }
@@ -1654,7 +1677,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     if (t.areaName) meta.push(`<span>${ic('pin', 15)}${esc(t.areaName)}</span>`);
     if ((t.images || []).length) meta.push(`<span>${ic('image', 15)}${t.images.length}</span>`);
     const urgent = t.priority === 3 && U.isOpenTask(t.status);
-    return `<button class="trow ${urgent ? 'urgent' : ''} ${t.status === 'done' ? 'done' : ''}" data-act="open-task" data-id="${t.id}">
+    return `<button class="trow ${urgent ? 'urgent' : ''} ${t.status === 'done' ? 'done' : ''}" data-act="open-task" data-id="${esc(t.id)}">
       <span class="t-top"><span class="t-title">${esc(t.title)}</span>${t.priority >= 2 ? pill(U.PRIO_LABEL[t.priority], PRIO_KIND[t.priority], PRIO_ICON[t.priority]) : ''}${t.status === 'done' ? pill('Erledigt', 'ok', 'check') : ''}</span>
       ${meta.length ? `<span class="t-meta">${meta.join('')}</span>` : ''}</button>`;
   }
@@ -1666,7 +1689,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const inc = E.incoming(sh.id).filter(x => U.isOpenItem(x.item.status)).length;
     const mates = E.assignmentsOf(sh.id).filter(a => a.userId !== ui.me).map(a => a.userName);
     const sub = [relDay(sh.date), `${points} ${points === 1 ? 'Punkt' : 'Punkte'}`].concat(mates.length ? ['mit ' + mates.join(', ')] : []);
-    return `<button class="listrow duty" data-act="open-shift" data-id="${sh.id}"><span class="dtile ${sh.date === E.today() ? 'today' : ''}"><span class="dw">${esc(dow)}</span><span class="dd">${d.getDate()}</span></span>
+    return `<button class="listrow duty" data-act="open-shift" data-id="${esc(sh.id)}"><span class="dtile ${sh.date === E.today() ? 'today' : ''}"><span class="dw">${esc(dow)}</span><span class="dd">${d.getDate()}</span></span>
       <span style="flex:1;min-width:0"><b>${esc(sh.typeName)} · ${timeRange(sh)}</b><br><span class="small muted">${esc(sub.join(' · '))}</span>${inc ? `<br>${pill(`${inc} ${inc === 1 ? 'Übergabe' : 'Übergaben'} warten`, 'warn', 'handover')}` : ''}</span>${ic('right', 18)}</button>`;
   }
   const taskSection = (title, list, kind) => list.length ? `<section><h2 class="sec ${kind || ''}">${esc(title)}</h2><div class="card list">${list.map(taskRow).join('')}</div></section>` : '';
@@ -1686,7 +1709,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const nextText = nxt ? `${relDay(nxt.date)} ${U.fmtMin(nxt.start)}` : 'Keiner';
     const tile = (label, value, icon, act, cls) => `<button class="card tile ${cls || ''}" data-act="${act}"><span class="tile-label">${ic(icon, 16)}${esc(label)}</span><span class="tile-value">${esc(value)}</span></button>`;
     const rn = E.recentNotes(3, 4);
-    const notesToday = rn.length ? `<section class="stack-s"><h2 class="sec">Neueste Dienstnotizen</h2><div class="card list">${rn.map(x => `<button class="listrow" data-act="open-shift" data-id="${x.shift.id}" style="align-items:flex-start"><span style="flex:1;min-width:0"><span style="overflow-wrap:anywhere">${esc(x.note.text)}</span><br><span class="small muted">${esc(x.note.authorName)} · ${esc(x.shift.typeName)}, ${esc(relDay(x.shift.date))}</span></span>${ic('right', 18)}</button>`).join('')}</div></section>` : '';
+    const notesToday = rn.length ? `<section class="stack-s"><h2 class="sec">Neueste Dienstnotizen</h2><div class="card list">${rn.map(x => `<button class="listrow" data-act="open-shift" data-id="${esc(x.shift.id)}" style="align-items:flex-start"><span style="flex:1;min-width:0"><span style="overflow-wrap:anywhere">${esc(x.note.text)}</span><br><span class="small muted">${esc(x.note.authorName)} · ${esc(x.shift.typeName)}, ${esc(relDay(x.shift.date))}</span></span>${ic('right', 18)}</button>`).join('')}</div></section>` : '';
     const body = `<div class="stack">
       <div><h1>${esc(hello)}</h1><p class="muted" style="margin-top:6px">${esc(fmtLong(t))}</p></div>
       <section class="stack-s"><h2 class="sec">Heute</h2>${list.length ? list.map(o => shiftCard(o)).join('') : '<div class="card pad muted">Heute sind keine Dienste geplant.</div>'}</section>
@@ -1697,7 +1720,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         ${tile('Dringende Aufgaben', st.urgent, 'alert', 'tile-urgent', st.urgent ? 'hot' : '')}
         ${tile('Nächster Dienst', nextText, 'clock', 'tile-next', '')}
       </div></div>`;
-    const action = nxt ? `<button class="btn primary" data-act="open-shift" data-id="${nxt.id}">${ic('sun', 22)}${nxt.date === t ? 'Meinen Dienst öffnen' : 'Nächsten Dienst öffnen'}: ${esc(nxt.typeName)}</button>` : '';
+    const action = nxt ? `<button class="btn primary" data-act="open-shift" data-id="${esc(nxt.id)}">${ic('sun', 22)}${nxt.date === t ? 'Meinen Dienst öffnen' : 'Nächsten Dienst öffnen'}: ${esc(nxt.typeName)}</button>` : '';
     return { brand: true, body, action };
   }
 
@@ -1795,12 +1818,12 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const notes = s.notes || []; const canNote = E.canNote(me(), s.id);
     const notesHtml = `<section class="stack-s"><h2 class="sec">Dienstnotizen</h2><div class="card pad">
       ${notes.length ? notes.map(n => `<div class="comment"><div style="overflow-wrap:anywhere;white-space:pre-wrap">${esc(n.text)}</div><div class="who">${esc(n.authorName)} · ${esc(fmtStamp(n.at))}</div></div>`).join('') : '<div class="muted small">Keine Notizen. Hier kannst du festhalten, was im Dienst besonders war.</div>'}
-      ${canNote ? `<div class="field" style="margin-top:12px"><label for="note-text">Neue Notiz zum Dienst</label><div class="btn-row"><input type="text" id="note-text" data-enter="note-send" placeholder="z. B. Pferd hat schlecht gefressen" autocomplete="off"><button class="btn primary" id="note-send" data-act="shift-note" data-id="${s.id}" style="width:56px;flex:none;padding:0" aria-label="Notiz senden">${ic('send', 22)}</button></div></div>` : ''}</div></section>`;
+      ${canNote ? `<div class="field" style="margin-top:12px"><label for="note-text">Neue Notiz zum Dienst</label><div class="btn-row"><input type="text" id="note-text" data-enter="note-send" placeholder="z. B. Pferd hat schlecht gefressen" autocomplete="off"><button class="btn primary" id="note-send" data-act="shift-note" data-id="${esc(s.id)}" style="width:56px;flex:none;padding:0" aria-label="Notiz senden">${ic('send', 22)}</button></div></div>` : ''}</div></section>`;
     let action = '';
-    if (editable) action = `<button class="btn primary" data-act="complete-open" data-id="${s.id}">${ic('check', 22)}Dienst abschließen</button>`;
-    else if (s.status !== 'completed' && ov.unfilled && !E.isAssigned(s.id, ui.me) && me().active) action = `<button class="btn primary" data-act="claim" data-id="${s.id}">${ic('hand', 22)}Diesen Dienst übernehmen</button>`;
+    if (editable) action = `<button class="btn primary" data-act="complete-open" data-id="${esc(s.id)}">${ic('check', 22)}Dienst abschließen</button>`;
+    else if (s.status !== 'completed' && ov.unfilled && !E.isAssigned(s.id, ui.me) && me().active) action = `<button class="btn primary" data-act="claim" data-id="${esc(s.id)}">${ic('hand', 22)}Diesen Dienst übernehmen</button>`;
     const menu = (isAdmin() && s.status !== 'completed') || editable || (isAdmin() && s.status === 'completed');
-    return { title: s.typeName, right: menu ? `<button class="icon-btn" data-act="shift-menu" data-id="${s.id}" aria-label="Weitere Aktionen">${ic('more')}</button>` : '', body: `<div class="stack">${head}${incHtml}${list}${notesHtml}</div>`, action };
+    return { title: s.typeName, right: menu ? `<button class="icon-btn" data-act="shift-menu" data-id="${esc(s.id)}" aria-label="Weitere Aktionen">${ic('more')}</button>` : '', body: `<div class="stack">${head}${incHtml}${list}${notesHtml}</div>`, action };
   }
 
   function viewTasks() {
@@ -1841,20 +1864,20 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         ${(t.images || []).length ? thumbs(t.images, 'img-view', t.id, false) : '<div class="muted small">Noch keine Bilder.</div>'}
         ${(t.images || []).length < 4 ? photoBtn('task-img', t.id, 'Foto hinzufügen') : '<div class="muted small">Maximal 4 Bilder pro Aufgabe.</div>'}</div></section>
       <section class="stack-s"><h2 class="sec">Status</h2>
-        ${U.isOpenTask(t.status) ? `<button class="btn ok" data-act="task-status" data-v="done" data-id="${t.id}">${ic('check', 22)}Als erledigt markieren</button>` : ''}
+        ${U.isOpenTask(t.status) ? `<button class="btn ok" data-act="task-status" data-v="done" data-id="${esc(t.id)}">${ic('check', 22)}Als erledigt markieren</button>` : ''}
         ${seg([['open', 'Offen'], ['progress', 'In Arbeit'], ['done', 'Erledigt'], ['notdone', 'Nicht erl.']], t.status, 'task-status-seg')}</section>
       <section class="stack-s"><h2 class="sec">Zuständig</h2><div class="card pad stack-s">
         ${t.assignees.length ? `<div class="chips">${t.assignees.map(a => `<span class="chip" style="min-height:44px">${avatar(a.name, 26)}${esc(a.name)}</span>`).join('')}</div>` : '<div class="muted">Niemand zugewiesen</div>'}
-        <button class="btn" data-act="task-assignees-open" data-id="${t.id}">${ic('user-plus', 22)}Zuständige ändern</button></div></section>
+        <button class="btn" data-act="task-assignees-open" data-id="${esc(t.id)}">${ic('user-plus', 22)}Zuständige ändern</button></div></section>
       <section class="stack-s"><h2 class="sec">Kommentare</h2><div class="card pad">
         ${t.comments.length ? t.comments.map(c => `<div class="comment"><div style="overflow-wrap:anywhere">${esc(c.text)}</div><div class="who">${esc(c.authorName)} · ${esc(fmtStamp(c.at))}</div></div>`).join('') : '<div class="muted small">Noch keine Kommentare.</div>'}
-        <div class="field" style="margin-top:12px"><label for="comment-text">Neuer Kommentar</label><div class="btn-row"><input type="text" id="comment-text" data-enter="comment-send" placeholder="Kommentar schreiben" autocomplete="off"><button class="btn primary" id="comment-send" data-act="task-comment" data-id="${t.id}" style="width:56px;flex:none;padding:0" aria-label="Kommentar senden">${ic('send', 22)}</button></div></div></div></section>
+        <div class="field" style="margin-top:12px"><label for="comment-text">Neuer Kommentar</label><div class="btn-row"><input type="text" id="comment-text" data-enter="comment-send" placeholder="Kommentar schreiben" autocomplete="off"><button class="btn primary" id="comment-send" data-act="task-comment" data-id="${esc(t.id)}" style="width:56px;flex:none;padding:0" aria-label="Kommentar senden">${ic('send', 22)}</button></div></div></div></section>
     </div>`;
     return { title: 'Aufgabe', body };
   }
 
   function demoMore() {
-    return `<section class="stack-s"><h2 class="sec">Demo: Benutzer wechseln</h2><div class="card list">${state.users.filter(x => x.active).map(x => `<button class="listrow" data-act="switch-user" data-id="${x.id}">${avatar(x.name, 36)}<span style="flex:1"><b>${esc(x.name)}</b> <span class="muted small">· ${x.role === 'admin' ? 'Administrator' : 'Benutzer'}</span></span>${x.id === ui.me ? ic('check', 22) : ''}</button>`).join('')}</div>
+    return `<section class="stack-s"><h2 class="sec">Demo: Benutzer wechseln</h2><div class="card list">${state.users.filter(x => x.active).map(x => `<button class="listrow" data-act="switch-user" data-id="${esc(x.id)}">${avatar(x.name, 36)}<span style="flex:1"><b>${esc(x.name)}</b> <span class="muted small">· ${x.role === 'admin' ? 'Administrator' : 'Benutzer'}</span></span>${x.id === ui.me ? ic('check', 22) : ''}</button>`).join('')}</div>
         <p class="small muted">So probierst du aus, was Administratoren und normale Benutzer sehen und dürfen.</p></section>
       <section class="stack-s"><h2 class="sec">Prototyp</h2><div class="card pad stack-s"><p class="small muted">Alle Daten bleiben nur in diesem Browser gespeichert. Mehrere Personen gleichzeitig und Push-Mitteilungen kommen mit der Online-Version.</p>
         ${ui.confirmReset ? `<p><b>Alle Änderungen gehen verloren.</b> Wirklich zurücksetzen?</p><div class="btn-row"><button class="btn bad" data-act="reset-yes">Ja, zurücksetzen</button><button class="btn" data-act="reset-no">Abbrechen</button></div>` : `<button class="btn ghost" data-act="reset-ask">${ic('reopen', 20)}Demo-Daten zurücksetzen</button>`}</div></section>`;
@@ -1883,7 +1906,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       <div class="card list">${link('go-activity', 'history', 'Aktivitätsverlauf', 'Wer hat wann was geändert')}</div>
       ${admin ? `<section class="stack-s"><h2 class="sec">Verwaltung</h2><div class="card list">${link('go-users', 'users', 'Benutzer', waiting ? `${waiting} ${waiting === 1 ? 'Person wartet auf Freigabe oder ist inaktiv' : 'Personen warten auf Freigabe oder sind inaktiv'}` : 'Rollen, aktiv/inaktiv')}${link('go-types', 'settings', 'Dienste', 'Zeiten, Wochentage, Standard-Mitarbeiter')}${link('go-templates', 'list', 'Checklisten-Vorlagen', 'Wiederverwendbar, Änderungen gelten überall')}</div></section>` : ''}
       ${ONLINE ? onlineMore(u, admin) : demoMore()}
-      <p class="small muted" style="text-align:center">Version 10.12.26, 19:01</p></div>`;
+      <p class="small muted" style="text-align:center">Version 10.12.26, 19:26</p></div>`;
     return { brand: true, body };
   }
 
@@ -1891,8 +1914,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const sorted = ONLINE ? [...state.users].sort((x, y) => (Number(y.active) - Number(x.active)) || String(x.name).localeCompare(String(y.name), 'de')) : state.users;
     const card = x => `<div class="card pad stack-s">
       <div style="display:flex;align-items:center;gap:10px">${avatar(x.name, 36)}<div style="flex:1;min-width:0"><b style="font-size:18px;overflow-wrap:anywhere">${esc(x.name)}</b>${x.email ? `<div class="small muted" style="overflow-wrap:anywhere">${esc(x.email)}</div>` : ''}</div>${x.id === ui.me ? pill('Ich', 'info') : ''}${!x.active ? pill(ONLINE ? 'Wartet / inaktiv' : 'Inaktiv', '') : ''}</div>
-      <div class="field"><label for="role-${x.id}">Rolle</label><select id="role-${x.id}" data-change="user-role" data-id="${x.id}"><option value="user" ${x.role === 'user' ? 'selected' : ''}>Benutzer</option><option value="admin" ${x.role === 'admin' ? 'selected' : ''}>Administrator</option></select></div>
-      <label class="switch"><span>${ONLINE ? 'Aktiv (darf die App benutzen)' : 'Aktiv'}</span><input type="checkbox" data-change="user-active" data-id="${x.id}" ${x.active ? 'checked' : ''}></label></div>`;
+      <div class="field"><label for="role-${esc(x.id)}">Rolle</label><select id="role-${esc(x.id)}" data-change="user-role" data-id="${esc(x.id)}"><option value="user" ${x.role === 'user' ? 'selected' : ''}>Benutzer</option><option value="admin" ${x.role === 'admin' ? 'selected' : ''}>Administrator</option></select></div>
+      <label class="switch"><span>${ONLINE ? 'Aktiv (darf die App benutzen)' : 'Aktiv'}</span><input type="checkbox" data-change="user-active" data-id="${esc(x.id)}" ${x.active ? 'checked' : ''}></label></div>`;
     const intro = ONLINE ? `<div class="card pad small muted">So kommen neue Personen dazu: Sie öffnen den Link, tippen auf „Konto anlegen“ und erscheinen hier. Schalte sie mit „Aktiv“ frei und wähle ihre Rolle.</div>` : '';
     return { title: 'Benutzer', right: ONLINE ? '' : `<button class="icon-btn" data-act="user-add-open" aria-label="Benutzer hinzufügen">${ic('plus')}<span>Neu</span></button>`,
       body: `<div class="stack-s">${intro}${sorted.map(card).join('')}<p class="small muted">Benutzer werden nie gelöscht, nur deaktiviert. So bleibt die Historie vollständig.</p></div>` };
@@ -1908,7 +1931,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     return runs.map(([x, y]) => x === y ? DAY_NAMES[x - 1] : y === x + 1 ? `${DAY_NAMES[x - 1]}, ${DAY_NAMES[y - 1]}` : `${DAY_NAMES[x - 1]}–${DAY_NAMES[y - 1]}`).join(', ');
   }
   function viewTypes() {
-    const list = [...state.shiftTypes].sort((a, b) => a.sort - b.sort).map(t => `<button class="listrow" data-act="type-open" data-id="${t.id}"><span style="flex:1"><b>${esc(t.name)}</b><br><span class="small muted">${U.fmtMin(t.start)}–${U.fmtMin(t.end)} · ${t.required} ${t.required === 1 ? 'Person' : 'Personen'} · ${daysText(t)}${(t.defaultUserIds || []).length ? ' · Standard: ' + (t.defaultUserIds || []).map(id => (E.user(id) || {}).name || '?').join(', ') : ''}${t.active ? '' : ' · inaktiv'}<br>Checkliste: ${esc((E.state.templates[E.tplKey(t)] || {}).name || '–')}</span></span>${ic('right', 18)}</button>`).join('');
+    const list = [...state.shiftTypes].sort((a, b) => a.sort - b.sort).map(t => `<button class="listrow" data-act="type-open" data-id="${esc(t.id)}"><span style="flex:1"><b>${esc(t.name)}</b><br><span class="small muted">${U.fmtMin(t.start)}–${U.fmtMin(t.end)} · ${t.required} ${t.required === 1 ? 'Person' : 'Personen'} · ${daysText(t)}${(t.defaultUserIds || []).length ? ' · Standard: ' + (t.defaultUserIds || []).map(id => (E.user(id) || {}).name || '?').join(', ') : ''}${t.active ? '' : ' · inaktiv'}<br>Checkliste: ${esc((E.state.templates[E.tplKey(t)] || {}).name || '–')}</span></span>${ic('right', 18)}</button>`).join('');
     return { title: 'Dienste', right: `<button class="icon-btn" data-act="type-new" aria-label="Dienst hinzufügen">${ic('plus')}<span>Neu</span></button>`,
       body: `<div class="stack-s"><div class="card list">${list}</div><p class="small muted">Änderungen gelten auch für bereits geplante, noch nicht abgeschlossene Dienste ab heute. Abgeschlossene Dienste und schon bearbeitete Punkte bleiben unverändert.</p></div>` };
   }
@@ -1925,7 +1948,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const t = ui.tpl; const stored = t && state.templates[t.key];
     if (!t || !stored) return { title: 'Vorlage', body: '<div class="empty-state">Vorlage nicht gefunden.</div>' };
     const users = E.typesOfTemplate(t.key);
-    const areaOpts = sel => `<option value="">Kein Bereich</option>${state.areas.map(a => `<option value="${a.id}" ${a.id === sel ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}`;
+    const areaOpts = sel => `<option value="">Kein Bereich</option>${state.areas.map(a => `<option value="${esc(a.id)}" ${a.id === sel ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}`;
     const rows = t.items.map((x, k) => `<div class="card tpl-item">
       <input type="text" data-tpl="title" data-i="${k}" value="${esc(x.title)}" placeholder="Titel des Punkts" aria-label="Titel Punkt ${k + 1}" autocomplete="off">
       <select data-tpl="areaId" data-i="${k}" aria-label="Bereich Punkt ${k + 1}">${areaOpts(x.areaId)}</select>
@@ -1951,7 +1974,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     return `<div class="backdrop" data-act="close-sheet" data-backdrop="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}" tabindex="-1">
       <div class="sheet-grab"></div><div class="sheet-head"><h2>${esc(title)}</h2><button class="icon-btn" data-act="close-sheet" aria-label="Schließen">${ic('x')}</button></div><div class="sheet-body">${body}</div></div></div>`;
   }
-  const bigBtn = (act, id, icon, label, cls, extra) => `<button class="btn ${cls || ''}" data-act="${act}" data-id="${id}" ${extra || ''}>${ic(icon, 22)}${esc(label)}</button>`;
+  const bigBtn = (act, id, icon, label, cls, extra) => `<button class="btn ${cls || ''}" data-act="${act}" data-id="${esc(id)}" ${extra || ''}>${ic(icon, 22)}${esc(label)}</button>`;
 
   function sheetHtml() {
     const sh = ui.sheet; if (!sh) return '';
@@ -2016,14 +2039,14 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
           const txt = sh.text[i.id] || '';
           return `<div class="card pad stack-s"><div style="font-weight:700;font-size:17px;overflow-wrap:anywhere">${esc(i.title)}${i.required ? ' ' + pill('Pflicht', 'req', 'star') : ''}</div>
             <div class="choices">
-              <button class="choice c-done" data-act="choose" data-id="${i.id}" data-v="done" aria-pressed="${c === 'done'}">${ic('check', 22)}Erledigt</button>
-              <button class="choice c-notdone" data-act="choose" data-id="${i.id}" data-v="notdone" aria-pressed="${c === 'notdone'}">${ic('x', 22)}Nicht erledigt</button>
-              <button class="choice c-handover" data-act="choose" data-id="${i.id}" data-v="handover" aria-pressed="${c === 'handover'}">${ic('handover', 22)}Übergeben</button></div>
-            ${c === 'notdone' ? `<textarea data-ctext="${i.id}" placeholder="Grund (Pflicht)" aria-label="Grund für ${esc(i.title)}">${esc(txt)}</textarea>` : ''}
-            ${c === 'handover' ? `${targetSelect(sh.id, sh.target[i.id], `data-ctarget="${i.id}"`)}<textarea data-ctext="${i.id}" placeholder="Hinweis für den Dienst, der den Punkt übernimmt (optional)" aria-label="Hinweis für ${esc(i.title)}">${esc(txt)}</textarea>${i.depth >= U.HANDOVER_WARN_DEPTH ? `<p class="small" style="color:var(--bad)">Dieser Punkt wurde schon ${i.depth}× übergeben. Lege dafür besser eine allgemeine Aufgabe an und weise sie einer Person zu.</p>` : ''}` : ''}</div>`;
+              <button class="choice c-done" data-act="choose" data-id="${esc(i.id)}" data-v="done" aria-pressed="${c === 'done'}">${ic('check', 22)}Erledigt</button>
+              <button class="choice c-notdone" data-act="choose" data-id="${esc(i.id)}" data-v="notdone" aria-pressed="${c === 'notdone'}">${ic('x', 22)}Nicht erledigt</button>
+              <button class="choice c-handover" data-act="choose" data-id="${esc(i.id)}" data-v="handover" aria-pressed="${c === 'handover'}">${ic('handover', 22)}Übergeben</button></div>
+            ${c === 'notdone' ? `<textarea data-ctext="${esc(i.id)}" placeholder="Grund (Pflicht)" aria-label="Grund für ${esc(i.title)}">${esc(txt)}</textarea>` : ''}
+            ${c === 'handover' ? `${targetSelect(sh.id, sh.target[i.id], `data-ctarget="${esc(i.id)}"`)}<textarea data-ctext="${esc(i.id)}" placeholder="Hinweis für den Dienst, der den Punkt übernimmt (optional)" aria-label="Hinweis für ${esc(i.title)}">${esc(txt)}</textarea>${i.depth >= U.HANDOVER_WARN_DEPTH ? `<p class="small" style="color:var(--bad)">Dieser Punkt wurde schon ${i.depth}× übergeben. Lege dafür besser eine allgemeine Aufgabe an und weise sie einer Person zu.</p>` : ''}` : ''}</div>`;
         }).join('');
         b += `<div class="field"><label for="complete-note">Notiz zum Dienst (optional)</label><textarea id="complete-note" data-cnote="1" placeholder="Was war besonders? Wird für alle sichtbar gespeichert.">${esc(sh.note || '')}</textarea></div>`;
-        b += `<button class="btn primary" id="complete-submit" data-act="complete-submit" data-id="${sh.id}" ${completeValid(sh) ? '' : 'disabled'}>${ic('check', 22)}Dienst abschließen</button>`;
+        b += `<button class="btn primary" id="complete-submit" data-act="complete-submit" data-id="${esc(sh.id)}" ${completeValid(sh) ? '' : 'disabled'}>${ic('check', 22)}Dienst abschließen</button>`;
         return sheetFrame(s ? `${s.typeName} abschließen` : 'Dienst abschließen', b);
       }
       case 'assign': {
@@ -2031,7 +2054,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         const ov = E.overview(s);
         return sheetFrame(`${s.typeName} · ${relDay(s.date)}`, `<p class="muted small">Tippe auf eine Person, um sie zuzuweisen oder zu entfernen. ${s.required > 1 ? `Benötigt: ${s.required} Personen.` : ''}</p><div class="card list">${state.users.filter(u => u.active).map(u => {
           const on = E.isAssigned(s.id, u.id);
-          return `<button class="listrow" data-act="assign-toggle" data-id="${s.id}" data-v="${u.id}" aria-pressed="${on}">${avatar(u.name, 36)}<b style="flex:1">${esc(u.name)}</b>${on ? `<span style="color:var(--ok)">${ic('check-circle', 26)}</span>` : ''}</button>`;
+          return `<button class="listrow" data-act="assign-toggle" data-id="${esc(s.id)}" data-v="${esc(u.id)}" aria-pressed="${on}">${avatar(u.name, 36)}<b style="flex:1">${esc(u.name)}</b>${on ? `<span style="color:var(--ok)">${ic('check-circle', 26)}</span>` : ''}</button>`;
         }).join('')}</div><button class="btn primary" data-act="close-sheet">Fertig</button>`);
       }
       case 'shift-menu': {
@@ -2043,15 +2066,15 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         return sheetFrame(`${s.typeName} · ${relDay(s.date)}`, b);
       }
       case 'rename': return sheetFrame('Anzeigename ändern', `<p class="muted small">Frühere Einträge behalten den Namen, den sie damals hatten.</p><div class="field"><label for="rn-name">Name</label><input type="text" id="rn-name" data-enter="rn-submit" value="${esc(me().name)}" autocomplete="name"></div><button class="btn primary" id="rn-submit" data-act="rename-submit">Speichern</button>`);
-      case 'add-item': return sheetFrame('Punkt hinzufügen', `<div class="field"><label for="additem-title">Titel</label><input type="text" id="additem-title" data-enter="additem-submit" placeholder="z. B. Hufschmied anrufen" autocomplete="off"></div><button class="btn primary" id="additem-submit" data-act="additem-submit" data-id="${sh.id}">Hinzufügen</button>`);
+      case 'add-item': return sheetFrame('Punkt hinzufügen', `<div class="field"><label for="additem-title">Titel</label><input type="text" id="additem-title" data-enter="additem-submit" placeholder="z. B. Hufschmied anrufen" autocomplete="off"></div><button class="btn primary" id="additem-submit" data-act="additem-submit" data-id="${esc(sh.id)}">Hinzufügen</button>`);
       case 'new-task': {
         const d = sh.draft;
         return sheetFrame('Neue Aufgabe', `<div class="field"><label for="nt-title">Titel</label><input type="text" id="nt-title" data-k="title" value="${esc(d.title)}" placeholder="z. B. Zaun auf Weide 3 reparieren" autocomplete="off"></div>
           <div class="field"><label for="nt-details">Beschreibung (optional)</label><textarea id="nt-details" data-k="details">${esc(d.details)}</textarea></div>
           <div class="field"><span class="label">Priorität</span>${seg([['0', 'Niedrig'], ['1', 'Normal'], ['2', 'Hoch'], ['3', 'Dringend']], String(d.priority), 'nt-prio')}</div>
           <div class="row2"><div class="field"><label for="nt-due">Fällig am</label><input type="date" id="nt-due" data-k="due" value="${esc(d.due)}"></div>
-          <div class="field"><label for="nt-area">Bereich</label><select id="nt-area" data-k="areaId"><option value="">Kein Bereich</option>${state.areas.map(a => `<option value="${a.id}" ${d.areaId === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div></div>
-          <div class="field"><span class="label">Zuständig</span><div class="chips">${state.users.filter(u => u.active).map(u => `<button class="chip" data-act="nt-toggle" data-id="${u.id}" aria-pressed="${d.assigneeIds.includes(u.id)}">${esc(u.name)}</button>`).join('')}</div></div>
+          <div class="field"><label for="nt-area">Bereich</label><select id="nt-area" data-k="areaId"><option value="">Kein Bereich</option>${state.areas.map(a => `<option value="${esc(a.id)}" ${d.areaId === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div></div>
+          <div class="field"><span class="label">Zuständig</span><div class="chips">${state.users.filter(u => u.active).map(u => `<button class="chip" data-act="nt-toggle" data-id="${esc(u.id)}" aria-pressed="${d.assigneeIds.includes(u.id)}">${esc(u.name)}</button>`).join('')}</div></div>
           <div class="field"><span class="label">Bilder (optional, max. 4)</span>${thumbs(d.images || [], 'noop', '', true)}${(d.images || []).length < 4 ? photoBtn('nt-img', '', 'Foto hinzufügen') : ''}</div>
           <button class="btn primary" data-act="nt-submit">Aufgabe erstellen</button>`);
       }
@@ -2060,12 +2083,12 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         if (!im) return sheetFrame('Bild', '<div class="empty-state">Dieses Bild existiert nicht mehr.</div>');
         if (!im.data) return sheetFrame('Bild', '<div class="empty-state">Bild wird geladen …</div>');
         const may = me().active && (E.isAdmin(me()) || im.by === ui.me);
-        return sheetFrame('Bild', `<img class="bigimg" src="${im.data}" alt="Bild zur Aufgabe ${esc(t.title)}"><div class="small muted">${esc(im.byName)} · ${esc(fmtStamp(im.at))}</div>
+        return sheetFrame('Bild', `<img class="bigimg" src="${esc(safeSrc(im.data))}" alt="Bild zur Aufgabe ${esc(t.title)}"><div class="small muted">${esc(im.byName)} · ${esc(fmtStamp(im.at))}</div>
           ${may ? (sh.confirm ? `<p><b>Bild wirklich löschen?</b></p><div class="btn-row"><button class="btn" data-act="img-del-no">Abbrechen</button><button class="btn bad" data-act="img-del-yes">Löschen</button></div>` : `<button class="btn" data-act="img-del-ask">${ic('trash', 22)}Bild löschen</button>`) : ''}`);
       }
       case 'task-assignees': {
         const t = E.task(sh.id); if (!t) return '';
-        return sheetFrame('Zuständige', `<p><b>${esc(t.title)}</b></p><div class="chips">${state.users.filter(u => u.active).map(u => `<button class="chip" data-act="ta-toggle" data-id="${u.id}" aria-pressed="${sh.selected.includes(u.id)}">${esc(u.name)}</button>`).join('')}</div><button class="btn primary" data-act="ta-submit" data-id="${t.id}">Speichern</button>`);
+        return sheetFrame('Zuständige', `<p><b>${esc(t.title)}</b></p><div class="chips">${state.users.filter(u => u.active).map(u => `<button class="chip" data-act="ta-toggle" data-id="${esc(u.id)}" aria-pressed="${sh.selected.includes(u.id)}">${esc(u.name)}</button>`).join('')}</div><button class="btn primary" data-act="ta-submit" data-id="${esc(t.id)}">Speichern</button>`);
       }
       case 'user-add': return sheetFrame('Benutzer hinzufügen', `<div class="field"><label for="nu-name">Name</label><input type="text" id="nu-name" data-enter="nu-submit" autocomplete="off"></div><div class="field"><label for="nu-role">Rolle</label><select id="nu-role"><option value="user">Benutzer</option><option value="admin">Administrator</option></select></div><button class="btn primary" id="nu-submit" data-act="user-add-submit">Hinzufügen</button>`);
       case 'tpl-new': {
@@ -2084,7 +2107,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
           <div class="field"><label for="ty-req">Benötigte Personen</label><input type="number" id="ty-req" data-k="required" min="1" max="10" value="${esc(d.required)}" inputmode="numeric"></div>
           <div class="field"><label id="ty-days-l">An welchen Wochentagen?</label><div class="chips" role="group" aria-labelledby="ty-days-l">${DAY_NAMES.map((n, k) => `<button class="chip" data-act="ty-day" data-v="${k + 1}" aria-pressed="${d.days.includes(k + 1)}">${n}</button>`).join('')}</div>
             <div class="chips" style="margin-top:8px"><button class="chip" data-act="ty-days-set" data-v="1,2,3,4,5">Mo–Fr</button><button class="chip" data-act="ty-days-set" data-v="6,7">Wochenende</button><button class="chip" data-act="ty-days-set" data-v="1,2,3,4,5,6,7">Täglich</button></div></div>
-          <div class="field"><label id="ty-def-l">Standard-Mitarbeiter (wird automatisch eingetragen)</label><div class="chips" role="group" aria-labelledby="ty-def-l">${state.users.filter(x => x.active).map(x => `<button class="chip" data-act="ty-def" data-id="${x.id}" aria-pressed="${d.defaultUserIds.includes(x.id)}">${esc(x.name)}</button>`).join('') || '<span class="muted small">Keine aktiven Personen.</span>'}</div>
+          <div class="field"><label id="ty-def-l">Standard-Mitarbeiter (wird automatisch eingetragen)</label><div class="chips" role="group" aria-labelledby="ty-def-l">${state.users.filter(x => x.active).map(x => `<button class="chip" data-act="ty-def" data-id="${esc(x.id)}" aria-pressed="${d.defaultUserIds.includes(x.id)}">${esc(x.name)}</button>`).join('') || '<span class="muted small">Keine aktiven Personen.</span>'}</div>
             <p class="small muted">Höchstens so viele wie benötigte Personen. Wer an einem Tag nicht kann, wird dort einfach ausgetragen.</p></div>
           <div class="field"><label for="ty-tpl">Checkliste</label><select id="ty-tpl" data-k="templateId">${d.id ? '' : '<option value="">Neue leere Checkliste</option>'}${Object.entries(state.templates).sort((a, b) => a[1].name.localeCompare(b[1].name, 'de')).map(([k, t]) => `<option value="${esc(k)}" ${d.templateId === k ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
             ${(() => { const others = d.templateId ? E.typesOfTemplate(d.templateId).filter(x => x.id !== d.id).map(x => x.name) : []; return others.length ? `<p class="small muted">Diese Checkliste wird auch von ${esc(others.join(', '))} verwendet. Änderungen an der Checkliste gelten für alle.</p>` : ''; })()}</div>
@@ -2162,7 +2185,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     if (!list.length) return '<p class="small" style="color:var(--bad)">Es gibt keinen späteren Dienst für die Übergabe.</p>';
     const sel = list.some(x => x.id === selectedId) ? selectedId : list[0].id;
     const label = x => { const who = E.assignmentsOf(x.id).map(a => a.userName); return `${relDay(x.date)} · ${x.typeName} ${U.fmtMin(x.start)} – ${who.length ? who.join(', ') : 'unbesetzt'}`; };
-    return `<div class="field"><label>An welchen Dienst?<select ${attr} aria-label="Zieldienst für die Übergabe">${list.map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(label(x))}</option>`).join('')}</select></label></div>`;
+    return `<div class="field"><label>An welchen Dienst?<select ${attr} aria-label="Zieldienst für die Übergabe">${list.map(x => `<option value="${esc(x.id)}" ${x.id === sel ? 'selected' : ''}>${esc(label(x))}</option>`).join('')}</select></label></div>`;
   }
   const firstTarget = (srcShiftId, chosen) => { const l = E.handoverTargets(srcShiftId, 21); return l.some(x => x.id === chosen) ? chosen : (l[0] ? l[0].id : null); };
   function renderSheet() {
@@ -2443,7 +2466,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       inner = `<h1>Stalldienst</h1><p class="muted">${reg ? 'Lege dein Konto an. Danach schaltet dich ein Administrator frei.' : 'Melde dich mit deinem Konto an.'}</p>${info}${err}
         ${reg ? `<div class="field"><label for="au-name">Dein Name</label><input type="text" id="au-name" data-auth="name" value="${esc(a.name || '')}" autocomplete="name" placeholder="z. B. Lisa"></div>` : ''}
         <div class="field"><label for="au-email">E-Mail</label><input type="email" id="au-email" data-auth="email" value="${esc(a.email || '')}" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></div>
-        <div class="field"><label for="au-pw">Passwort${reg ? ' (mindestens 8 Zeichen)' : ''}</label><input type="password" id="au-pw" data-auth="password" data-enter="au-submit" autocomplete="${reg ? 'new-password' : 'current-password'}"></div>
+        <div class="field"><label for="au-pw">Passwort${reg ? ' (mindestens 10 Zeichen)' : ''}</label><input type="password" id="au-pw" data-auth="password" data-enter="au-submit" autocomplete="${reg ? 'new-password' : 'current-password'}"></div>
         <button class="btn primary" id="au-submit" data-act="auth-submit" ${a.busy ? 'disabled' : ''}>${a.busy ? 'Einen Moment …' : reg ? 'Konto anlegen' : 'Anmelden'}</button>
         <button class="btn ghost" data-act="auth-mode" data-v="${reg ? 'login' : 'register'}">${reg ? 'Ich habe schon ein Konto' : 'Neu hier? Konto anlegen'}</button>`;
     }
@@ -2515,7 +2538,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     if (a.mode === 'register' && !(a.name || '').trim()) { a.error = 'Bitte gib deinen Namen ein.'; renderAuth(); return; }
     if (!email) { a.error = 'Bitte gib deine E-Mail-Adresse ein.'; renderAuth(); return; }
     if (!pw) { a.error = 'Bitte gib dein Passwort ein.'; renderAuth(); return; }
-    if (a.mode === 'register' && pw.length < 8) { a.error = 'Das Passwort ist zu kurz. Bitte mindestens 8 Zeichen verwenden.'; renderAuth(); return; }
+    if (a.mode === 'register' && pw.length < 10) { a.error = 'Das Passwort ist zu kurz. Bitte mindestens 10 Zeichen verwenden.'; renderAuth(); return; }
     a.busy = true; renderAuth();
     try {
       if (a.mode === 'register') {

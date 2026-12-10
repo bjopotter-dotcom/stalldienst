@@ -833,6 +833,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       if (state.log.length > 600) state.log.splice(0, state.log.length - 600);
     }
 
+    // --- Checklisten-Vorlagen (Bibliothek): ein Diensttyp verweist per templateId auf eine Vorlage; ältere Daten: Schlüssel = Typ-Id ---
+    const tplKey = type => (type && type.templateId && state.templates[type.templateId]) ? type.templateId : (type ? type.id : null);
+    const tplOfType = type => state.templates[tplKey(type)] || null;
+    const typesOfTemplate = key => state.shiftTypes.filter(t => tplKey(t) === key);
     // --- Dienste ---
     function createShift(type, date) {
       const s = {
@@ -841,7 +845,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         completedAt: null, completedBy: null, completedByName: null
       };
       state.shifts.push(s);
-      const tpl = state.templates[type.id];
+      const tpl = tplOfType(type);
       if (tpl) {
         tpl.items.forEach((t, idx) => {
           state.items.push({
@@ -996,7 +1000,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       if (i.details) return i.details;
       const s = shift(i.shiftId);
       if (i.templateItemId && s && s.status !== 'completed') {
-        const tpl = state.templates[s.typeId];
+        const tpl = tplOfType(state.shiftTypes.find(x => x.id === s.typeId));
         const ti = tpl && tpl.items.find(x => x.id === i.templateItemId);
         if (ti && ti.details) return ti.details;
       }
@@ -1293,17 +1297,20 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         const defaults = Array.from(new Set(t.defaultUserIds || []));
         for (const uid of defaults) { const u = user(uid); if (!u || !u.active) fail('Eine Standard-Person ist nicht (mehr) aktiv.'); }
         if (defaults.length > req) fail(`Es können höchstens ${req} Standard-${req === 1 ? 'Person' : 'Personen'} eingetragen werden.`);
+        if (t.templateId && !state.templates[t.templateId]) fail('Die gewählte Checkliste gibt es nicht mehr.');
         let type = state.shiftTypes.find(x => x.id === t.id); let prev = [];
         if (type) {
           prev = type.defaultUserIds || [];
           Object.assign(type, { name, start: t.start, end: t.end, required: req, active: t.active, days, defaultUserIds: defaults });
+          if (t.templateId) type.templateId = t.templateId;
         } else {
-          const id = newId('t');
-          type = { id, name, start: t.start, end: t.end, required: req, active: t.active !== false, days, defaultUserIds: defaults, sort: state.shiftTypes.reduce((m, x) => Math.max(m, x.sort), 0) + 1 };
+          const id = newId('t'); let key = t.templateId;
+          if (!key) { key = newId('tpl'); state.templates[key] = { id: key, name: `Checkliste ${name}`, version: 0, items: [] }; }
+          type = { id, name, start: t.start, end: t.end, required: req, active: t.active !== false, days, defaultUserIds: defaults, templateId: key, sort: state.shiftTypes.reduce((m, x) => Math.max(m, x.sort), 0) + 1 };
           state.shiftTypes.push(type);
-          state.templates[id] = { id: newId('tpl'), name: `Standard ${name}`, version: 0, items: [] };
         }
         const res = syncShiftsToType(type, prev, !!t.forceRemove);
+        syncShiftsToTemplate(tplKey(type), type.id);
         log(actor, 'type', `Diensttyp ${name} geändert (gilt auch für bestehende Dienste ab heute)`);
         ensureShifts(today(), addDays(today(), 60));
         return res;
@@ -1311,9 +1318,10 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     }
     // Vorlage ändern wirkt auch auf geplante, noch nicht abgeschlossene Dienste ab heute.
     // Schon bearbeitete Punkte (erledigt, nicht erledigt, übergeben) und abgeschlossene Dienste behalten ihren Stand.
-    function syncShiftsToTemplate(typeId) {
-      const tpl = state.templates[typeId]; const t0 = today(); const res = { shifts: 0, added: 0, removed: 0 };
-      for (const sh of state.shifts.filter(x => x.typeId === typeId && x.date >= t0 && x.status !== 'completed')) {
+    function syncShiftsToTemplate(key, onlyTypeId) {
+      const tpl = state.templates[key]; const t0 = today(); const res = { shifts: 0, added: 0, removed: 0 };
+      const typeIds = typesOfTemplate(key).map(t => t.id).filter(id => !onlyTypeId || id === onlyTypeId);
+      for (const sh of state.shifts.filter(x => typeIds.includes(x.typeId) && x.date >= t0 && x.status !== 'completed')) {
         const cur = state.items.filter(i => i.shiftId === sh.id && i.origin === 'template');
         tpl.items.forEach((t, idx) => {
           const it = cur.find(i => i.templateItemId === t.id);
@@ -1341,16 +1349,39 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       }
       return res;
     }
-    function saveTemplate(typeId, items, actor) {
+    function saveTemplate(key, items, actor, name) {
       return atomic(() => {
         if (!isAdmin(actor)) fail('Dafür fehlt die Berechtigung.');
-        const tpl = state.templates[typeId]; if (!tpl) fail('Vorlage nicht gefunden.');
+        const tpl = state.templates[key]; if (!tpl) fail('Vorlage nicht gefunden.');
         if (items.some(x => (x.details || '').length > 2000)) fail('Eine Anleitung ist zu lang (höchstens 2000 Zeichen).');
+        if (name !== undefined) { const n = String(name).trim(); if (!n) fail('Bitte einen Namen für die Vorlage eingeben.'); if (n.length > 60) fail('Der Name ist zu lang (höchstens 60 Zeichen).'); tpl.name = n; }
         tpl.items = items.filter(x => (x.title || '').trim()).map(x => ({ id: x.id || newId('ti'), title: x.title.trim(), details: (x.details || '').trim(), areaId: x.areaId || null, required: !!x.required }));
         tpl.version += 1;
-        const res = syncShiftsToTemplate(typeId);
-        log(actor, 'template', `Vorlage „${tpl.name}“ geändert (Version ${tpl.version}, ${res.shifts} bestehende Dienste angepasst)`);
+        const res = syncShiftsToTemplate(key);
+        res.types = typesOfTemplate(key).length;
+        log(actor, 'template', `Vorlage „${tpl.name}“ geändert (Version ${tpl.version}, ${res.types} Dienste, ${res.shifts} geplante Schichten angepasst)`);
         return res;
+      });
+    }
+    function createTemplate(name, copyFrom, actor) {
+      return atomic(() => {
+        if (!isAdmin(actor)) fail('Dafür fehlt die Berechtigung.');
+        const n = String(name || '').trim(); if (!n) fail('Bitte einen Namen für die Vorlage eingeben.'); if (n.length > 60) fail('Der Name ist zu lang (höchstens 60 Zeichen).');
+        if (Object.values(state.templates).some(t => t.name.toLowerCase() === n.toLowerCase())) fail('Eine Vorlage mit diesem Namen gibt es schon.');
+        const src = copyFrom ? state.templates[copyFrom] : null; if (copyFrom && !src) fail('Die Quell-Vorlage gibt es nicht mehr.');
+        const key = newId('tpl');
+        state.templates[key] = { id: key, name: n, version: 1, items: src ? src.items.map(x => ({ ...x, id: newId('ti') })) : [] };
+        log(actor, 'template', `Vorlage „${n}“ angelegt${src ? ` (Kopie von „${src.name}“)` : ''}`);
+        return key;
+      });
+    }
+    function deleteTemplate(key, actor) {
+      return atomic(() => {
+        if (!isAdmin(actor)) fail('Dafür fehlt die Berechtigung.');
+        const tpl = state.templates[key]; if (!tpl) fail('Vorlage nicht gefunden.');
+        const users = typesOfTemplate(key); if (users.length) fail(`Die Vorlage wird noch von ${users.map(t => t.name).join(', ')} verwendet.`);
+        delete state.templates[key];
+        log(actor, 'template', `Vorlage „${tpl.name}“ gelöscht`);
       });
     }
 
@@ -1359,7 +1390,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       ensureShifts, shiftsBetween, assignmentsOf, overview, nextShift, nextShiftOf, upcomingShiftsOf, handoverTargets, helpOf,
       assign, unassign, itemsOf, openItems, progress, setStatus, addItem, handover, incoming, chain,
       complete, reopen, createTask, setTaskStatus, setTaskAssignees, addTaskComment, mine, allOpenTasks,
-      addTaskImage, removeTaskImage, canNote, addShiftNote, recentNotes, closedTasks, isOverdue, stats, saveUser, addUser, saveShiftType, saveTemplate, startTs, endTs
+      addTaskImage, removeTaskImage, canNote, addShiftNote, recentNotes, closedTasks, isOverdue, stats, saveUser, addUser, saveShiftType, saveTemplate, createTemplate, deleteTemplate, tplKey, typesOfTemplate, startTs, endTs
     };
   }
 
@@ -1850,9 +1881,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     const body = `<div class="stack"><h1>Mehr</h1>
       <div class="card pad" style="display:flex;gap:14px;align-items:center">${avatar(u.name, 48)}<div><div style="font-weight:700;font-size:18px">${esc(u.name)}</div><div class="muted">${esc(u.role === 'admin' ? 'Administrator' : 'Benutzer')}</div></div></div>
       <div class="card list">${link('go-activity', 'history', 'Aktivitätsverlauf', 'Wer hat wann was geändert')}</div>
-      ${admin ? `<section class="stack-s"><h2 class="sec">Verwaltung</h2><div class="card list">${link('go-users', 'users', 'Benutzer', waiting ? `${waiting} ${waiting === 1 ? 'Person wartet auf Freigabe oder ist inaktiv' : 'Personen warten auf Freigabe oder sind inaktiv'}` : 'Rollen, aktiv/inaktiv')}${link('go-types', 'settings', 'Dienste und Checklisten', 'Zeiten und Standard-Vorlagen')}</div></section>` : ''}
+      ${admin ? `<section class="stack-s"><h2 class="sec">Verwaltung</h2><div class="card list">${link('go-users', 'users', 'Benutzer', waiting ? `${waiting} ${waiting === 1 ? 'Person wartet auf Freigabe oder ist inaktiv' : 'Personen warten auf Freigabe oder sind inaktiv'}` : 'Rollen, aktiv/inaktiv')}${link('go-types', 'settings', 'Dienste', 'Zeiten, Wochentage, Standard-Mitarbeiter')}${link('go-templates', 'list', 'Checklisten-Vorlagen', 'Wiederverwendbar, Änderungen gelten überall')}</div></section>` : ''}
       ${ONLINE ? onlineMore(u, admin) : demoMore()}
-      <p class="small muted" style="text-align:center">Version 15.11.26, 23:51</p></div>`;
+      <p class="small muted" style="text-align:center">Version 10.12.26, 19:01</p></div>`;
     return { brand: true, body };
   }
 
@@ -1877,14 +1908,23 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     return runs.map(([x, y]) => x === y ? DAY_NAMES[x - 1] : y === x + 1 ? `${DAY_NAMES[x - 1]}, ${DAY_NAMES[y - 1]}` : `${DAY_NAMES[x - 1]}–${DAY_NAMES[y - 1]}`).join(', ');
   }
   function viewTypes() {
-    const list = [...state.shiftTypes].sort((a, b) => a.sort - b.sort).map(t => `<button class="listrow" data-act="type-open" data-id="${t.id}"><span style="flex:1"><b>${esc(t.name)}</b><br><span class="small muted">${U.fmtMin(t.start)}–${U.fmtMin(t.end)} · ${t.required} ${t.required === 1 ? 'Person' : 'Personen'} · ${daysText(t)}${(t.defaultUserIds || []).length ? ' · Standard: ' + (t.defaultUserIds || []).map(id => (E.user(id) || {}).name || '?').join(', ') : ''}${t.active ? '' : ' · inaktiv'}</span></span>${ic('right', 18)}</button>`).join('');
+    const list = [...state.shiftTypes].sort((a, b) => a.sort - b.sort).map(t => `<button class="listrow" data-act="type-open" data-id="${t.id}"><span style="flex:1"><b>${esc(t.name)}</b><br><span class="small muted">${U.fmtMin(t.start)}–${U.fmtMin(t.end)} · ${t.required} ${t.required === 1 ? 'Person' : 'Personen'} · ${daysText(t)}${(t.defaultUserIds || []).length ? ' · Standard: ' + (t.defaultUserIds || []).map(id => (E.user(id) || {}).name || '?').join(', ') : ''}${t.active ? '' : ' · inaktiv'}<br>Checkliste: ${esc((E.state.templates[E.tplKey(t)] || {}).name || '–')}</span></span>${ic('right', 18)}</button>`).join('');
     return { title: 'Dienste', right: `<button class="icon-btn" data-act="type-new" aria-label="Dienst hinzufügen">${ic('plus')}<span>Neu</span></button>`,
       body: `<div class="stack-s"><div class="card list">${list}</div><p class="small muted">Änderungen gelten auch für bereits geplante, noch nicht abgeschlossene Dienste ab heute. Abgeschlossene Dienste und schon bearbeitete Punkte bleiben unverändert.</p></div>` };
   }
 
-  function viewTemplate(p) {
-    const t = ui.tpl; const type = state.shiftTypes.find(x => x.id === p.typeId);
-    if (!t || !type) return { title: 'Vorlage', body: '<div class="empty-state">Vorlage nicht gefunden.</div>' };
+  function viewTemplates() {
+    const list = Object.entries(state.templates).sort((a, b) => a[1].name.localeCompare(b[1].name, 'de')).map(([key, t]) => {
+      const used = E.typesOfTemplate(key).map(x => x.name);
+      return `<button class="listrow" data-act="tpl-open" data-id="${esc(key)}"><span style="flex:1;min-width:0"><b>${esc(t.name)}</b><br><span class="small muted">${t.items.length} ${t.items.length === 1 ? 'Punkt' : 'Punkte'} · ${used.length ? 'verwendet von ' + esc(used.join(', ')) : 'wird nicht verwendet'}</span></span>${ic('right', 18)}</button>`;
+    }).join('');
+    return { title: 'Checklisten-Vorlagen', right: `<button class="icon-btn" data-act="tpl-new" aria-label="Neue Vorlage">${ic('plus')}<span>Neu</span></button>`,
+      body: `<div class="stack-s"><div class="card list">${list || '<div class="pad muted">Noch keine Vorlagen.</div>'}</div><p class="small muted">Eine Vorlage kann von mehreren Diensten verwendet werden (Auswahl im Dienst). Wenn du eine Vorlage änderst, werden alle Dienste, die sie verwenden, und deren geplante Schichten ab heute automatisch angepasst.</p></div>` };
+  }
+  function viewTemplate() {
+    const t = ui.tpl; const stored = t && state.templates[t.key];
+    if (!t || !stored) return { title: 'Vorlage', body: '<div class="empty-state">Vorlage nicht gefunden.</div>' };
+    const users = E.typesOfTemplate(t.key);
     const areaOpts = sel => `<option value="">Kein Bereich</option>${state.areas.map(a => `<option value="${a.id}" ${a.id === sel ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}`;
     const rows = t.items.map((x, k) => `<div class="card tpl-item">
       <input type="text" data-tpl="title" data-i="${k}" value="${esc(x.title)}" placeholder="Titel des Punkts" aria-label="Titel Punkt ${k + 1}" autocomplete="off">
@@ -1892,9 +1932,12 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       <textarea data-tpl="details" data-i="${k}" rows="3" maxlength="2000" placeholder="Anleitung (optional): wird im Dienst aufklappbar angezeigt, z. B. Pferd A: Nassfutter, Pferd B: nur Stroh" aria-label="Anleitung Punkt ${k + 1}">${esc(x.details || '')}</textarea>
       <div class="tpl-tools"><label class="switch" style="min-height:48px;gap:10px"><input type="checkbox" data-tpl="required" data-i="${k}" ${x.required ? 'checked' : ''}><span>Pflichtpunkt</span></label>
         <span class="btn-row"><button class="icon-btn" data-act="tpl-up" data-i="${k}" aria-label="Nach oben" ${k === 0 ? 'disabled style="opacity:.3"' : ''}>${ic('up')}</button><button class="icon-btn" data-act="tpl-down" data-i="${k}" aria-label="Nach unten" ${k === t.items.length - 1 ? 'disabled style="opacity:.3"' : ''}>${ic('down')}</button><button class="icon-btn" data-act="tpl-del" data-i="${k}" aria-label="Punkt entfernen" style="color:var(--bad)">${ic('trash')}</button></span></div></div>`).join('');
-    return { title: type.name, body: `<div class="stack-s"><h1 style="font-size:24px">Checkliste ${esc(type.name)}</h1>${rows || '<div class="card pad muted">Noch keine Punkte.</div>'}
+    const usage = users.length ? `<div class="card pad small"><b>Verwendet von:</b> ${esc(users.map(x => x.name).join(', '))}.<br>Änderungen gelten für alle diese Dienste.</div>` : `<div class="card pad small muted">Diese Vorlage wird von keinem Dienst verwendet. Du kannst sie in „Dienste“ einem Dienst zuweisen.</div>`;
+    const del = users.length ? '' : (t.confirmDel ? `<div class="card pad stack-s"><b>Vorlage wirklich löschen?</b><div class="btn-row"><button class="btn" data-act="tpl-del-no">Abbrechen</button><button class="btn bad" data-act="tpl-del-yes">Löschen</button></div></div>` : `<button class="btn" data-act="tpl-del-ask">Vorlage löschen</button>`);
+    return { title: 'Vorlage', body: `<div class="stack-s"><div class="field"><label for="tpl-name">Name der Vorlage</label><input type="text" id="tpl-name" data-tplname="1" value="${esc(t.name)}" maxlength="60" autocomplete="off"></div>${usage}${rows || '<div class="card pad muted">Noch keine Punkte.</div>'}
       <button class="btn" data-act="tpl-add">${ic('plus', 22)}Punkt hinzufügen</button>
-      <p class="small muted">Die Vorlage gilt auch für bereits geplante, noch nicht abgeschlossene Dienste ab heute: neue Punkte kommen dazu, Titel, Anleitung und Reihenfolge werden angepasst, entfernte Punkte verschwinden, sofern sie dort noch unberührt sind. Abgeschlossene Dienste und schon erledigte, nicht erledigte oder übergebene Punkte bleiben unverändert.</p></div>`,
+      <p class="small muted">Die Vorlage gilt auch für bereits geplante, noch nicht abgeschlossene Dienste ab heute: neue Punkte kommen dazu, Titel, Anleitung und Reihenfolge werden angepasst, entfernte Punkte verschwinden, sofern sie dort noch unberührt sind. Abgeschlossene Dienste und schon erledigte, nicht erledigte oder übergebene Punkte bleiben unverändert.</p>
+      <button class="btn" data-act="tpl-copy">Als neue Vorlage kopieren</button>${del}</div>`,
       action: `<button class="btn primary" data-act="tpl-save">${ic('check', 22)}Vorlage speichern</button>` };
   }
 
@@ -2025,6 +2068,12 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         return sheetFrame('Zuständige', `<p><b>${esc(t.title)}</b></p><div class="chips">${state.users.filter(u => u.active).map(u => `<button class="chip" data-act="ta-toggle" data-id="${u.id}" aria-pressed="${sh.selected.includes(u.id)}">${esc(u.name)}</button>`).join('')}</div><button class="btn primary" data-act="ta-submit" data-id="${t.id}">Speichern</button>`);
       }
       case 'user-add': return sheetFrame('Benutzer hinzufügen', `<div class="field"><label for="nu-name">Name</label><input type="text" id="nu-name" data-enter="nu-submit" autocomplete="off"></div><div class="field"><label for="nu-role">Rolle</label><select id="nu-role"><option value="user">Benutzer</option><option value="admin">Administrator</option></select></div><button class="btn primary" id="nu-submit" data-act="user-add-submit">Hinzufügen</button>`);
+      case 'tpl-new': {
+        const d = sh.draft;
+        return sheetFrame('Neue Checklisten-Vorlage', `<div class="field"><label for="tn-name">Name</label><input type="text" id="tn-name" data-k="name" value="${esc(d.name)}" maxlength="60" placeholder="z. B. Wochenende" autocomplete="off"></div>
+          <div class="field"><label for="tn-copy">Inhalt</label><select id="tn-copy" data-k="copyFrom"><option value="">Leer beginnen</option>${Object.entries(state.templates).map(([k, t]) => `<option value="${esc(k)}" ${d.copyFrom === k ? 'selected' : ''}>Kopie von „${esc(t.name)}“</option>`).join('')}</select></div>
+          <button class="btn primary" data-act="tpl-new-submit">Anlegen</button>`);
+      }
       case 'type-kept': return sheetFrame('Dienste an entfallenen Tagen', `<p><b>${sh.kept}</b> ${sh.kept === 1 ? 'Dienst liegt' : 'Dienste liegen'} an Tagen, die jetzt nicht mehr dazugehören, und ${sh.kept === 1 ? 'blieb' : 'blieben'} stehen, weil dort schon jemand eingetragen ist oder etwas bearbeitet wurde.</p>
           <p class="small muted">Du kannst sie trotzdem entfernen (Einträge und Häkchen dort gehen verloren). Dienste mit Übergaben und abgeschlossene Dienste bleiben immer erhalten.</p>
           <button class="btn bad" data-act="type-force">Trotzdem entfernen</button><button class="btn" data-act="close-sheet">Behalten</button>`);
@@ -2037,10 +2086,12 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
             <div class="chips" style="margin-top:8px"><button class="chip" data-act="ty-days-set" data-v="1,2,3,4,5">Mo–Fr</button><button class="chip" data-act="ty-days-set" data-v="6,7">Wochenende</button><button class="chip" data-act="ty-days-set" data-v="1,2,3,4,5,6,7">Täglich</button></div></div>
           <div class="field"><label id="ty-def-l">Standard-Mitarbeiter (wird automatisch eingetragen)</label><div class="chips" role="group" aria-labelledby="ty-def-l">${state.users.filter(x => x.active).map(x => `<button class="chip" data-act="ty-def" data-id="${x.id}" aria-pressed="${d.defaultUserIds.includes(x.id)}">${esc(x.name)}</button>`).join('') || '<span class="muted small">Keine aktiven Personen.</span>'}</div>
             <p class="small muted">Höchstens so viele wie benötigte Personen. Wer an einem Tag nicht kann, wird dort einfach ausgetragen.</p></div>
+          <div class="field"><label for="ty-tpl">Checkliste</label><select id="ty-tpl" data-k="templateId">${d.id ? '' : '<option value="">Neue leere Checkliste</option>'}${Object.entries(state.templates).sort((a, b) => a[1].name.localeCompare(b[1].name, 'de')).map(([k, t]) => `<option value="${esc(k)}" ${d.templateId === k ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
+            ${(() => { const others = d.templateId ? E.typesOfTemplate(d.templateId).filter(x => x.id !== d.id).map(x => x.name) : []; return others.length ? `<p class="small muted">Diese Checkliste wird auch von ${esc(others.join(', '))} verwendet. Änderungen an der Checkliste gelten für alle.</p>` : ''; })()}</div>
           <label class="switch"><span>Aktiv</span><input type="checkbox" data-k="active" ${d.active ? 'checked' : ''}></label>
           <p class="small muted">Änderungen gelten auch für bereits geplante, noch nicht abgeschlossene Dienste ab heute (Zeiten, Wochentage, Standard-Mitarbeiter). Dienste an entfallenen Wochentagen verschwinden nur, wenn dort noch nichts eingetragen oder bearbeitet wurde.</p>
           <button class="btn primary" data-act="type-submit">Speichern</button>
-          ${d.id ? `<button class="btn" data-act="tpl-open" data-id="${d.id}">${ic('list', 22)}Checkliste bearbeiten</button>` : ''}`);
+          ${d.id && d.templateId ? `<button class="btn" data-act="tpl-open" data-id="${esc(d.templateId)}">${ic('list', 22)}Checkliste bearbeiten</button>` : ''}`);
       }
       default: return '';
     }
@@ -2062,7 +2113,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       case 'task': return viewTask(c);
       case 'users': return viewUsers();
       case 'types': return viewTypes();
-      case 'template': return viewTemplate(c);
+      case 'template': return viewTemplate();
+      case 'templates': return viewTemplates();
       case 'activity': return viewActivity();
       default: return viewToday();
     }
@@ -2237,32 +2289,42 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     'reset-yes': () => { ui.confirmReset = false; ui.stack = []; ui.sheet = null; boot(true); render(true); toast('Demo-Daten zurückgesetzt'); },
     'user-add-open': () => openSheet({ type: 'user-add' }),
     'user-add-submit': () => { const r = run(() => E.addUser($('nu-name').value, $('nu-role').value, me()), 'Benutzer hinzugefügt'); if (r !== null) closeSheet(); },
-    'type-open': d => { const t = state.shiftTypes.find(x => x.id === d.id); openSheet({ type: 'type-edit', draft: { id: t.id, name: t.name, start: U.fmtMin(t.start), end: U.fmtMin(t.end), required: t.required, active: t.active, days: U.typeDays(t).slice(), defaultUserIds: (t.defaultUserIds || []).filter(id => (E.user(id) || {}).active) } }); },
-    'type-new': () => openSheet({ type: 'type-edit', draft: { id: '', name: '', start: '12:00', end: '14:00', required: 1, active: true, days: [1, 2, 3, 4, 5, 6, 7], defaultUserIds: [] } }),
+    'type-open': d => { const t = state.shiftTypes.find(x => x.id === d.id); openSheet({ type: 'type-edit', draft: { id: t.id, name: t.name, start: U.fmtMin(t.start), end: U.fmtMin(t.end), required: t.required, active: t.active, days: U.typeDays(t).slice(), templateId: E.tplKey(t), defaultUserIds: (t.defaultUserIds || []).filter(id => (E.user(id) || {}).active) } }); },
+    'type-new': () => openSheet({ type: 'type-edit', draft: { id: '', name: '', start: '12:00', end: '14:00', required: 1, active: true, days: [1, 2, 3, 4, 5, 6, 7], templateId: '', defaultUserIds: [] } }),
     'ty-day': d => { const a = ui.sheet.draft.days; const v = Number(d.v); const i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); a.sort((x, y) => x - y); renderSheet(); },
     'ty-days-set': d => { ui.sheet.draft.days = d.v.split(',').map(Number); renderSheet(); },
     'ty-def': d => { const a = ui.sheet.draft.defaultUserIds; const i = a.indexOf(d.id); if (i >= 0) a.splice(i, 1); else a.push(d.id); renderSheet(); },
     'type-submit': () => {
       const d = ui.sheet.draft;
-      const r = run(() => E.saveShiftType({ id: d.id || null, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active, days: d.days, defaultUserIds: d.defaultUserIds, forceRemove: !!d.forceRemove }, me()),
+      const r = run(() => E.saveShiftType({ id: d.id || null, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active, days: d.days, defaultUserIds: d.defaultUserIds, templateId: d.templateId || undefined, forceRemove: !!d.forceRemove }, me()),
         x => x ? `Gespeichert: ${x.updated} geplante Dienste angepasst${x.removed ? `, ${x.removed} entfernt` : ''}` : 'Gespeichert');
       if (r !== null) { if (r && r.kept > 0 && !d.forceRemove) openSheet({ type: 'type-kept', kept: r.kept, draft: d }); else closeSheet(); }
     },
     'type-force': () => {
       const d = Object.assign({}, ui.sheet.draft, { forceRemove: true });
-      const r = run(() => E.saveShiftType({ id: d.id, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active, days: d.days, defaultUserIds: d.defaultUserIds, forceRemove: true }, me()), x => `${x.removed} Dienste entfernt`);
+      const r = run(() => E.saveShiftType({ id: d.id, name: d.name, start: U.parseMin(d.start), end: U.parseMin(d.end), required: Number(d.required), active: d.active, days: d.days, defaultUserIds: d.defaultUserIds, templateId: d.templateId || undefined, forceRemove: true }, me()), x => `${x.removed} Dienste entfernt`);
       if (r !== null) closeSheet();
     },
+    'go-templates': () => go('templates'),
     'tpl-open': d => {
-      const tpl = state.templates[d.id];
-      ui.tpl = { typeId: d.id, items: tpl.items.map(x => ({ id: x.id, title: x.title, details: x.details || '', areaId: x.areaId || '', required: !!x.required })) };
-      ui.sheet = null; go('template', { typeId: d.id });
+      const tpl = state.templates[d.id]; if (!tpl) { toast('Vorlage nicht gefunden.', 'bad'); return; }
+      ui.tpl = { key: d.id, name: tpl.name, items: tpl.items.map(x => ({ id: x.id, title: x.title, details: x.details || '', areaId: x.areaId || '', required: !!x.required })) };
+      ui.sheet = null; go('template');
     },
+    'tpl-new': () => openSheet({ type: 'tpl-new', draft: { name: '', copyFrom: '' } }),
+    'tpl-new-submit': () => {
+      const d = ui.sheet.draft; const key = run(() => E.createTemplate(d.name, d.copyFrom || null, me()), 'Vorlage angelegt');
+      if (key) { closeSheet(); A['tpl-open']({ id: key }); }
+    },
+    'tpl-copy': () => openSheet({ type: 'tpl-new', draft: { name: `${ui.tpl.name} (Kopie)`, copyFrom: ui.tpl.key } }),
+    'tpl-del-ask': () => { ui.tpl.confirmDel = true; render(); },
+    'tpl-del-no': () => { ui.tpl.confirmDel = false; render(); },
+    'tpl-del-yes': () => { const k = ui.tpl.key; const r = run(() => { E.deleteTemplate(k, me()); return true; }, 'Vorlage gelöscht'); if (r) { ui.tpl = null; back(); } },
     'tpl-add': () => { ui.tpl.items.push({ id: null, title: '', details: '', areaId: '', required: false }); render(); const L = document.querySelectorAll('[data-tpl="title"]'); if (L.length) L[L.length - 1].focus(); },
     'tpl-del': d => { ui.tpl.items.splice(Number(d.i), 1); render(); },
     'tpl-up': d => { const k = Number(d.i); const a = ui.tpl.items; if (k > 0) { [a[k - 1], a[k]] = [a[k], a[k - 1]]; render(); } },
     'tpl-down': d => { const k = Number(d.i); const a = ui.tpl.items; if (k < a.length - 1) { [a[k + 1], a[k]] = [a[k], a[k + 1]]; render(); } },
-    'tpl-save': () => { const r = run(() => E.saveTemplate(ui.tpl.typeId, ui.tpl.items, me()), x => `Vorlage gespeichert, ${x.shifts} geplante Dienste angepasst`); if (r !== null) back(); }
+    'tpl-save': () => { const r = run(() => E.saveTemplate(ui.tpl.key, ui.tpl.items, me(), ui.tpl.name), x => `Vorlage gespeichert, ${x.shifts} geplante Schichten von ${x.types} ${x.types === 1 ? 'Dienst' : 'Diensten'} angepasst`); if (r !== null) back(); }
   };
   function schedStep(dir) {
     const s = ui.sched;
@@ -2297,6 +2359,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     if (t.dataset.cnote && sh && sh.type === 'complete') sh.note = t.value;
     if (t.dataset.k && sh && sh.draft) sh.draft[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
     if (t.dataset.tpl && ui.tpl) { const it = ui.tpl.items[Number(t.dataset.i)]; if (it) it[t.dataset.tpl] = t.type === 'checkbox' ? t.checked : t.value; }
+    if (t.dataset.tplname && ui.tpl) ui.tpl.name = t.value;
   });
   document.addEventListener('change', ev => {
     const t = ev.target;
@@ -2335,6 +2398,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
     if (t.dataset.ctarget && ui.sheet && ui.sheet.type === 'complete') ui.sheet.target[t.dataset.ctarget] = t.value;
     if (t.dataset.k && ui.sheet && ui.sheet.draft) ui.sheet.draft[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value;
     if (t.dataset.tpl && ui.tpl) { const it = ui.tpl.items[Number(t.dataset.i)]; if (it) it[t.dataset.tpl] = t.type === 'checkbox' ? t.checked : t.value; }
+    if (t.dataset.tplname && ui.tpl) ui.tpl.name = t.value;
     if (t.dataset.change === 'retention') {
       const n = Math.round(Number(t.value));
       if (!(n >= 1 && n <= 365)) { toast('Bitte eine Zahl von 1 bis 365 eingeben.', 'bad'); render(); return; }

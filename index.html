@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-frMabM6M4Q3aSuYTWF0eIcCWKdOKxrnsptuXZydReU4=' 'sha256-9emONtcMvP6p4ZgUdKmzTYymJ1tHZFgMPJnljqpJ7dE=' 'sha256-UUeyfT52zgC0/jFfQSXtSf2nkjMlw7FXEs5TXi0m4Wc=' 'sha256-zeZVWlhgfV7K2Jyxze3vT0eyAHFKcfOYOMXJh3NjiAI=' 'sha256-1MlQLYD8NqJyOC0Qm+dc0Wx5l0+HT5R4TsYROISZmZA='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://ykuztugdcbnkfhdrqjss.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-frMabM6M4Q3aSuYTWF0eIcCWKdOKxrnsptuXZydReU4=' 'sha256-9emONtcMvP6p4ZgUdKmzTYymJ1tHZFgMPJnljqpJ7dE=' 'sha256-UUeyfT52zgC0/jFfQSXtSf2nkjMlw7FXEs5TXi0m4Wc=' 'sha256-QmZaozC1IpjTn+jT2P1WDSjpFAfpVNuJpn9yh7zorrE=' 'sha256-gFhJbUhIujTZmr/qBcZ8Tqe1Ftul/c7F9nxj9IjK6/4='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://ykuztugdcbnkfhdrqjss.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -1027,14 +1027,15 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       });
     }
 
-    function addItem(shiftId, title, actor) {
+    function addItem(shiftId, title, actor, details) {
       return atomic(() => {
         const t = (title || '').trim();
+        const d = String(details || '').trim(); if (d.length > 2000) fail('Die Anleitung ist zu lang (höchstens 2000 Zeichen).');
         if (!t) fail('Bitte einen Titel eingeben.');
         const s = requireEditable(shiftId, actor);
         const list = state.items.filter(i => i.shiftId === shiftId);
         const i = {
-          id: newId('i'), shiftId, title: t, details: '', areaName: null,
+          id: newId('i'), shiftId, title: t, details: d, areaName: null,
           sort: (list.reduce((m, x) => Math.max(m, x.sort), 0)) + 1, templateItemId: null, origin: 'adhoc',
           status: 'open', required: false, depth: 0, comment: '', doneBy: null, doneByName: null, doneAt: null
         };
@@ -1197,6 +1198,21 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
         t.assignees = userIds.map(id => user(id)).filter(Boolean).map(u => ({ userId: u.id, name: u.name }));
         const names = t.assignees.length ? t.assignees.map(a => a.name).join(', ') : 'niemandem';
         log(actor, 'task', `„${t.title}“ zugewiesen an ${names}`);
+        return t;
+      });
+    }
+    // Titel, Beschreibung, Fälligkeit, Priorität, Bereich einer Aufgabe ändern (Ersteller, Zuständige oder Admin)
+    function updateTask(taskId, data, actor) {
+      return atomic(() => {
+        const t = task(taskId); if (!t) fail('Aufgabe nicht gefunden.');
+        if (!actor || !actor.active) fail('Dafür fehlt die Berechtigung.');
+        if (!isAdmin(actor) && t.createdBy !== actor.id && !t.assignees.some(a => a.userId === actor.id)) fail('Dafür fehlt die Berechtigung.');
+        if (data.title !== undefined) { const v = String(data.title || '').trim(); if (!v) fail('Bitte einen Titel eingeben.'); t.title = v; }
+        if (data.details !== undefined) t.details = String(data.details || '').trim();
+        if (data.due !== undefined) { if (data.due && !/^\d{4}-\d{2}-\d{2}$/.test(data.due)) fail('Ungültiges Datum.'); t.due = data.due || null; }
+        if (data.priority !== undefined) { const p = Number(data.priority); if (!(p >= 0 && p <= 3) || !Number.isInteger(p)) fail('Ungültige Priorität.'); t.priority = p; }
+        if (data.areaId !== undefined) { const a = data.areaId ? area(data.areaId) : null; if (data.areaId && !a) fail('Bereich nicht gefunden.'); t.areaId = a ? a.id : null; t.areaName = a ? a.name : null; }
+        log(actor, 'task', `Aufgabe „${t.title}“ geändert`);
         return t;
       });
     }
@@ -1447,7 +1463,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       state, now, today, user, area, shift, item, task, isAdmin, canEdit, isAssigned,
       ensureShifts, shiftsBetween, assignmentsOf, overview, nextShift, nextShiftOf, upcomingShiftsOf, handoverTargets, helpOf,
       assign, unassign, itemsOf, openItems, progress, setStatus, addItem, handover, incoming, chain,
-      complete, reopen, createTask, setTaskStatus, setTaskAssignees, addTaskComment, mine, allOpenTasks,
+      complete, reopen, createTask, updateTask, setTaskStatus, setTaskAssignees, addTaskComment, mine, allOpenTasks,
       addTaskImage, removeTaskImage, canNote, addShiftNote, recentNotes, closedTasks, isOverdue, stats, saveUser, addUser, saveShiftType, saveTemplate, createTemplate, deleteTemplate, tplKey, tplKeys, typesOfTemplate, startTs, endTs
     };
   }
@@ -1966,7 +1982,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--info); outl
       ${admin ? `<section class="stack-s"><h2 class="sec">Verwaltung</h2><div class="card list">${link('go-users', 'users', 'Benutzer', waiting ? `${waiting} ${waiting === 1 ? 'Person wartet auf Freigabe oder ist inaktiv' : 'Personen warten auf Freigabe oder sind inaktiv'}` : 'Rollen, aktiv/inaktiv')}${link('go-types', 'settings', 'Dienste', 'Zeiten, Wochentage, Standard-Mitarbeiter')}${link('go-templates', 'list', 'Checklisten-Vorlagen', 'Wiederverwendbar, Änderungen gelten überall')}</div></section>` : ''}
       <section class="stack-s"><h2 class="sec">Darstellung</h2>${seg([['auto', 'Automatisch'], ['light', 'Hell'], ['dark', 'Dunkel']], getTheme(), 'theme-set')}<p class="small muted">„Automatisch“ folgt der Einstellung deines Handys. Die Wahl gilt nur für dieses Gerät.</p></section>
       ${ONLINE ? onlineMore(u, admin) : demoMore()}
-      <p class="small muted" style="text-align:center">Version 20.12.26, 08:53</p></div>`;
+      <p class="small muted" style="text-align:center">Version 20.12.26, 09:59</p></div>`;
     return { brand: true, body };
   }
 
